@@ -225,14 +225,14 @@ export default function OrdersHistory() {
     const totalOrders = (history?.online_orders?.length || 0) + (history?.offline_orders?.length || 0);
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-orange-50/20 p-4 sm:p-6 lg:p-8">
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-sky-50/20 p-4 sm:p-6 lg:p-8">
             {/* Header */}
             <div className="mb-8">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <div className="flex items-center gap-3 mb-1">
-                            <div className="p-2.5 bg-orange-100 rounded-xl">
-                                <History className="w-6 h-6 text-orange-600" strokeWidth={2.5} />
+                            <div className="p-2.5 bg-sky-100 rounded-xl">
+                                <History className="w-6 h-6 text-sky-600" strokeWidth={2.5} />
                             </div>
                             <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 tracking-tight">Historique des Commandes</h2>
                         </div>
@@ -246,7 +246,7 @@ export default function OrdersHistory() {
             {/* Date Filter Card — preset-based */}
             <div className="bg-white rounded-2xl shadow-sm border-2 border-gray-100 p-5 mb-8">
                 <div className="flex items-center gap-2 mb-4">
-                    <div className="p-1.5 bg-orange-50 rounded-lg"><Filter size={14} className="text-orange-600" strokeWidth={2.5} /></div>
+                    <div className="p-1.5 bg-sky-50 rounded-lg"><Filter size={14} className="text-sky-600" strokeWidth={2.5} /></div>
                     <span className="text-sm font-bold text-gray-700">Période</span>
                 </div>
                 {/* Preset chips */}
@@ -257,8 +257,8 @@ export default function OrdersHistory() {
                             onClick={() => setPreset(p)}
                             className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${
                                 preset === p
-                                    ? 'bg-orange-500 text-white shadow-md shadow-orange-400/30'
-                                    : 'bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-600'
+                                    ? 'bg-sky-500 text-white shadow-md shadow-sky-400/30'
+                                    : 'bg-gray-100 text-gray-600 hover:bg-sky-50 hover:text-sky-600'
                             }`}
                         >
                             {label}
@@ -271,16 +271,16 @@ export default function OrdersHistory() {
                         <div className="flex flex-col gap-1">
                             <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Du</label>
                             <input type="date" value={customFrom} onChange={e => setCustomFrom(e.target.value)}
-                                className="px-3 py-2 border-2 border-gray-100 rounded-xl focus:border-orange-300 outline-none bg-gray-50 font-semibold text-gray-700 text-sm" />
+                                className="px-3 py-2 border-2 border-gray-100 rounded-xl focus:border-sky-300 outline-none bg-gray-50 font-semibold text-gray-700 text-sm" />
                         </div>
                         <div className="flex flex-col gap-1">
                             <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Au</label>
                             <input type="date" value={customTo} onChange={e => setCustomTo(e.target.value)}
-                                className="px-3 py-2 border-2 border-gray-100 rounded-xl focus:border-orange-300 outline-none bg-gray-50 font-semibold text-gray-700 text-sm" />
+                                className="px-3 py-2 border-2 border-gray-100 rounded-xl focus:border-sky-300 outline-none bg-gray-50 font-semibold text-gray-700 text-sm" />
                         </div>
                         <button
                             onClick={fetchHistory}
-                            className="flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white rounded-xl font-bold transition-all shadow-md shadow-orange-400/30"
+                            className="flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-sky-500 to-sky-500 hover:from-sky-600 hover:to-sky-600 text-white rounded-xl font-bold transition-all shadow-md shadow-sky-400/30"
                         >
                             <Search size={15} />Filtrer
                         </button>
@@ -291,7 +291,7 @@ export default function OrdersHistory() {
             {loading ? (
                 <div className="flex items-center justify-center py-24">
                     <div className="text-center">
-                        <Loader2 className="animate-spin text-orange-500 w-12 h-12 mx-auto mb-4" />
+                        <Loader2 className="animate-spin text-sky-500 w-12 h-12 mx-auto mb-4" />
                         <p className="text-gray-500 font-medium">Chargement de l'historique...</p>
                     </div>
                 </div>
@@ -387,8 +387,8 @@ function OrderCard({ order, type, onPrint }: { order: any, type: 'online' | 'off
             </div>
 
             {/* Price */}
-            <div className="bg-orange-50 rounded-xl p-3 mb-4 border border-orange-100">
-                <p className="text-xl font-black text-orange-600">{Number(order.total).toFixed(2)} DA</p>
+            <div className="bg-sky-50 rounded-xl p-3 mb-4 border border-sky-100">
+                <p className="text-xl font-black text-sky-600">{Number(order.total).toFixed(2)} DA</p>
             </div>
 
             {/* Print Button */}

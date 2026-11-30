@@ -83,12 +83,12 @@ const Analytics: React.FC = () => {
   const summaryCards = analyticsData ? [
     { title: 'Revenu total', value: `${analyticsData.total_revenue.toFixed(2)} DA`, change: '', icon: <DollarSign className="text-green-500" />, trend: 'up' },
     { title: 'Commandes totales', value: analyticsData.total_orders.toString(), change: '', icon: <ShoppingBag className="text-blue-500" />, trend: 'up' },
-    { title: 'Valeur moyenne des commandes', value: `${analyticsData.average_order_value.toFixed(2)} DA`, change: '', icon: <TrendingUp className="text-orange-500" />, trend: 'up' },
+    { title: 'Valeur moyenne des commandes', value: `${analyticsData.average_order_value.toFixed(2)} DA`, change: '', icon: <TrendingUp className="text-sky-500" />, trend: 'up' },
     { title: 'Article le plus vendu', value: analyticsData.top_items.length > 0 ? analyticsData.top_items[0].name : 'N/A', change: '', icon: <ShoppingBag className="text-purple-500" />, trend: 'up' },
   ] : [
     { title: 'Revenu total', value: '0 DA', change: '', icon: <DollarSign className="text-green-500" />, trend: 'up' },
     { title: 'Commandes totales', value: '0', change: '', icon: <ShoppingBag className="text-blue-500" />, trend: 'up' },
-    { title: 'Valeur moyenne des commandes', value: '0 DA', change: '', icon: <TrendingUp className="text-orange-500" />, trend: 'up' },
+    { title: 'Valeur moyenne des commandes', value: '0 DA', change: '', icon: <TrendingUp className="text-sky-500" />, trend: 'up' },
     { title: 'Article le plus vendu', value: 'N/A', change: '', icon: <ShoppingBag className="text-purple-500" />, trend: 'up' },
   ];
 
@@ -104,10 +104,10 @@ const Analytics: React.FC = () => {
 
       {/* Header */}
       <div className="mb-6 lg:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
           <FaChartBar /> Analytique
         </h1>
-        <p className="text-sm sm:text-base" style={{ color: '#999999' }}>Suivez les performances et tendances de votre activité</p>
+        <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>Suivez les performances et tendances de votre activité</p>
       </div>
 
       {/* Error Message */}
@@ -128,7 +128,7 @@ const Analytics: React.FC = () => {
       )}
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-3" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-3" style={{ borderColor: '#4DB3E6' }}>
         {/* Quick Date Range Buttons */}
         <div className="flex flex-wrap gap-2 flex-1">
           {[
@@ -144,8 +144,8 @@ const Analytics: React.FC = () => {
               onClick={() => setDateRange(btn.value)}
               className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border"
               style={{
-                backgroundColor: dateRange === btn.value ? '#FF8C00' : 'transparent',
-                borderColor: dateRange === btn.value ? '#FF8C00' : '#FFD700',
+                backgroundColor: dateRange === btn.value ? '#1E7FD8' : 'transparent',
+                borderColor: dateRange === btn.value ? '#1E7FD8' : '#4DB3E6',
                 color: dateRange === btn.value ? '#FFFFFF' : '#666666',
               }}
             >
@@ -159,9 +159,9 @@ const Analytics: React.FC = () => {
           onClick={handleRefresh}
           disabled={refreshing}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+          style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
           onMouseEnter={(e) => {
-            if (!refreshing) e.currentTarget.style.backgroundColor = '#FFFAF0';
+            if (!refreshing) e.currentTarget.style.backgroundColor = '#EAF3FD';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent';
@@ -173,7 +173,7 @@ const Analytics: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white rounded-lg border mb-6 p-2" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border mb-6 p-2" style={{ borderColor: '#4DB3E6' }}>
         <div className="flex flex-wrap gap-2">
           {tabs.map((tab) => (
             <button
@@ -181,8 +181,8 @@ const Analytics: React.FC = () => {
               onClick={() => setActiveTab(tab.key)}
               className="px-4 py-2 rounded-lg font-medium transition-all"
               style={{
-                backgroundColor: activeTab === tab.key ? '#FF8C00' : 'transparent',
-                color: activeTab === tab.key ? '#FFFFFF' : '#333333',
+                backgroundColor: activeTab === tab.key ? '#1E7FD8' : 'transparent',
+                color: activeTab === tab.key ? '#FFFFFF' : '#1F2A44',
               }}
             >
               {tab.label}
@@ -195,8 +195,8 @@ const Analytics: React.FC = () => {
       {loading && !refreshing && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement des données analytiques...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement des données analytiques...</p>
           </div>
         </div>
       )}
@@ -210,19 +210,19 @@ const Analytics: React.FC = () => {
               <div
                 key={index}
                 className="bg-white rounded-lg border p-6 hover:shadow-lg transition-all"
-                style={{ borderColor: '#FFD700' }}
+                style={{ borderColor: '#4DB3E6' }}
               >
                 <div className="flex justify-between items-start">
                   <div className="flex-1 mr-3">
-                    <p className="text-sm mb-1" style={{ color: '#999999' }}>{card.title}</p>
-                    <h3 className="text-xl sm:text-2xl font-bold mb-2" style={{ color: '#333333' }}>{card.value}</h3>
+                    <p className="text-sm mb-1" style={{ color: '#6B7A90' }}>{card.title}</p>
+                    <h3 className="text-xl sm:text-2xl font-bold mb-2" style={{ color: '#1F2A44' }}>{card.value}</h3>
                     <p className={`text-xs sm:text-sm ${card.trend === 'up' ? 'text-green-500' : 'text-red-500'}`}>
                       {card.change || 'Période actuelle'}
                     </p>
                   </div>
                   <div
                     className="p-3 rounded-full flex-shrink-0"
-                    style={{ backgroundColor: '#FFFAF0' }}
+                    style={{ backgroundColor: '#EAF3FD' }}
                   >
                     {card.icon}
                   </div>
@@ -234,14 +234,14 @@ const Analytics: React.FC = () => {
           {/* Charts Row 1 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6">
             {/* Sales Trend Chart */}
-            <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
               <h3
                 className="text-base sm:text-lg font-semibold mb-4 flex items-center gap-2"
-                style={{ color: '#333333' }}
+                style={{ color: '#1F2A44' }}
               >
                 <span
                   className="w-1 h-5 rounded-full inline-block"
-                  style={{ backgroundColor: '#FF8C00' }}
+                  style={{ backgroundColor: '#1E7FD8' }}
                 />
                 Tendance des ventes
               </h3>
@@ -250,33 +250,33 @@ const Analytics: React.FC = () => {
                   <AreaChart data={formatSalesData(analyticsData)} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorSales" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#FF8C00" stopOpacity={0.8} />
-                        <stop offset="95%" stopColor="#FF8C00" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#1E7FD8" stopOpacity={0.8} />
+                        <stop offset="95%" stopColor="#1E7FD8" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <XAxis dataKey="name" />
                     <YAxis />
                     <CartesianGrid strokeDasharray="3 3" />
                     <Tooltip />
-                    <Area type="monotone" dataKey="sales" stroke="#FF8C00" fillOpacity={1} fill="url(#colorSales)" />
+                    <Area type="monotone" dataKey="sales" stroke="#1E7FD8" fillOpacity={1} fill="url(#colorSales)" />
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex items-center justify-center h-[300px]" style={{ color: '#999999' }}>
+                <div className="flex items-center justify-center h-[300px]" style={{ color: '#6B7A90' }}>
                   Aucune donnée de ventes disponible
                 </div>
               )}
             </div>
 
             {/* Top Items Distribution */}
-            <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
               <h3
                 className="text-base sm:text-lg font-semibold mb-4 flex items-center gap-2"
-                style={{ color: '#333333' }}
+                style={{ color: '#1F2A44' }}
               >
                 <span
                   className="w-1 h-5 rounded-full inline-block"
-                  style={{ backgroundColor: '#FF8C00' }}
+                  style={{ backgroundColor: '#1E7FD8' }}
                 />
                 Articles les plus vendus
               </h3>
@@ -302,7 +302,7 @@ const Analytics: React.FC = () => {
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex items-center justify-center h-[300px]" style={{ color: '#999999' }}>
+                <div className="flex items-center justify-center h-[300px]" style={{ color: '#6B7A90' }}>
                   Aucune donnée d'article disponible
                 </div>
               )}
@@ -312,14 +312,14 @@ const Analytics: React.FC = () => {
           {/* Charts Row 2 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {/* Orders by Hour */}
-            <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
               <h3
                 className="text-base sm:text-lg font-semibold mb-4 flex items-center gap-2"
-                style={{ color: '#333333' }}
+                style={{ color: '#1F2A44' }}
               >
                 <span
                   className="w-1 h-5 rounded-full inline-block"
-                  style={{ backgroundColor: '#FF8C00' }}
+                  style={{ backgroundColor: '#1E7FD8' }}
                 />
                 Commandes par heure
               </h3>
@@ -335,21 +335,21 @@ const Analytics: React.FC = () => {
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex items-center justify-center h-[300px]" style={{ color: '#999999' }}>
+                <div className="flex items-center justify-center h-[300px]" style={{ color: '#6B7A90' }}>
                   Aucune donnée horaire disponible
                 </div>
               )}
             </div>
 
             {/* Sales Trend Line Chart */}
-            <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
               <h3
                 className="text-base sm:text-lg font-semibold mb-4 flex items-center gap-2"
-                style={{ color: '#333333' }}
+                style={{ color: '#1F2A44' }}
               >
                 <span
                   className="w-1 h-5 rounded-full inline-block"
-                  style={{ backgroundColor: '#FF8C00' }}
+                  style={{ backgroundColor: '#1E7FD8' }}
                 />
                 Tendance des ventes
               </h3>
@@ -362,12 +362,12 @@ const Analytics: React.FC = () => {
                     <YAxis yAxisId="right" orientation="right" />
                     <Tooltip />
                     <Legend />
-                    <Line yAxisId="left" type="monotone" dataKey="sales" stroke="#FF8C00" activeDot={{ r: 8 }} />
+                    <Line yAxisId="left" type="monotone" dataKey="sales" stroke="#1E7FD8" activeDot={{ r: 8 }} />
                     <Line yAxisId="right" type="monotone" dataKey="count" stroke="#82ca9d" />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex items-center justify-center h-[300px]" style={{ color: '#999999' }}>
+                <div className="flex items-center justify-center h-[300px]" style={{ color: '#6B7A90' }}>
                   Aucune donnée de ventes disponible
                 </div>
               )}

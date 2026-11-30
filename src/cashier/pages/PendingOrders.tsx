@@ -200,18 +200,18 @@ function OrderDetailModal({ order, orderType, isOpen, onClose, handleConfirm, ha
           </div>
           <div className="space-y-2 max-h-60 overflow-y-auto pr-2">
             {item.extras.map((extra: any) => (
-              <label key={extra.id} className={`flex items-center justify-between p-3 rounded-xl border-2 cursor-pointer transition-all ${selectedExtras.find(e => e.id === extra.id) ? 'border-orange-500 bg-orange-50' : 'border-gray-100 hover:border-orange-200'}`}>
+              <label key={extra.id} className={`flex items-center justify-between p-3 rounded-xl border-2 cursor-pointer transition-all ${selectedExtras.find(e => e.id === extra.id) ? 'border-sky-500 bg-sky-50' : 'border-gray-100 hover:border-sky-200'}`}>
                 <div className="flex items-center gap-3">
-                  <input type="checkbox" checked={!!selectedExtras.find(e => e.id === extra.id)} onChange={() => toggleExtra(extra)} className="w-5 h-5 text-orange-600 rounded" />
+                  <input type="checkbox" checked={!!selectedExtras.find(e => e.id === extra.id)} onChange={() => toggleExtra(extra)} className="w-5 h-5 text-sky-600 rounded" />
                   <span className="font-semibold text-gray-700">{extra.name}</span>
                 </div>
-                <span className="font-bold text-orange-600">+{Number(extra.price).toFixed(2)} DA</span>
+                <span className="font-bold text-sky-600">+{Number(extra.price).toFixed(2)} DA</span>
               </label>
             ))}
           </div>
           <div className="mt-6 pt-4 border-t flex items-center justify-between">
             <div className="text-sm text-gray-500 font-bold">Total: {totalExtras.toFixed(2)} DA</div>
-            <button onClick={() => onAdd(selectedExtras)} className="px-6 py-2 bg-orange-500 text-white rounded-xl font-bold hover:bg-orange-600">Ajouter</button>
+            <button onClick={() => onAdd(selectedExtras)} className="px-6 py-2 bg-sky-500 text-white rounded-xl font-bold hover:bg-sky-600">Ajouter</button>
           </div>
         </div>
       </div>
@@ -222,11 +222,11 @@ function OrderDetailModal({ order, orderType, isOpen, onClose, handleConfirm, ha
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
       <div className="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="sticky top-0 bg-gradient-to-r from-orange-50 via-white to-orange-50 p-6 border-b-2 border-gray-100 flex justify-between items-start z-10 shrink-0">
+        <div className="sticky top-0 bg-gradient-to-r from-sky-50 via-white to-sky-50 p-6 border-b-2 border-gray-100 flex justify-between items-start z-10 shrink-0">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <div className="p-2 bg-orange-100 rounded-lg">
-                <Package size={20} className="text-orange-600" />
+              <div className="p-2 bg-sky-100 rounded-lg">
+                <Package size={20} className="text-sky-600" />
               </div>
               <h3 className="text-2xl font-bold text-gray-800">
                 Commande #{order.id}
@@ -339,11 +339,11 @@ function OrderDetailModal({ order, orderType, isOpen, onClose, handleConfirm, ha
                             return (
                             <div className="mt-2 space-y-1">
                               {parsedExtras.map((extra: any, eIdx: number) => (
-                                <div key={eIdx} className="flex items-center justify-between bg-white/50 p-1.5 rounded-lg border border-orange-100">
-                                  <span className="text-orange-700 text-[10px] font-bold uppercase tracking-wider">
+                                <div key={eIdx} className="flex items-center justify-between bg-white/50 p-1.5 rounded-lg border border-sky-100">
+                                  <span className="text-sky-700 text-[10px] font-bold uppercase tracking-wider">
                                     + {extra.name}
                                   </span>
-                                  <span className="text-xs text-orange-600 font-black">
+                                  <span className="text-xs text-sky-600 font-black">
                                     +{(Number(extra.price) * item.quantity).toFixed(2)} DA
                                   </span>
                                 </div>
@@ -390,7 +390,7 @@ function OrderDetailModal({ order, orderType, isOpen, onClose, handleConfirm, ha
               </div>
 
               {/* Totals */}
-              <div className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-6 space-y-3 border-2 border-orange-200">
+              <div className="bg-gradient-to-br from-sky-50 to-sky-50 rounded-2xl p-6 space-y-3 border-2 border-sky-200">
                 <div className="flex justify-between items-center text-gray-700">
                   <span className="font-semibold">Sous-total</span>
                   <span className="text-xl font-bold">{calculateSubtotal().toFixed(2)} DA</span>
@@ -401,7 +401,7 @@ function OrderDetailModal({ order, orderType, isOpen, onClose, handleConfirm, ha
                     <span className="font-bold">{Number(order.tax_amount).toFixed(2)} DA</span>
                   </div>
                 )}
-                <div className="flex justify-between items-center pt-3 border-t-2 border-orange-300 text-orange-700">
+                <div className="flex justify-between items-center pt-3 border-t-2 border-sky-300 text-sky-700">
                   <span className="text-lg font-bold">Total Final</span>
                   <span className="text-2xl font-black">{currentTotal.toFixed(2)} DA</span>
                 </div>
@@ -812,9 +812,9 @@ export default function PendingOrders() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-gray-50 to-orange-50/20">
+      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-gray-50 to-sky-50/20">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-orange-500 mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 animate-spin text-sky-500 mx-auto mb-4" />
           <p className="text-gray-500 font-medium">Chargement des commandes...</p>
         </div>
       </div>
@@ -837,14 +837,14 @@ export default function PendingOrders() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-orange-50/20 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-sky-50/20 p-4 sm:p-6 lg:p-8">
       {/* Header */}
       <div className="mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <div className="p-2.5 bg-orange-100 rounded-xl">
-                <ShoppingCart className="w-6 h-6 text-orange-600" strokeWidth={2.5} />
+              <div className="p-2.5 bg-sky-100 rounded-xl">
+                <ShoppingCart className="w-6 h-6 text-sky-600" strokeWidth={2.5} />
               </div>
               <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 tracking-tight">Commandes en Attente</h2>
             </div>
@@ -855,7 +855,7 @@ export default function PendingOrders() {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="flex items-center justify-center gap-2 px-5 py-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white rounded-xl font-bold transition-all shadow-md shadow-orange-400/30 disabled:opacity-50 group"
+            className="flex items-center justify-center gap-2 px-5 py-2 bg-gradient-to-r from-sky-500 to-sky-500 hover:from-sky-600 hover:to-sky-600 text-white rounded-xl font-bold transition-all shadow-md shadow-sky-400/30 disabled:opacity-50 group"
           >
             <RefreshCw className={`w-5 h-5 ${refreshing ? 'animate-spin' : 'group-hover:rotate-180 transition-transform duration-500'}`} />
             <span>Actualiser</span>
@@ -900,7 +900,7 @@ export default function PendingOrders() {
                   const isOldest = idx === 0;
                   return (
                   <div key={order.id} className={`w-full max-w-[420px] justify-self-start bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all p-5 border-2 ${
-                    isOldest ? 'border-orange-300 ring-2 ring-orange-100' : 'border-gray-100 hover:border-blue-200'
+                    isOldest ? 'border-sky-300 ring-2 ring-sky-100' : 'border-gray-100 hover:border-blue-200'
                   }`}>
                     {/* Top row: ID + price (anchored top-right) */}
                     <div className="flex items-start justify-between mb-3">
@@ -908,7 +908,7 @@ export default function PendingOrders() {
                         {order.loyalCustomer ? (
                           <div className="flex items-center gap-1.5 mb-0.5">
                             <Star size={15} className="text-yellow-500 fill-yellow-500 shrink-0" />
-                            <h4 className="font-bold text-orange-600 truncate">{order.loyalCustomer.name}</h4>
+                            <h4 className="font-bold text-sky-600 truncate">{order.loyalCustomer.name}</h4>
                           </div>
                         ) : (
                           <h4 className="font-bold text-gray-800">Commande #{order.id}</h4>
@@ -917,7 +917,7 @@ export default function PendingOrders() {
                       </div>
                       {/* Anchored price — always top-right */}
                       <div className="text-right shrink-0 ml-3">
-                        <p className="text-xl font-black text-orange-600">{Number(order.subtotal || order.total).toFixed(2)} DA</p>
+                        <p className="text-xl font-black text-sky-600">{Number(order.subtotal || order.total).toFixed(2)} DA</p>
                       </div>
                     </div>
 
@@ -941,7 +941,7 @@ export default function PendingOrders() {
                         {order.items?.slice(0, 3).map((item: any, i: number) => (
                           <div key={i} className="truncate font-medium">{item.item?.name || item.name} x{item.quantity}</div>
                         ))}
-                        {order.items?.length > 3 && <div className="text-orange-500 font-medium">+ {order.items.length - 3} autres</div>}
+                        {order.items?.length > 3 && <div className="text-sky-500 font-medium">+ {order.items.length - 3} autres</div>}
                       </div>
                       {order.notes && (
                         <div className="bg-blue-50 border border-blue-200 rounded-lg p-2">
@@ -1002,7 +1002,7 @@ export default function PendingOrders() {
                   const isOldest = idx === 0;
                   return (
                   <div key={order.id} className={`w-full max-w-[420px] justify-self-start bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all p-5 border-2 ${
-                    isOldest ? 'border-orange-300 ring-2 ring-orange-100' : 'border-gray-100 hover:border-amber-200'
+                    isOldest ? 'border-sky-300 ring-2 ring-sky-100' : 'border-gray-100 hover:border-amber-200'
                   }`}>
                     {/* Top row: ID + price (anchored top-right) */}
                     <div className="flex items-start justify-between mb-3">
@@ -1014,7 +1014,7 @@ export default function PendingOrders() {
                       </div>
                       {/* Anchored price — always top-right */}
                       <div className="text-right shrink-0 ml-3">
-                        <p className="text-xl font-black text-orange-600">{Number(order.subtotal || order.total).toFixed(2)} DA</p>
+                        <p className="text-xl font-black text-sky-600">{Number(order.subtotal || order.total).toFixed(2)} DA</p>
                       </div>
                     </div>
 
@@ -1033,7 +1033,7 @@ export default function PendingOrders() {
                       {order.items?.slice(0, 3).map((item: any, i: number) => (
                         <div key={i} className="truncate font-medium">{item.item?.name || item.name} {item.size?.size || ''} x{item.quantity}</div>
                       ))}
-                      {order.items?.length > 3 && <div className="text-orange-500 font-medium">+ {order.items.length - 3} autres</div>}
+                      {order.items?.length > 3 && <div className="text-sky-500 font-medium">+ {order.items.length - 3} autres</div>}
                       {(!order.items || order.items.length === 0) && <div className="italic text-gray-400">Aucun article</div>}
                     </div>
 

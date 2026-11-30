@@ -131,19 +131,19 @@ export default function IngredientsManagement() {
       <div className="mb-6 lg:mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
               <FaCarrot /> Ingrédients bruts
             </h1>
-            <p className="text-sm sm:text-base" style={{ color: '#999999' }}>
+            <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>
               Composants d'inventaire et normes de mesure
             </p>
           </div>
           <button
             onClick={openNewModal}
             className="px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center gap-2 self-start sm:self-auto"
-            style={{ backgroundColor: '#FF8C00' }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+            style={{ backgroundColor: '#1E7FD8' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
           >
             <Plus size={18} />
             Ajouter un ingrédient
@@ -169,13 +169,13 @@ export default function IngredientsManagement() {
       )}
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
         {/* Search */}
         <div className="relative flex-1 min-w-[250px]">
           <Search
             size={20}
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
           <input
             type="text"
@@ -183,7 +183,7 @@ export default function IngredientsManagement() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           />
         </div>
 
@@ -193,7 +193,7 @@ export default function IngredientsManagement() {
             value={unitFilter}
             onChange={(e) => setUnitFilter(e.target.value)}
             className="w-full pl-4 pr-10 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer text-sm font-semibold"
-            style={{ borderColor: '#FFD700', color: '#FF8C00', backgroundColor: '#FFFFFF' }}
+            style={{ borderColor: '#4DB3E6', color: '#1E7FD8', backgroundColor: '#FFFFFF' }}
           >
             <option value="all">Toutes les unités</option>
             <option value="kg">kg</option>
@@ -202,7 +202,7 @@ export default function IngredientsManagement() {
             <option value="ml">ml</option>
             <option value="piece">pièce</option>
           </select>
-          <ChevronDown size={18} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#FF8C00' }} />
+          <ChevronDown size={18} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#1E7FD8' }} />
         </div>
 
         {/* Type Filter */}
@@ -211,13 +211,13 @@ export default function IngredientsManagement() {
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
             className="w-full pl-4 pr-10 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer text-sm font-semibold"
-            style={{ borderColor: '#FFD700', color: '#FF8C00', backgroundColor: '#FFFFFF' }}
+            style={{ borderColor: '#4DB3E6', color: '#1E7FD8', backgroundColor: '#FFFFFF' }}
           >
             <option value="all">Tous les types</option>
             <option value="standard">Standard</option>
             <option value="supplement">Supplément</option>
           </select>
-          <ChevronDown size={18} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#FF8C00' }} />
+          <ChevronDown size={18} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#1E7FD8' }} />
         </div>
 
         {/* Refresh */}
@@ -225,9 +225,9 @@ export default function IngredientsManagement() {
           onClick={fetchIngredients}
           disabled={loading}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+          style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
           onMouseEnter={(e) => {
-            if (!loading) e.currentTarget.style.backgroundColor = '#FFFAF0';
+            if (!loading) e.currentTarget.style.backgroundColor = '#EAF3FD';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent';
@@ -242,8 +242,8 @@ export default function IngredientsManagement() {
       {loading && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement des ingrédients...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement des ingrédients...</p>
           </div>
         </div>
       )}
@@ -251,24 +251,24 @@ export default function IngredientsManagement() {
       {/* Ingredients Table */}
       {!loading && (
         filteredIngredients.length === 0 ? (
-          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
-            <Search size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-            <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Inventaire vide</p>
-            <p style={{ color: '#999999' }}>
+          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
+            <Search size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+            <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Inventaire vide</p>
+            <p style={{ color: '#6B7A90' }}>
               {searchQuery ? 'Aucun ingrédient correspondant à vos critères' : 'Aucun ingrédient enregistré pour l\'instant'}
             </p>
           </div>
         ) : (
-          <div className="bg-white rounded-lg border overflow-hidden" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border overflow-hidden" style={{ borderColor: '#4DB3E6' }}>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[700px]">
-                <thead style={{ background: 'linear-gradient(135deg, #FFFAF0, #FFFFFF)' }}>
+                <thead style={{ background: 'linear-gradient(135deg, #EAF3FD, #FFFFFF)' }}>
                   <tr>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>ID</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Nom</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Unité</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Fournisseurs</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-right text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Actions</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>ID</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Nom</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Unité</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Fournisseurs</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-right text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -276,13 +276,13 @@ export default function IngredientsManagement() {
                     <tr
                       key={ingredient.id}
                       className="border-t hover:bg-gray-50 transition-colors"
-                      style={{ borderColor: '#FFFAF0' }}
+                      style={{ borderColor: '#EAF3FD' }}
                     >
                       <td className="px-4 sm:px-6 py-3 sm:py-4">
-                        <span className="text-xs font-medium" style={{ color: '#999999' }}>#{ingredient.id.toString().padStart(4, '0')}</span>
+                        <span className="text-xs font-medium" style={{ color: '#6B7A90' }}>#{ingredient.id.toString().padStart(4, '0')}</span>
                       </td>
                       <td className="px-4 sm:px-6 py-3 sm:py-4">
-                        <span className="font-semibold text-sm" style={{ color: '#333333' }}>
+                        <span className="font-semibold text-sm" style={{ color: '#1F2A44' }}>
                           {ingredient.name}
                         </span>
                       </td>
@@ -290,14 +290,14 @@ export default function IngredientsManagement() {
                         <div className="flex flex-col gap-1.5">
                           <span
                             className="px-3 py-0.5 rounded-full text-xs font-bold uppercase self-start"
-                            style={{ backgroundColor: '#FFFAF0', color: '#FF8C00', border: '1px solid #FFD700' }}
+                            style={{ backgroundColor: '#EAF3FD', color: '#1E7FD8', border: '1px solid #4DB3E6' }}
                           >
                             {ingredient.unit}
                           </span>
                           {ingredient.is_supplement && (
                             <span
                               className="px-2 py-0.5 rounded text-[10px] font-bold uppercase self-start"
-                              style={{ backgroundColor: '#FFFAF0', color: '#FF8C00' }}
+                              style={{ backgroundColor: '#EAF3FD', color: '#1E7FD8' }}
                             >
                               Supplément
                             </span>
@@ -311,14 +311,14 @@ export default function IngredientsManagement() {
                               <span
                                 key={idx}
                                 className="flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium"
-                                style={{ backgroundColor: '#FFFAF0', color: '#333333', border: '1px solid #FFD700' }}
+                                style={{ backgroundColor: '#EAF3FD', color: '#1F2A44', border: '1px solid #4DB3E6' }}
                               >
-                                <Truck size={11} style={{ color: '#FF8C00' }} />
+                                <Truck size={11} style={{ color: '#1E7FD8' }} />
                                 {s}
                               </span>
                             ))
                           ) : (
-                            <span className="text-xs" style={{ color: '#999999' }}>Non attribué</span>
+                            <span className="text-xs" style={{ color: '#6B7A90' }}>Non attribué</span>
                           )}
                         </div>
                       </td>
@@ -358,21 +358,21 @@ export default function IngredientsManagement() {
       {/* Add/Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg border max-w-md w-full max-h-[90vh] overflow-y-auto" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-md w-full max-h-[90vh] overflow-y-auto" style={{ borderColor: '#4DB3E6' }}>
             {/* Modal Header */}
-            <div className="sticky top-0 bg-white px-6 py-4 border-b flex justify-between items-center z-10" style={{ borderColor: '#FFD700' }}>
+            <div className="sticky top-0 bg-white px-6 py-4 border-b flex justify-between items-center z-10" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <ShoppingBag size={18} style={{ color: '#FF8C00' }} />
+                <div className="p-2 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <ShoppingBag size={18} style={{ color: '#1E7FD8' }} />
                 </div>
-                <h2 className="text-lg font-bold" style={{ color: '#333333' }}>
+                <h2 className="text-lg font-bold" style={{ color: '#1F2A44' }}>
                   {editingIngredient ? 'Modifier l\'ingrédient' : 'Nouvel ingrédient'}
                 </h2>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="p-1 rounded-lg hover:bg-gray-100 transition-colors"
-                style={{ color: '#999999' }}
+                style={{ color: '#6B7A90' }}
               >
                 <X size={20} />
               </button>
@@ -381,14 +381,14 @@ export default function IngredientsManagement() {
             <form onSubmit={handleSubmit} className="p-6 space-y-5">
               {/* Name */}
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Nom <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="ex. Mozzarella"
@@ -397,14 +397,14 @@ export default function IngredientsManagement() {
 
               {/* Unit */}
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Unité de mesure <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <select
                     required
                     className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer"
-                    style={{ borderColor: '#FFD700', color: '#333333' }}
+                    style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                     value={formData.unit}
                     onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
                   >
@@ -414,29 +414,29 @@ export default function IngredientsManagement() {
                     <option value="g">grammes (g)</option>
                     <option value="ml">millilitres (ml)</option>
                   </select>
-                  <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                  <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
                 </div>
               </div>
 
               {/* Suppliers */}
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Fournisseurs
                 </label>
                 <div
                   className="rounded-lg border p-3 max-h-[160px] overflow-y-auto"
-                  style={{ borderColor: '#FFD700' }}
+                  style={{ borderColor: '#4DB3E6' }}
                 >
                   <div className="space-y-2">
                     {suppliers.map((supplier) => (
                       <label
                         key={supplier.id}
                         className="flex items-center gap-3 p-2 rounded-lg cursor-pointer hover:bg-gray-50 transition-all border"
-                        style={{ borderColor: '#FFFAF0' }}
+                        style={{ borderColor: '#EAF3FD' }}
                       >
                         <input
                           type="checkbox"
-                          className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500/20"
+                          className="w-4 h-4 rounded border-gray-300 text-sky-500 focus:ring-sky-500/20"
                           checked={formData.supplier_ids?.includes(supplier.id)}
                           onChange={(e) => {
                             const current = formData.supplier_ids || [];
@@ -446,39 +446,39 @@ export default function IngredientsManagement() {
                             setFormData({ ...formData, supplier_ids: updated });
                           }}
                         />
-                        <span className="text-sm font-medium" style={{ color: '#333333' }}>{supplier.name}</span>
+                        <span className="text-sm font-medium" style={{ color: '#1F2A44' }}>{supplier.name}</span>
                       </label>
                     ))}
                   </div>
                 </div>
-                <p className="text-xs mt-1" style={{ color: '#999999' }}>Associer les matériaux aux fournisseurs enregistrés</p>
+                <p className="text-xs mt-1" style={{ color: '#6B7A90' }}>Associer les matériaux aux fournisseurs enregistrés</p>
               </div>
 
               {/* Supplement checkbox */}
               <div
                 className="flex items-center gap-3 p-3 rounded-lg border"
-                style={{ borderColor: '#FFD700', backgroundColor: '#FFFAF0' }}
+                style={{ borderColor: '#4DB3E6', backgroundColor: '#EAF3FD' }}
               >
                 <input
                   type="checkbox"
                   id="is-supplement-check"
-                  className="w-4 h-4 rounded border-gray-300 text-orange-500 focus:ring-orange-500 cursor-pointer"
+                  className="w-4 h-4 rounded border-gray-300 text-sky-500 focus:ring-sky-500 cursor-pointer"
                   checked={formData.is_supplement || false}
                   onChange={(e) => setFormData({ ...formData, is_supplement: e.target.checked })}
                 />
-                <label htmlFor="is-supplement-check" className="text-sm font-medium cursor-pointer select-none" style={{ color: '#333333' }}>
+                <label htmlFor="is-supplement-check" className="text-sm font-medium cursor-pointer select-none" style={{ color: '#1F2A44' }}>
                   Cet ingrédient est un supplément (vendu en tant qu'extra)
                 </label>
               </div>
 
               {/* Form Actions */}
-              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#FFD700' }}>
+              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#4DB3E6' }}>
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                   disabled={submitting}
                 >
@@ -487,9 +487,9 @@ export default function IngredientsManagement() {
                 <button
                   type="submit"
                   className="flex-[2] px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                   disabled={submitting}
                 >
                   {submitting ? (
@@ -510,20 +510,20 @@ export default function IngredientsManagement() {
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60] p-4">
-          <div className="bg-white rounded-lg border max-w-sm w-full p-6 text-center" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-sm w-full p-6 text-center" style={{ borderColor: '#4DB3E6' }}>
             <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: '#FEE2E2' }}>
               <Trash2 size={28} className="text-red-500" />
             </div>
-            <h2 className="text-xl font-bold mb-2" style={{ color: '#333333' }}>Confirmer la suppression</h2>
-            <p className="mb-6 leading-relaxed" style={{ color: '#999999' }}>
+            <h2 className="text-xl font-bold mb-2" style={{ color: '#1F2A44' }}>Confirmer la suppression</h2>
+            <p className="mb-6 leading-relaxed" style={{ color: '#6B7A90' }}>
               Cela supprimera définitivement cet ingrédient. Les recettes utilisant cet ingrédient peuvent être affectées.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteConfirm(null)}
                 className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
                 Annuler

@@ -105,10 +105,10 @@ export default function TablesManagement() {
       <div className="mb-6 lg:mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
               <FaTable /> Gestion des tables
             </h1>
-            <p className="text-sm sm:text-base" style={{ color: '#999999' }}>
+            <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>
               Gérez les tables du restaurant et leur disponibilité
             </p>
           </div>
@@ -119,9 +119,9 @@ export default function TablesManagement() {
               setIsModalOpen(true);
             }}
             className="px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center gap-2 self-start sm:self-auto"
-            style={{ backgroundColor: '#FF8C00' }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+            style={{ backgroundColor: '#1E7FD8' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
           >
             <Plus size={18} />
             Ajouter une table
@@ -147,13 +147,13 @@ export default function TablesManagement() {
       )}
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
         {/* Search */}
         <div className="relative flex-1 min-w-[250px]">
           <Search
             size={20}
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
           <input
             type="text"
@@ -161,7 +161,7 @@ export default function TablesManagement() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           />
         </div>
 
@@ -170,9 +170,9 @@ export default function TablesManagement() {
           onClick={handleRefresh}
           disabled={refreshing}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+          style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
           onMouseEnter={(e) => {
-            if (!refreshing) e.currentTarget.style.backgroundColor = '#FFFAF0';
+            if (!refreshing) e.currentTarget.style.backgroundColor = '#EAF3FD';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent';
@@ -187,8 +187,8 @@ export default function TablesManagement() {
       {loading && !refreshing && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement des tables...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement des tables...</p>
           </div>
         </div>
       )}
@@ -196,17 +196,17 @@ export default function TablesManagement() {
       {/* Tables Grid */}
       {!loading && (
         filteredTables.length === 0 ? (
-          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
-            <MapPin size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-            <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Aucune table trouvée</p>
-            <p style={{ color: '#999999' }}>
+          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
+            <MapPin size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+            <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Aucune table trouvée</p>
+            <p style={{ color: '#6B7A90' }}>
               {searchQuery ? "Essayez d'ajuster votre recherche" : 'Commencez par ajouter votre première table'}
             </p>
             {!searchQuery && (
               <button
                 onClick={() => setIsModalOpen(true)}
                 className="mt-4 px-6 py-2 rounded-lg font-semibold text-white transition-all flex items-center gap-2 mx-auto"
-                style={{ backgroundColor: '#FF8C00' }}
+                style={{ backgroundColor: '#1E7FD8' }}
               >
                 <Plus size={18} />
                 Ajouter une table
@@ -219,16 +219,16 @@ export default function TablesManagement() {
               <div
                 key={table.id}
                 className="bg-white rounded-lg border p-6 hover:shadow-lg transition-all"
-                style={{ borderColor: '#FFD700' }}
+                style={{ borderColor: '#4DB3E6' }}
               >
                 {/* Card Header */}
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h3 className="text-xl font-bold mb-1" style={{ color: '#333333' }}>
+                    <h3 className="text-xl font-bold mb-1" style={{ color: '#1F2A44' }}>
                       Table {table.number}
                     </h3>
                     {table.location && (
-                      <p className="text-sm flex items-center gap-1" style={{ color: '#999999' }}>
+                      <p className="text-sm flex items-center gap-1" style={{ color: '#6B7A90' }}>
                         <MapPin size={14} />
                         {table.location}
                       </p>
@@ -247,10 +247,10 @@ export default function TablesManagement() {
                 </div>
 
                 {/* Card Info */}
-                <div className="space-y-2 mb-4 pb-4 border-b" style={{ borderColor: '#FFFAF0' }}>
+                <div className="space-y-2 mb-4 pb-4 border-b" style={{ borderColor: '#EAF3FD' }}>
                   <div className="flex items-center gap-2 text-sm" style={{ color: '#666666' }}>
-                    <Users size={16} style={{ color: '#FF8C00' }} />
-                    <span>Capacité : <strong style={{ color: '#333333' }}>{table.capacity}</strong> personnes</span>
+                    <Users size={16} style={{ color: '#1E7FD8' }} />
+                    <span>Capacité : <strong style={{ color: '#1F2A44' }}>{table.capacity}</strong> personnes</span>
                   </div>
                   {table.notes && (
                     <p className="text-sm line-clamp-2" style={{ color: '#666666' }}>{table.notes}</p>
@@ -288,10 +288,10 @@ export default function TablesManagement() {
       {/* Create/Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg border max-w-md w-full p-6 max-h-[90vh] overflow-y-auto" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-md w-full p-6 max-h-[90vh] overflow-y-auto" style={{ borderColor: '#4DB3E6' }}>
             {/* Modal Header */}
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold" style={{ color: '#333333' }}>
+              <h2 className="text-xl font-bold" style={{ color: '#1F2A44' }}>
                 {editingTable ? 'Modifier la table' : 'Ajouter une nouvelle table'}
               </h2>
               <button
@@ -301,7 +301,7 @@ export default function TablesManagement() {
                   setFormData({ number: '', capacity: 4, is_available: true, location: '', notes: '' });
                 }}
                 className="p-1 rounded-lg transition-colors hover:bg-gray-100"
-                style={{ color: '#999999' }}
+                style={{ color: '#6B7A90' }}
               >
                 <X size={22} />
               </button>
@@ -309,7 +309,7 @@ export default function TablesManagement() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Numéro de table <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -318,13 +318,13 @@ export default function TablesManagement() {
                   value={formData.number}
                   onChange={(e) => setFormData({ ...formData, number: e.target.value })}
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                   placeholder="ex. 1, 2, VIP-1"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Capacité
                 </label>
                 <input
@@ -333,12 +333,12 @@ export default function TablesManagement() {
                   value={formData.capacity || 4}
                   onChange={(e) => setFormData({ ...formData, capacity: parseInt(e.target.value) || 4 })}
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Emplacement
                 </label>
                 <input
@@ -346,20 +346,20 @@ export default function TablesManagement() {
                   value={formData.location || ''}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                   placeholder="ex. Fenêtre, Terrasse, Salle principale"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Notes
                 </label>
                 <textarea
                   value={formData.notes || ''}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                   rows={3}
                   placeholder="Informations supplémentaires sur cette table..."
                 />
@@ -372,9 +372,9 @@ export default function TablesManagement() {
                   checked={formData.is_available ?? true}
                   onChange={(e) => setFormData({ ...formData, is_available: e.target.checked })}
                   className="w-5 h-5 rounded"
-                  style={{ accentColor: '#FF8C00' }}
+                  style={{ accentColor: '#1E7FD8' }}
                 />
-                <label htmlFor="is_available" className="text-sm font-medium" style={{ color: '#333333' }}>
+                <label htmlFor="is_available" className="text-sm font-medium" style={{ color: '#1F2A44' }}>
                   Table disponible
                 </label>
               </div>
@@ -388,8 +388,8 @@ export default function TablesManagement() {
                     setFormData({ number: '', capacity: 4, is_available: true, location: '', notes: '' });
                   }}
                   className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                 >
                   Annuler
@@ -397,9 +397,9 @@ export default function TablesManagement() {
                 <button
                   type="submit"
                   className="flex-1 px-4 py-2 rounded-lg font-semibold text-white transition-all"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                 >
                   {editingTable ? 'Mettre à jour' : 'Ajouter'}
                 </button>

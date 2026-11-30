@@ -266,19 +266,19 @@ export default function MenuItemSizesManagement() {
       <div className="mb-6 lg:mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
               <FaMugHot /> Tailles des articles
             </h1>
-            <p className="text-sm sm:text-base" style={{ color: '#999999' }}>
+            <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>
               Configurez les portions et les prix de vos articles de menu
             </p>
           </div>
           <button
             onClick={openNewModal}
             className="px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center gap-2 self-start sm:self-auto"
-            style={{ backgroundColor: '#FF8C00' }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+            style={{ backgroundColor: '#1E7FD8' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
           >
             <Plus size={18} />
             Ajouter une taille
@@ -304,13 +304,13 @@ export default function MenuItemSizesManagement() {
       )}
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-col lg:flex-row lg:items-center gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-col lg:flex-row lg:items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
         {/* Search */}
         <div className="relative flex-1 min-w-[250px]">
           <Search
             size={20}
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
           <input
             type="text"
@@ -318,7 +318,7 @@ export default function MenuItemSizesManagement() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           />
         </div>
 
@@ -328,7 +328,7 @@ export default function MenuItemSizesManagement() {
             value={sizeFilter}
             onChange={(e) => setSizeFilter(e.target.value)}
             className="w-full pl-4 pr-10 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer text-sm font-semibold"
-            style={{ borderColor: '#FFD700', color: '#FF8C00', backgroundColor: '#FFFFFF' }}
+            style={{ borderColor: '#4DB3E6', color: '#1E7FD8', backgroundColor: '#FFFFFF' }}
           >
             <option value="all">Toutes les tailles</option>
             <option value="M">Moyen (M)</option>
@@ -339,7 +339,7 @@ export default function MenuItemSizesManagement() {
           <ChevronDown
             size={18}
             className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: '#FF8C00' }}
+            style={{ color: '#1E7FD8' }}
           />
         </div>
 
@@ -349,7 +349,7 @@ export default function MenuItemSizesManagement() {
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="w-full pl-4 pr-10 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer text-sm font-semibold"
-            style={{ borderColor: '#FFD700', color: '#FF8C00', backgroundColor: '#FFFFFF' }}
+            style={{ borderColor: '#4DB3E6', color: '#1E7FD8', backgroundColor: '#FFFFFF' }}
           >
             {Object.entries(categoryLabels).map(([key, value]) => (
               <option key={key} value={key}>{value}</option>
@@ -358,7 +358,7 @@ export default function MenuItemSizesManagement() {
           <ChevronDown
             size={18}
             className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: '#FF8C00' }}
+            style={{ color: '#1E7FD8' }}
           />
         </div>
 
@@ -367,9 +367,9 @@ export default function MenuItemSizesManagement() {
           onClick={fetchData}
           disabled={loading}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed ml-auto"
-          style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+          style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
           onMouseEnter={(e) => {
-            if (!loading) e.currentTarget.style.backgroundColor = '#FFFAF0';
+            if (!loading) e.currentTarget.style.backgroundColor = '#EAF3FD';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent';
@@ -384,8 +384,8 @@ export default function MenuItemSizesManagement() {
       {loading && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement des tailles...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement des tailles...</p>
           </div>
         </div>
       )}
@@ -393,18 +393,18 @@ export default function MenuItemSizesManagement() {
       {/* Sizes Table */}
       {!loading && (
         filteredSizes.length === 0 ? (
-          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
-            <Search size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-            <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Aucune configuration de taille trouvée</p>
-            <p style={{ color: '#999999' }}>
+          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
+            <Search size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+            <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Aucune configuration de taille trouvée</p>
+            <p style={{ color: '#6B7A90' }}>
               {searchQuery ? 'Essayez de modifier vos critères de recherche' : 'Aucune taille configurée pour l\'instant'}
             </p>
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
                 className="mt-4 px-4 py-2 rounded-lg border font-medium transition-all"
-                style={{ borderColor: '#FFD700', color: '#FF8C00' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
                 Effacer la recherche
@@ -412,16 +412,16 @@ export default function MenuItemSizesManagement() {
             )}
           </div>
         ) : (
-          <div className="bg-white rounded-lg border overflow-hidden" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border overflow-hidden" style={{ borderColor: '#4DB3E6' }}>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[700px]">
-                <thead style={{ background: 'linear-gradient(135deg, #FFFAF0, #FFFFFF)' }}>
+                <thead style={{ background: 'linear-gradient(135deg, #EAF3FD, #FFFFFF)' }}>
                   <tr>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Article</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Taille</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Prix de vente</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Coût de production</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-right text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Actions</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Article</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Taille</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Prix de vente</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Coût de production</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-right text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -433,15 +433,15 @@ export default function MenuItemSizesManagement() {
                       <tr
                         key={size.id}
                         className="border-t hover:bg-gray-50 transition-colors"
-                        style={{ borderColor: '#FFFAF0' }}
+                        style={{ borderColor: '#EAF3FD' }}
                       >
                         <td className="px-4 sm:px-6 py-3 sm:py-4">
                           <div className="flex flex-col">
-                            <span className="font-semibold text-sm" style={{ color: '#333333' }}>
+                            <span className="font-semibold text-sm" style={{ color: '#1F2A44' }}>
                               {size.menu_item_name || 'Article générique'}
                             </span>
                             {parentItem && (
-                              <span className="text-xs mt-0.5 font-medium" style={{ color: '#999999' }}>
+                              <span className="text-xs mt-0.5 font-medium" style={{ color: '#6B7A90' }}>
                                 {categoryLabels[parentItem.category] || parentItem.category}
                               </span>
                             )}
@@ -457,11 +457,11 @@ export default function MenuItemSizesManagement() {
                           const hideTaille = parentItem && noCategoryTaille.includes(parentItem.category);
 
                           return hideTaille ? (
-                            <span className="text-sm italic" style={{ color: '#999999' }}>—</span>
+                            <span className="text-sm italic" style={{ color: '#6B7A90' }}>—</span>
                           ) : (
                             <span
                               className="px-3 py-1 rounded-full text-xs font-bold uppercase"
-                              style={{ backgroundColor: '#FFFAF0', color: '#FF8C00', border: '1px solid #FFD700' }}
+                              style={{ backgroundColor: '#EAF3FD', color: '#1E7FD8', border: '1px solid #4DB3E6' }}
                             >
                               {size.size}
                             </span>
@@ -469,13 +469,13 @@ export default function MenuItemSizesManagement() {
                         })()}
                       </td>
                       <td className="px-4 sm:px-6 py-3 sm:py-4">
-                        <span className="font-bold text-sm" style={{ color: '#FF8C00' }}>
-                          {Number(size.price).toFixed(2)} <span className="text-xs font-semibold" style={{ color: '#FFB347' }}>DA</span>
+                        <span className="font-bold text-sm" style={{ color: '#1E7FD8' }}>
+                          {Number(size.price).toFixed(2)} <span className="text-xs font-semibold" style={{ color: '#4DB3E6' }}>DA</span>
                         </span>
                       </td>
                       <td className="px-4 sm:px-6 py-3 sm:py-4">
                         <span className="text-sm font-medium" style={{ color: '#666666' }}>
-                          {Number(size.cost_price || 0).toFixed(2)} <span className="text-xs" style={{ color: '#999999' }}>DA</span>
+                          {Number(size.cost_price || 0).toFixed(2)} <span className="text-xs" style={{ color: '#6B7A90' }}>DA</span>
                         </span>
                       </td>
                       <td className="px-4 sm:px-6 py-3 sm:py-4">
@@ -525,21 +525,21 @@ export default function MenuItemSizesManagement() {
       {/* Add/Edit Size Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg border max-w-md w-full" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-md w-full" style={{ borderColor: '#4DB3E6' }}>
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b flex justify-between items-center" style={{ borderColor: '#FFD700' }}>
+            <div className="px-6 py-4 border-b flex justify-between items-center" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <Save size={18} style={{ color: '#FF8C00' }} />
+                <div className="p-2 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <Save size={18} style={{ color: '#1E7FD8' }} />
                 </div>
-                <h2 className="text-lg font-bold" style={{ color: '#333333' }}>
+                <h2 className="text-lg font-bold" style={{ color: '#1F2A44' }}>
                   {editingSize ? 'Modifier la configuration' : 'Définir une nouvelle taille'}
                 </h2>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="p-1 rounded-lg hover:bg-gray-100 transition-colors"
-                style={{ color: '#999999' }}
+                style={{ color: '#6B7A90' }}
               >
                 <X size={20} />
               </button>
@@ -548,14 +548,14 @@ export default function MenuItemSizesManagement() {
             <form onSubmit={handleSubmit} className="p-6 space-y-5">
               {/* Menu Item Select */}
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Article parent <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <select
                     required
                     className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer"
-                    style={{ borderColor: '#FFD700', color: '#333333' }}
+                    style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                     value={formData.menu_item_id}
                     onChange={(e) => {
                       const newItemId = parseInt(e.target.value);
@@ -579,21 +579,21 @@ export default function MenuItemSizesManagement() {
                       <option key={item.id} value={item.id}>{item.name}</option>
                     ))}
                   </select>
-                  <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                  <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 {/* Size Select */}
                 <div className="relative">
-                  <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                  <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                     Taille <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
                     <select
                       required
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer uppercase"
-                      style={{ borderColor: '#FFD700', color: '#333333' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                       value={formData.size}
                       onChange={(e) => setFormData({ ...formData, size: e.target.value as CreateMenuItemSizeData['size'] })}
                     >
@@ -619,7 +619,7 @@ export default function MenuItemSizesManagement() {
                         );
                       })()}
                     </select>
-                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
                   </div>
                   {(() => {
                     const usedSizesCount = sizes.filter(s =>
@@ -628,7 +628,7 @@ export default function MenuItemSizesManagement() {
                     ).length;
                     if (usedSizesCount >= 3 && formData.menu_item_id !== 0) {
                       return (
-                        <p className="text-xs mt-1 flex items-center gap-1" style={{ color: '#FF8C00' }}>
+                        <p className="text-xs mt-1 flex items-center gap-1" style={{ color: '#1E7FD8' }}>
                           <AlertCircle size={10} /> Toutes les tailles sont configurées
                         </p>
                       );
@@ -639,7 +639,7 @@ export default function MenuItemSizesManagement() {
 
                 {/* Sale Price */}
                 <div>
-                  <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                  <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                     Prix de vente (DA)
                   </label>
                   <input
@@ -648,7 +648,7 @@ export default function MenuItemSizesManagement() {
                     min="0"
                     step="0.01"
                     className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all font-bold"
-                    style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                    style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) || 0 })}
                     placeholder="0.00"
@@ -659,13 +659,13 @@ export default function MenuItemSizesManagement() {
 
 
               {/* Form Actions */}
-              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#FFD700' }}>
+              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#4DB3E6' }}>
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                   disabled={submitting}
                 >
@@ -674,9 +674,9 @@ export default function MenuItemSizesManagement() {
                 <button
                   type="submit"
                   className="flex-[2] px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                   disabled={submitting}
                 >
                   {submitting ? (
@@ -697,20 +697,20 @@ export default function MenuItemSizesManagement() {
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60] p-4">
-          <div className="bg-white rounded-lg border max-w-sm w-full p-6 text-center" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-sm w-full p-6 text-center" style={{ borderColor: '#4DB3E6' }}>
             <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: '#FEE2E2' }}>
               <Trash2 size={28} className="text-red-500" />
             </div>
-            <h2 className="text-xl font-bold mb-2" style={{ color: '#333333' }}>Supprimer la taille ?</h2>
-            <p className="mb-6 leading-relaxed" style={{ color: '#999999' }}>
+            <h2 className="text-xl font-bold mb-2" style={{ color: '#1F2A44' }}>Supprimer la taille ?</h2>
+            <p className="mb-6 leading-relaxed" style={{ color: '#6B7A90' }}>
               Cela supprimera définitivement cette taille de portion et sa recette d'ingrédients du système.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteConfirm(null)}
                 className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
                 Annuler
@@ -729,24 +729,24 @@ export default function MenuItemSizesManagement() {
       {/* Ingredients Management Modal */}
       {isIngredientsModalOpen && selectedSizeForIngredients && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg border max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col" style={{ borderColor: '#4DB3E6' }}>
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b flex justify-between items-start" style={{ borderColor: '#FFD700', background: 'linear-gradient(135deg, #FFFAF0, #FFFFFF)' }}>
+            <div className="px-6 py-4 border-b flex justify-between items-start" style={{ borderColor: '#4DB3E6', background: 'linear-gradient(135deg, #EAF3FD, #FFFFFF)' }}>
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span
                     className="px-3 py-0.5 rounded-full text-xs font-bold uppercase"
-                    style={{ backgroundColor: '#FFFAF0', color: '#FF8C00', border: '1px solid #FFD700' }}
+                    style={{ backgroundColor: '#EAF3FD', color: '#1E7FD8', border: '1px solid #4DB3E6' }}
                   >
                     Recette
                   </span>
-                  <span style={{ color: '#999999' }}>/</span>
-                  <span className="text-sm font-bold uppercase" style={{ color: '#999999' }}>{selectedSizeForIngredients.size}</span>
+                  <span style={{ color: '#6B7A90' }}>/</span>
+                  <span className="text-sm font-bold uppercase" style={{ color: '#6B7A90' }}>{selectedSizeForIngredients.size}</span>
                 </div>
-                <h2 className="text-xl font-bold" style={{ color: '#333333' }}>
+                <h2 className="text-xl font-bold" style={{ color: '#1F2A44' }}>
                   {selectedSizeForIngredients.menu_item_name}
                 </h2>
-                <p className="text-sm mt-0.5" style={{ color: '#999999' }}>Composition des ingrédients pour cette taille</p>
+                <p className="text-sm mt-0.5" style={{ color: '#6B7A90' }}>Composition des ingrédients pour cette taille</p>
               </div>
               <button
                 onClick={() => {
@@ -756,7 +756,7 @@ export default function MenuItemSizesManagement() {
                   setIsIngredientFormOpen(false);
                 }}
                 className="p-1 rounded-lg hover:bg-gray-100 transition-colors"
-                style={{ color: '#999999' }}
+                style={{ color: '#6B7A90' }}
               >
                 <X size={22} />
               </button>
@@ -766,20 +766,20 @@ export default function MenuItemSizesManagement() {
               {/* Ingredients Header */}
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                    <Cookie size={20} style={{ color: '#FF8C00' }} />
+                  <div className="p-2 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                    <Cookie size={20} style={{ color: '#1E7FD8' }} />
                   </div>
                   <div>
-                    <h3 className="font-semibold" style={{ color: '#333333' }}>Ingrédients actifs</h3>
-                    <p className="text-xs" style={{ color: '#999999' }}>{sizeIngredients.length} ingrédient(s) listé(s)</p>
+                    <h3 className="font-semibold" style={{ color: '#1F2A44' }}>Ingrédients actifs</h3>
+                    <p className="text-xs" style={{ color: '#6B7A90' }}>{sizeIngredients.length} ingrédient(s) listé(s)</p>
                   </div>
                 </div>
                 <button
                   onClick={openNewIngredientForm}
                   className="px-4 py-2 rounded-lg font-medium text-white transition-all flex items-center gap-2"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                 >
                   <Plus size={16} />
                   Ajouter un ingrédient
@@ -788,10 +788,10 @@ export default function MenuItemSizesManagement() {
 
               {/* Ingredients List */}
               {sizeIngredients.length === 0 ? (
-                <div className="bg-white rounded-lg border p-10 text-center" style={{ borderColor: '#FFD700' }}>
-                  <Cookie size={40} className="mx-auto mb-3" style={{ color: '#999999' }} />
-                  <p className="font-medium" style={{ color: '#333333' }}>Aucun ingrédient défini</p>
-                  <p className="text-sm mt-1" style={{ color: '#999999' }}>Ajoutez des ingrédients pour configurer la recette.</p>
+                <div className="bg-white rounded-lg border p-10 text-center" style={{ borderColor: '#4DB3E6' }}>
+                  <Cookie size={40} className="mx-auto mb-3" style={{ color: '#6B7A90' }} />
+                  <p className="font-medium" style={{ color: '#1F2A44' }}>Aucun ingrédient défini</p>
+                  <p className="text-sm mt-1" style={{ color: '#6B7A90' }}>Ajoutez des ingrédients pour configurer la recette.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -799,14 +799,14 @@ export default function MenuItemSizesManagement() {
                     <div
                       key={sizeIngredient.id}
                       className="bg-white rounded-lg border p-4 hover:shadow-lg transition-all"
-                      style={{ borderColor: '#FFD700' }}
+                      style={{ borderColor: '#4DB3E6' }}
                     >
                       <div className="flex justify-between items-start">
                         <div>
-                          <h4 className="font-bold mb-1" style={{ color: '#333333' }}>{sizeIngredient.ingredient.name}</h4>
+                          <h4 className="font-bold mb-1" style={{ color: '#1F2A44' }}>{sizeIngredient.ingredient.name}</h4>
                           <div className="flex items-baseline gap-1">
-                            <span className="text-xl font-bold" style={{ color: '#FF8C00' }}>{Number(sizeIngredient.quantity).toFixed(2)}</span>
-                            <span className="text-xs font-semibold uppercase" style={{ color: '#999999' }}>{sizeIngredient.ingredient.unit}</span>
+                            <span className="text-xl font-bold" style={{ color: '#1E7FD8' }}>{Number(sizeIngredient.quantity).toFixed(2)}</span>
+                            <span className="text-xs font-semibold uppercase" style={{ color: '#6B7A90' }}>{sizeIngredient.ingredient.unit}</span>
                           </div>
                         </div>
                         <div className="flex gap-1">
@@ -837,12 +837,12 @@ export default function MenuItemSizesManagement() {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 border-t flex justify-end" style={{ borderColor: '#FFD700' }}>
+            <div className="px-6 py-4 border-t flex justify-end" style={{ borderColor: '#4DB3E6' }}>
               <button
                 onClick={() => setIsIngredientsModalOpen(false)}
                 className="px-6 py-2 rounded-lg border font-medium transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
                 Fermer
@@ -855,20 +855,20 @@ export default function MenuItemSizesManagement() {
       {/* Add/Edit Ingredient Modal */}
       {isIngredientFormOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[70] p-4">
-          <div className="bg-white rounded-lg border max-w-sm w-full" style={{ borderColor: '#FFD700' }}>
-            <div className="px-6 py-4 border-b flex justify-between items-center" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-sm w-full" style={{ borderColor: '#4DB3E6' }}>
+            <div className="px-6 py-4 border-b flex justify-between items-center" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center gap-2">
-                <div className="p-2 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <Plus size={16} style={{ color: '#FF8C00' }} />
+                <div className="p-2 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <Plus size={16} style={{ color: '#1E7FD8' }} />
                 </div>
-                <h3 className="font-bold" style={{ color: '#333333' }}>
+                <h3 className="font-bold" style={{ color: '#1F2A44' }}>
                   {editingSizeIngredient ? 'Modifier le ratio' : 'Ajouter un composant'}
                 </h3>
               </div>
               <button
                 onClick={() => setIsIngredientFormOpen(false)}
                 className="p-1 rounded-lg hover:bg-gray-100 transition-colors"
-                style={{ color: '#999999' }}
+                style={{ color: '#6B7A90' }}
               >
                 <X size={18} />
               </button>
@@ -876,14 +876,14 @@ export default function MenuItemSizesManagement() {
 
             <form onSubmit={handleIngredientSubmit} className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Ingrédient <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
                   <select
                     required
                     className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer"
-                    style={{ borderColor: '#FFD700', color: '#333333' }}
+                    style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                     value={ingredientFormData.ingredient_id}
                     onChange={(e) => setIngredientFormData({ ...ingredientFormData, ingredient_id: parseInt(e.target.value) })}
                     disabled={editingSizeIngredient !== null}
@@ -895,12 +895,12 @@ export default function MenuItemSizesManagement() {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                  <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Quantité <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -909,20 +909,20 @@ export default function MenuItemSizesManagement() {
                   min="0"
                   step="0.01"
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all font-bold"
-                  style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                   value={ingredientFormData.quantity}
                   onChange={(e) => setIngredientFormData({ ...ingredientFormData, quantity: parseFloat(e.target.value) || 0 })}
                   placeholder="0.00"
                 />
               </div>
 
-              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#FFD700' }}>
+              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#4DB3E6' }}>
                 <button
                   type="button"
                   onClick={() => setIsIngredientFormOpen(false)}
                   className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                 >
                   Annuler
@@ -930,9 +930,9 @@ export default function MenuItemSizesManagement() {
                 <button
                   type="submit"
                   className="flex-[2] px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { if (!submittingIngredient) e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { if (!submittingIngredient) e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                   disabled={submittingIngredient}
                 >
                   {submittingIngredient ? <Loader2 size={16} className="animate-spin" /> : 'Confirmer'}
@@ -946,18 +946,18 @@ export default function MenuItemSizesManagement() {
       {/* Ingredient Delete Confirmation */}
       {deleteIngredientConfirm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[80] p-4">
-          <div className="bg-white rounded-lg border max-w-xs w-full p-6 text-center" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-xs w-full p-6 text-center" style={{ borderColor: '#4DB3E6' }}>
             <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: '#FEE2E2' }}>
               <Trash2 size={24} className="text-red-500" />
             </div>
-            <h3 className="text-lg font-bold mb-2" style={{ color: '#333333' }}>Supprimer l'ingrédient ?</h3>
-            <p className="text-sm mb-5" style={{ color: '#999999' }}>Cela modifiera le ratio de la recette pour cette taille.</p>
+            <h3 className="text-lg font-bold mb-2" style={{ color: '#1F2A44' }}>Supprimer l'ingrédient ?</h3>
+            <p className="text-sm mb-5" style={{ color: '#6B7A90' }}>Cela modifiera le ratio de la recette pour cette taille.</p>
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteIngredientConfirm(null)}
                 className="flex-1 px-3 py-2 rounded-lg font-medium transition-all border text-sm"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
                 Annuler

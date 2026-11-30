@@ -209,7 +209,7 @@ export default function CashierSidebar({
 
   const getNotifMeta = (type: string) => {
     switch (type) {
-      case 'order':      return { emoji: '🛒', color: '#f97316', bg: 'rgba(249,115,22,0.12)', border: 'rgba(249,115,22,0.25)' };
+      case 'order':      return { emoji: '🛒', color: '#1E7FD8', bg: 'rgba(249,115,22,0.12)', border: 'rgba(249,115,22,0.25)' };
       case 'alert':      return { emoji: '⚠️', color: '#ef4444', bg: 'rgba(239,68,68,0.12)',  border: 'rgba(239,68,68,0.25)'  };
       case 'ingredient': return { emoji: '📦', color: '#8b5cf6', bg: 'rgba(139,92,246,0.12)', border: 'rgba(139,92,246,0.25)' };
       case 'table':      return { emoji: '🪑', color: '#06b6d4', bg: 'rgba(6,182,212,0.12)',   border: 'rgba(6,182,212,0.25)'  };
@@ -263,7 +263,7 @@ export default function CashierSidebar({
   return (
     <>
       {/* ── Mobile top bar ─────────────────────────────────────────── */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-14 z-40 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 shadow-lg flex items-center justify-between px-4">
+      <div className="md:hidden fixed top-0 left-0 right-0 h-14 z-40 bg-gradient-to-r from-sky-600 via-sky-500 to-sky-500 shadow-lg flex items-center justify-between px-4">
         <div className="flex items-center gap-3">
           <button
             onClick={onMobileOpen}
@@ -339,7 +339,7 @@ export default function CashierSidebar({
                 border: '1.5px solid rgba(249,115,22,0.2)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                <Bell size={14} style={{ color: '#f97316' }} />
+                <Bell size={14} style={{ color: '#1E7FD8' }} />
               </div>
               <div>
                 <p style={{ fontSize: 12, fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', lineHeight: 1 }}>Notifications</p>
@@ -354,7 +354,7 @@ export default function CashierSidebar({
                 style={{
                   display: 'flex', alignItems: 'center', gap: 4,
                   padding: '5px 10px',
-                  background: 'linear-gradient(135deg,#f97316,#ea580c)',
+                  background: 'linear-gradient(135deg,#1E7FD8,#1769B8)',
                   color: '#fff', border: 'none', borderRadius: 8,
                   fontSize: 10, fontWeight: 700, cursor: 'pointer',
                   boxShadow: '0 3px 8px rgba(249,115,22,0.28)',
@@ -417,7 +417,7 @@ export default function CashierSidebar({
                           position: 'absolute', left: 5, top: '50%',
                           transform: 'translateY(-50%)',
                           width: 5, height: 5, borderRadius: '50%',
-                          background: '#f97316',
+                          background: '#1E7FD8',
                           boxShadow: '0 0 0 2.5px rgba(249,115,22,0.2)',
                         }} />
                       )}
@@ -472,7 +472,7 @@ export default function CashierSidebar({
                           style={{
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             width: 28, height: 28, flexShrink: 0,
-                            background: 'linear-gradient(135deg,#f97316,#ea580c)',
+                            background: 'linear-gradient(135deg,#1E7FD8,#1769B8)',
                             border: 'none', borderRadius: 8, cursor: 'pointer',
                             color: '#fff',
                             boxShadow: '0 2px 8px rgba(249,115,22,0.35)',
@@ -502,7 +502,7 @@ export default function CashierSidebar({
               onClick={() => setShowNotifications(false)}
               style={{
                 display: 'flex', alignItems: 'center', gap: 4,
-                fontSize: 11, fontWeight: 700, color: '#f97316',
+                fontSize: 11, fontWeight: 700, color: '#1E7FD8',
                 textDecoration: 'none', letterSpacing: '0.02em',
               }}
             >
@@ -531,7 +531,7 @@ export default function CashierSidebar({
         ].join(' ')}
       >
         {/* Header */}
-        <div className="h-20 px-4 border-b border-white/10 flex items-center justify-between bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 relative overflow-hidden shrink-0">
+        <div className="h-20 px-4 border-b border-white/10 flex items-center justify-between bg-gradient-to-br from-sky-600 via-sky-500 to-sky-500 relative overflow-hidden shrink-0">
           <div className="absolute inset-0 opacity-20 pointer-events-none overflow-hidden">
             <div className="absolute -top-12 -left-12 w-36 h-36 bg-white rounded-full blur-2xl" />
             <div className="absolute -bottom-12 -right-12 w-36 h-36 bg-white rounded-full blur-2xl" />
@@ -570,8 +570,8 @@ export default function CashierSidebar({
         {/* Session info strip — desktop only, collapsed hides text */}
         {!isMobile && (
           <div className={`px-3 py-2.5 bg-gray-50 border-b border-gray-100 flex items-center gap-2.5 shrink-0 ${isCollapsed ? 'justify-center' : ''}`}>
-            <div className="w-7 h-7 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
-              <User size={14} className="text-orange-600" />
+            <div className="w-7 h-7 rounded-lg bg-sky-100 flex items-center justify-center shrink-0">
+              <User size={14} className="text-sky-600" />
             </div>
             {!isCollapsed && (
               <div className="flex-1 min-w-0">
@@ -601,8 +601,8 @@ export default function CashierSidebar({
                   'flex items-center py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 group relative w-full',
                   isCollapsed && !isMobile ? 'justify-center px-0' : 'gap-3 px-3',
                   isActive
-                    ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-md shadow-orange-400/30'
-                    : 'text-gray-600 hover:bg-orange-50 hover:text-orange-600',
+                    ? 'bg-gradient-to-r from-sky-500 to-sky-500 text-white shadow-md shadow-sky-400/30'
+                    : 'text-gray-600 hover:bg-sky-50 hover:text-sky-600',
                 ].join(' ')}
               >
                 <Icon
@@ -617,7 +617,7 @@ export default function CashierSidebar({
                 {item.badge !== null && item.badge !== undefined && (
                   <span className={[
                     'flex items-center justify-center font-bold text-[11px] rounded-full leading-none',
-                    isActive ? 'bg-white/25 text-white' : 'bg-orange-500 text-white',
+                    isActive ? 'bg-white/25 text-white' : 'bg-sky-500 text-white',
                     showLabels ? 'min-w-[20px] h-5 px-1.5' : 'absolute top-0.5 right-0.5 min-w-[15px] h-[15px] text-[9px]',
                   ].join(' ')}>
                     {(item.badge as number) > 99 ? '99+' : item.badge}
@@ -628,7 +628,7 @@ export default function CashierSidebar({
                   <div className="absolute left-full ml-3 top-1/2 -translate-y-1/2 px-2.5 py-1.5 bg-gray-900 text-white text-xs font-semibold rounded-lg shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 whitespace-nowrap z-[200]">
                     {item.label}
                     {item.badge !== null && item.badge !== undefined && (
-                      <span className="ml-1.5 inline-flex items-center justify-center w-4 h-4 rounded-full bg-orange-500 text-[9px] font-bold">
+                      <span className="ml-1.5 inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-[9px] font-bold">
                         {item.badge}
                       </span>
                     )}
@@ -646,7 +646,7 @@ export default function CashierSidebar({
             ref={desktopBellRef}
             onClick={() => setShowNotifications(v => !v)}
             className={[
-              'w-full flex items-center rounded-xl text-xs font-medium text-gray-600 hover:bg-orange-50 hover:text-orange-600 transition-all py-2.5',
+              'w-full flex items-center rounded-xl text-xs font-medium text-gray-600 hover:bg-sky-50 hover:text-sky-600 transition-all py-2.5',
               isCollapsed && !isMobile ? 'justify-center px-0' : 'gap-3 px-3',
             ].join(' ')}
             title="Notifications"
@@ -654,7 +654,7 @@ export default function CashierSidebar({
             <div className="relative shrink-0">
               <Bell size={17} />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[14px] h-3.5 bg-orange-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center px-0.5">
+                <span className="absolute -top-1 -right-1 min-w-[14px] h-3.5 bg-sky-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center px-0.5">
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
               )}
@@ -663,7 +663,7 @@ export default function CashierSidebar({
               <>
                 <span className="flex-1 text-left">Notifications</span>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full">{unreadCount}</span>
+                  <span className="px-2 py-0.5 bg-sky-100 text-sky-700 text-[10px] font-bold rounded-full">{unreadCount}</span>
                 )}
               </>
             )}
@@ -676,8 +676,8 @@ export default function CashierSidebar({
           ].join(' ')}>
             {isMobile && (
               <div className="flex items-center gap-2 overflow-hidden">
-                <div className="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
-                  <User size={15} className="text-orange-600" />
+                <div className="w-8 h-8 rounded-lg bg-sky-100 flex items-center justify-center shrink-0">
+                  <User size={15} className="text-sky-600" />
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="text-xs font-bold text-gray-800 truncate">{auth?.user || 'Caissier'}</span>

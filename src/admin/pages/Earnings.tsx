@@ -63,8 +63,8 @@ const EarningsDashboard: React.FC = () => {
             <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
                 <div className="flex items-center justify-center py-12">
                     <div className="text-center">
-                        <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-                        <p style={{ color: '#999999' }}>Chargement des données de gains...</p>
+                        <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+                        <p style={{ color: '#6B7A90' }}>Chargement des données de gains...</p>
                     </div>
                 </div>
             </div>
@@ -100,10 +100,10 @@ const EarningsDashboard: React.FC = () => {
             <div className="mb-6 lg:mb-8">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+                        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
                             <FaChartLine /> Analyse des gains nets
                         </h1>
-                        <p className="text-sm sm:text-base" style={{ color: '#999999' }}>
+                        <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>
                             Surveillez la rentabilité et la santé financière de votre restaurant
                         </p>
                     </div>
@@ -112,9 +112,9 @@ const EarningsDashboard: React.FC = () => {
                             onClick={fetchData}
                             disabled={loading}
                             className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                            style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                            style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                             onMouseEnter={(e) => {
-                                if (!loading) e.currentTarget.style.backgroundColor = '#FFFAF0';
+                                if (!loading) e.currentTarget.style.backgroundColor = '#EAF3FD';
                             }}
                             onMouseLeave={(e) => {
                                 e.currentTarget.style.backgroundColor = 'transparent';
@@ -128,15 +128,15 @@ const EarningsDashboard: React.FC = () => {
             </div>
 
             {/* Date Range Filter Bar */}
-            <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
                 <div className="flex items-center gap-2">
-                    <Calendar size={16} style={{ color: '#FF8C00' }} />
-                    <span className="text-sm font-medium" style={{ color: '#333333' }}>Période :</span>
+                    <Calendar size={16} style={{ color: '#1E7FD8' }} />
+                    <span className="text-sm font-medium" style={{ color: '#1F2A44' }}>Période :</span>
                 </div>
                 <div className="relative">
                     <select
                         className="pl-4 pr-10 py-2 rounded-lg border focus:outline-none cursor-pointer appearance-none text-sm font-medium"
-                        style={{ borderColor: '#FFD700', color: '#333333' }}
+                        style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                         value={dateRange}
                         onChange={(e) => setDateRange(e.target.value)}
                     >
@@ -147,17 +147,17 @@ const EarningsDashboard: React.FC = () => {
                         <option>Mois dernier</option>
                         <option>Cette année</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
                 </div>
             </div>
 
             {/* Summary Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 {/* Net Period Earnings */}
-                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#FFD700' }}>
+                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#4DB3E6' }}>
                     <div className="flex items-center justify-between mb-2">
-                        <div className="p-2.5 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                            <TrendingUp size={20} style={{ color: '#FF8C00' }} />
+                        <div className="p-2.5 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                            <TrendingUp size={20} style={{ color: '#1E7FD8' }} />
                         </div>
                         {summary.change_percentage !== 0 && (
                             <span className={`flex items-center text-xs font-semibold px-2 py-0.5 rounded-full ${summary.change_percentage > 0 ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600'}`}>
@@ -166,61 +166,61 @@ const EarningsDashboard: React.FC = () => {
                             </span>
                         )}
                     </div>
-                    <p className="text-xs font-medium" style={{ color: '#999999' }}>Gains nets (période)</p>
-                    <p className="text-xl font-bold mt-1" style={{ color: summary.current_earnings >= 0 ? '#333333' : '#EF4444' }}>
+                    <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Gains nets (période)</p>
+                    <p className="text-xl font-bold mt-1" style={{ color: summary.current_earnings >= 0 ? '#1F2A44' : '#EF4444' }}>
                         {formatCurrency(summary.current_earnings)}
                     </p>
-                    <p className="text-xs mt-1" style={{ color: '#999999' }}>vs {formatCurrency(summary.previous_earnings)} précédente</p>
+                    <p className="text-xs mt-1" style={{ color: '#6B7A90' }}>vs {formatCurrency(summary.previous_earnings)} précédente</p>
                 </div>
 
                 {/* Today */}
-                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#FFD700' }}>
+                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#4DB3E6' }}>
                     <div className="mb-2">
-                        <div className="p-2.5 rounded-lg inline-block" style={{ backgroundColor: '#FFFAF0' }}>
-                            <Calendar size={20} style={{ color: '#FF8C00' }} />
+                        <div className="p-2.5 rounded-lg inline-block" style={{ backgroundColor: '#EAF3FD' }}>
+                            <Calendar size={20} style={{ color: '#1E7FD8' }} />
                         </div>
                     </div>
-                    <p className="text-xs font-medium" style={{ color: '#999999' }}>Gains aujourd'hui</p>
-                    <p className="text-xl font-bold mt-1" style={{ color: summary.today_earnings >= 0 ? '#333333' : '#EF4444' }}>
+                    <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Gains aujourd'hui</p>
+                    <p className="text-xl font-bold mt-1" style={{ color: summary.today_earnings >= 0 ? '#1F2A44' : '#EF4444' }}>
                         {formatCurrency(summary.today_earnings)}
                     </p>
                 </div>
 
                 {/* Month */}
-                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#FFD700' }}>
+                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#4DB3E6' }}>
                     <div className="mb-2">
-                        <div className="p-2.5 rounded-lg inline-block" style={{ backgroundColor: '#FFFAF0' }}>
-                            <Activity size={20} style={{ color: '#FF8C00' }} />
+                        <div className="p-2.5 rounded-lg inline-block" style={{ backgroundColor: '#EAF3FD' }}>
+                            <Activity size={20} style={{ color: '#1E7FD8' }} />
                         </div>
                     </div>
-                    <p className="text-xs font-medium" style={{ color: '#999999' }}>Gains ce mois-ci</p>
-                    <p className="text-xl font-bold mt-1" style={{ color: summary.month_earnings >= 0 ? '#333333' : '#EF4444' }}>
+                    <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Gains ce mois-ci</p>
+                    <p className="text-xl font-bold mt-1" style={{ color: summary.month_earnings >= 0 ? '#1F2A44' : '#EF4444' }}>
                         {formatCurrency(summary.month_earnings)}
                     </p>
                 </div>
 
                 {/* Health Status */}
-                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#FFD700' }}>
+                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#4DB3E6' }}>
                     <div className="mb-2">
-                        <div className="p-2.5 rounded-lg inline-block" style={{ backgroundColor: '#FFFAF0' }}>
-                            <CheckCircle2 size={20} style={{ color: '#FF8C00' }} />
+                        <div className="p-2.5 rounded-lg inline-block" style={{ backgroundColor: '#EAF3FD' }}>
+                            <CheckCircle2 size={20} style={{ color: '#1E7FD8' }} />
                         </div>
                     </div>
-                    <p className="text-xs font-medium" style={{ color: '#999999' }}>Ratio de rentabilité</p>
-                    <p className="text-xl font-bold mt-1" style={{ color: '#333333' }}>
+                    <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Ratio de rentabilité</p>
+                    <p className="text-xl font-bold mt-1" style={{ color: '#1F2A44' }}>
                         {performance.profitable_days}/{performance.profitable_days + performance.loss_days} jours
                     </p>
-                    <p className="text-xs mt-1" style={{ color: '#999999' }}>Bénéficiaires vs déficitaires</p>
+                    <p className="text-xs mt-1" style={{ color: '#6B7A90' }}>Bénéficiaires vs déficitaires</p>
                 </div>
             </div>
 
             {/* Charts Section */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
                 {/* Main Line Chart */}
-                <div className="lg:col-span-2 bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
+                <div className="lg:col-span-2 bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
                     <div className="mb-4">
-                        <h3 className="text-base font-bold" style={{ color: '#333333' }}>Tendance des gains</h3>
-                        <p className="text-xs" style={{ color: '#999999' }}>Rentabilité nette jour par jour</p>
+                        <h3 className="text-base font-bold" style={{ color: '#1F2A44' }}>Tendance des gains</h3>
+                        <p className="text-xs" style={{ color: '#6B7A90' }}>Rentabilité nette jour par jour</p>
                     </div>
                     <div className="h-[320px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
@@ -245,7 +245,7 @@ const EarningsDashboard: React.FC = () => {
                                     contentStyle={{
                                         backgroundColor: '#fff',
                                         borderRadius: '8px',
-                                        border: '1px solid #FFD700',
+                                        border: '1px solid #4DB3E6',
                                         boxShadow: 'none'
                                     }}
                                     formatter={(val: number) => [formatCurrency(val), 'Gains']}
@@ -266,9 +266,9 @@ const EarningsDashboard: React.FC = () => {
                 </div>
 
                 {/* Comparison Bar Chart */}
-                <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
-                    <h3 className="text-base font-bold mb-1" style={{ color: '#333333' }}>Comparaison de période</h3>
-                    <p className="text-xs mb-4" style={{ color: '#999999' }}>Cette période vs précédente — {getDaysFromRange(dateRange)} jours</p>
+                <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
+                    <h3 className="text-base font-bold mb-1" style={{ color: '#1F2A44' }}>Comparaison de période</h3>
+                    <p className="text-xs mb-4" style={{ color: '#6B7A90' }}>Cette période vs précédente — {getDaysFromRange(dateRange)} jours</p>
                     <div className="h-[260px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={comparison_chart} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
@@ -281,8 +281,8 @@ const EarningsDashboard: React.FC = () => {
                                 />
                                 <YAxis hide />
                                 <Tooltip
-                                    cursor={{ fill: '#FFFAF0' }}
-                                    contentStyle={{ borderRadius: '8px', border: '1px solid #FFD700', boxShadow: 'none' }}
+                                    cursor={{ fill: '#EAF3FD' }}
+                                    contentStyle={{ borderRadius: '8px', border: '1px solid #4DB3E6', boxShadow: 'none' }}
                                     formatter={(val: number) => [formatCurrency(val), 'Gains']}
                                 />
                                 <Bar dataKey="amount" radius={[10, 10, 0, 0]}>
@@ -293,8 +293,8 @@ const EarningsDashboard: React.FC = () => {
                             </BarChart>
                         </ResponsiveContainer>
                     </div>
-                    <div className="mt-3 p-3 rounded-lg flex items-center justify-between" style={{ backgroundColor: '#FFFAF0', border: '1px solid #FFD700' }}>
-                        <span className="text-sm" style={{ color: '#999999' }}>Différence</span>
+                    <div className="mt-3 p-3 rounded-lg flex items-center justify-between" style={{ backgroundColor: '#EAF3FD', border: '1px solid #4DB3E6' }}>
+                        <span className="text-sm" style={{ color: '#6B7A90' }}>Différence</span>
                         <span className="text-base font-bold" style={{ color: summary.current_earnings >= summary.previous_earnings ? '#16a34a' : '#EF4444' }}>
                             {summary.current_earnings >= summary.previous_earnings ? '+' : ''}
                             {formatCurrency(summary.current_earnings - summary.previous_earnings)}
@@ -306,8 +306,8 @@ const EarningsDashboard: React.FC = () => {
             {/* Performance & Insights */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {/* Performance Indicators */}
-                <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
-                    <h3 className="text-base font-bold mb-4 flex items-center gap-2" style={{ color: '#333333' }}>
+                <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
+                    <h3 className="text-base font-bold mb-4 flex items-center gap-2" style={{ color: '#1F2A44' }}>
                         <TrendingUp size={18} style={{ color: '#16a34a' }} />
                         Performances
                     </h3>
@@ -339,12 +339,12 @@ const EarningsDashboard: React.FC = () => {
                         </div>
 
                         <div className="grid grid-cols-2 gap-3">
-                            <div className="p-3 rounded-lg text-center" style={{ backgroundColor: '#FFFAF0', border: '1px solid #FFD700' }}>
-                                <p className="text-xs font-medium mb-1" style={{ color: '#999999' }}>Jours bénéficiaires</p>
+                            <div className="p-3 rounded-lg text-center" style={{ backgroundColor: '#EAF3FD', border: '1px solid #4DB3E6' }}>
+                                <p className="text-xs font-medium mb-1" style={{ color: '#6B7A90' }}>Jours bénéficiaires</p>
                                 <p className="text-2xl font-bold text-green-600">{performance.profitable_days}</p>
                             </div>
-                            <div className="p-3 rounded-lg text-center" style={{ backgroundColor: '#FFFAF0', border: '1px solid #FFD700' }}>
-                                <p className="text-xs font-medium mb-1" style={{ color: '#999999' }}>Jours déficitaires</p>
+                            <div className="p-3 rounded-lg text-center" style={{ backgroundColor: '#EAF3FD', border: '1px solid #4DB3E6' }}>
+                                <p className="text-xs font-medium mb-1" style={{ color: '#6B7A90' }}>Jours déficitaires</p>
                                 <p className="text-2xl font-bold text-red-600">{performance.loss_days}</p>
                             </div>
                         </div>
@@ -352,8 +352,8 @@ const EarningsDashboard: React.FC = () => {
                 </div>
 
                 {/* Insights & Warnings */}
-                <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
-                    <h3 className="text-base font-bold mb-4 flex items-center gap-2" style={{ color: '#333333' }}>
+                <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
+                    <h3 className="text-base font-bold mb-4 flex items-center gap-2" style={{ color: '#1F2A44' }}>
                         <Info size={18} style={{ color: '#3B82F6' }} />
                         Analyses financières
                     </h3>
@@ -383,8 +383,8 @@ const EarningsDashboard: React.FC = () => {
                             </div>
                         )}
 
-                        <div className="p-3 rounded-lg border border-dashed" style={{ borderColor: '#FFD700' }}>
-                            <h4 className="text-sm font-semibold mb-1" style={{ color: '#333333' }}>💡 Astuce opérationnelle</h4>
+                        <div className="p-3 rounded-lg border border-dashed" style={{ borderColor: '#4DB3E6' }}>
+                            <h4 className="text-sm font-semibold mb-1" style={{ color: '#1F2A44' }}>💡 Astuce opérationnelle</h4>
                             <p className="text-sm italic" style={{ color: '#666666' }}>« Concentrez-vous sur la réduction des gaspillages pendant les week-ends. Même une réduction de 5 % des pertes peut améliorer sensiblement les gains mensuels nets. »</p>
                         </div>
                     </div>

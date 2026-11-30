@@ -49,7 +49,7 @@ export default function CashierNavbar() {
   ];
 
   return (
-    <nav className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 shadow-xl relative">
+    <nav className="bg-gradient-to-r from-sky-600 via-sky-500 to-sky-500 shadow-xl relative">
       {/* Animated background pattern */}
       <div className="absolute inset-0 opacity-10 overflow-hidden">
         <div className="absolute w-96 h-96 bg-white rounded-full -top-48 -left-48 blur-3xl"></div>
@@ -80,7 +80,7 @@ export default function CashierNavbar() {
                   key={item.to}
                   to={item.to}
                   className={`flex items-center gap-1.5 lg:gap-2 px-3 lg:px-5 py-2 lg:py-2.5 rounded-xl transition-all font-semibold text-xs lg:text-sm whitespace-nowrap ${isActive
-                    ? 'bg-white text-orange-600 shadow-lg'
+                    ? 'bg-white text-sky-600 shadow-lg'
                     : 'text-white/90 hover:bg-white/10 hover:text-white'
                     }`}
                 >
@@ -120,10 +120,10 @@ export default function CashierNavbar() {
 
                   <div className="absolute right-0 top-full mt-2 w-80 lg:w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-[100] animate-in slide-in-from-top-2 duration-200">
                     {/* Header */}
-                    <div className="px-5 py-4 bg-gradient-to-r from-orange-50 to-white border-b border-gray-100 flex items-center justify-between">
+                    <div className="px-5 py-4 bg-gradient-to-r from-sky-50 to-white border-b border-gray-100 flex items-center justify-between">
                       <h3 className="font-bold text-gray-800">Notifications</h3>
                       {unreadCount > 0 && (
-                        <span className="px-3 py-1 bg-orange-500 text-white rounded-full text-xs font-bold">
+                        <span className="px-3 py-1 bg-sky-500 text-white rounded-full text-xs font-bold">
                           {unreadCount} nouveaux
                         </span>
                       )}
@@ -141,16 +141,16 @@ export default function CashierNavbar() {
                           <button
                             key={notif.id}
                             onClick={() => handleNotificationClick(notif.id)}
-                            className="w-full px-5 py-4 border-b border-gray-50 hover:bg-orange-50/50 transition-colors text-left group"
+                            className="w-full px-5 py-4 border-b border-gray-50 hover:bg-sky-50/50 transition-colors text-left group"
                           >
                             <div className="flex items-start gap-3">
                               {!notif.is_read && (
-                                <div className="w-2 h-2 bg-orange-500 rounded-full mt-2 shrink-0 animate-pulse"></div>
+                                <div className="w-2 h-2 bg-sky-500 rounded-full mt-2 shrink-0 animate-pulse"></div>
                               )}
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-start gap-2 mb-1">
                                   <span className="text-lg shrink-0">{getNotificationIcon(notif.notification_type)}</span>
-                                  <p className={`text-sm ${!notif.is_read ? 'font-bold text-gray-900' : 'font-medium text-gray-700'} group-hover:text-orange-600 transition-colors`}>
+                                  <p className={`text-sm ${!notif.is_read ? 'font-bold text-gray-900' : 'font-medium text-gray-700'} group-hover:text-sky-600 transition-colors`}>
                                     {notif.title}
                                   </p>
                                 </div>
@@ -171,7 +171,7 @@ export default function CashierNavbar() {
                             onClick={async () => {
                               await markAllAsRead();
                             }}
-                            className="w-full py-3 text-center text-sm font-semibold text-orange-600 hover:bg-orange-50 transition-colors"
+                            className="w-full py-3 text-center text-sm font-semibold text-sky-600 hover:bg-sky-50 transition-colors"
                           >
                             Tout marquer comme lu
                           </button>

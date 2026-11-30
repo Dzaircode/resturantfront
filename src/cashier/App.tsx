@@ -14,7 +14,7 @@ export default function CashierApp() {
 
   return (
     <PendingOrdersProvider>
-      <div className="flex min-h-screen bg-gradient-to-br from-gray-50 via-white to-orange-50/30">
+      <div className="flex min-h-screen bg-gradient-to-br from-gray-50 via-white to-sky-50/30">
         <CashierSidebar
           isMobileOpen={isMobileSidebarOpen}
           onMobileClose={() => setIsMobileSidebarOpen(false)}

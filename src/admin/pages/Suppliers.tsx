@@ -129,10 +129,10 @@ export default function SuppliersManagement() {
     <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
       {/* Header */}
       <div className="mb-6 lg:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
           <FaBox /> Gestion des fournisseurs
         </h1>
-        <p className="text-sm sm:text-base" style={{ color: '#999999' }}>Gérez les fournisseurs et suivez les dettes</p>
+        <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>Gérez les fournisseurs et suivez les dettes</p>
       </div>
 
       {/* Error Message */}
@@ -153,7 +153,7 @@ export default function SuppliersManagement() {
       )}
 
       {/* Actions Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-col sm:flex-row gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-col sm:flex-row gap-4" style={{ borderColor: '#4DB3E6' }}>
         <div className="relative flex-grow">
           <Search size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
           <input
@@ -171,14 +171,14 @@ export default function SuppliersManagement() {
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
             className="w-full pl-4 pr-10 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer text-sm font-semibold"
-            style={{ borderColor: '#FFD700', color: '#FF8C00', backgroundColor: '#FFFFFF' }}
+            style={{ borderColor: '#4DB3E6', color: '#1E7FD8', backgroundColor: '#FFFFFF' }}
           >
             <option value="all">Tous les types</option>
             {availableTypes.map(type => (
               <option key={type} value={type}>{type}</option>
             ))}
           </select>
-          <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#FF8C00' }} />
+          <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#1E7FD8' }} />
         </div>
 
 
@@ -186,15 +186,15 @@ export default function SuppliersManagement() {
           <button
             onClick={fetchSuppliers}
             className="p-2 border rounded-lg transition-all hover:bg-gray-50"
-            style={{ borderColor: '#FFD700' }}
+            style={{ borderColor: '#4DB3E6' }}
             disabled={loading}
           >
-            <RefreshCw size={18} className={loading ? 'animate-spin' : ''} style={{ color: '#FF8C00' }} />
+            <RefreshCw size={18} className={loading ? 'animate-spin' : ''} style={{ color: '#1E7FD8' }} />
           </button>
           <button
             onClick={openNewModal}
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-white transition-all"
-            style={{ backgroundColor: '#FF8C00' }}
+            style={{ backgroundColor: '#1E7FD8' }}
           >
             <Plus size={18} />
             Ajouter un fournisseur
@@ -204,17 +204,17 @@ export default function SuppliersManagement() {
 
       {/* Suppliers Grid */}
       {loading ? (
-        <div className="bg-white rounded-lg border p-8 flex items-center justify-center" style={{ borderColor: '#FFD700' }}>
-          <Loader2 size={32} className="animate-spin" style={{ color: '#FF8C00' }} />
+        <div className="bg-white rounded-lg border p-8 flex items-center justify-center" style={{ borderColor: '#4DB3E6' }}>
+          <Loader2 size={32} className="animate-spin" style={{ color: '#1E7FD8' }} />
         </div>
       ) : filteredSuppliers.length === 0 ? (
-        <div className="bg-white rounded-lg border p-8 text-center" style={{ borderColor: '#FFD700' }}>
+        <div className="bg-white rounded-lg border p-8 text-center" style={{ borderColor: '#4DB3E6' }}>
           <p className="text-gray-500">Aucun fournisseur trouvé</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredSuppliers.map((supplier) => (
-            <div key={supplier.id} className="bg-white rounded-lg shadow-sm overflow-hidden border" style={{ borderColor: '#FFD700' }}>
+            <div key={supplier.id} className="bg-white rounded-lg shadow-sm overflow-hidden border" style={{ borderColor: '#4DB3E6' }}>
               <div className="p-6">
                 <div className="flex justify-between items-start mb-4">
                   <div>
@@ -237,13 +237,13 @@ export default function SuppliersManagement() {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-2 pt-4 border-t" style={{ borderColor: '#FFD700' }}>
+                <div className="flex flex-col sm:flex-row gap-2 pt-4 border-t" style={{ borderColor: '#4DB3E6' }}>
                   <button
                     onClick={() => handleViewHistory(supplier.id)}
                     className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg border transition-all hover:bg-gray-50 text-sm"
-                    style={{ borderColor: '#FFD700' }}
+                    style={{ borderColor: '#4DB3E6' }}
                   >
-                    <History size={16} style={{ color: '#FF8C00' }} />
+                    <History size={16} style={{ color: '#1E7FD8' }} />
                     <span>Historique</span>
                   </button>
                   <div className="flex gap-2 sm:flex-1">
@@ -274,7 +274,7 @@ export default function SuppliersManagement() {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-md w-full p-6">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold" style={{ color: '#FF8C00' }}>
+              <h2 className="text-xl font-bold" style={{ color: '#1E7FD8' }}>
                 {editingSupplier ? 'Modifier le fournisseur' : 'Ajouter un fournisseur'}
               </h2>
               <button
@@ -297,7 +297,7 @@ export default function SuppliersManagement() {
                 <input
                   type="text"
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Saisir le nom du fournisseur"
@@ -311,7 +311,7 @@ export default function SuppliersManagement() {
                 <input
                   type="text"
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="Saisir le numéro de téléphone"
@@ -325,7 +325,7 @@ export default function SuppliersManagement() {
                 <input
                   type="text"
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
                   value={formData.supplier_type}
                   onChange={(e) => setFormData({ ...formData, supplier_type: e.target.value })}
                   placeholder="Saisir le type de fournisseur"
@@ -340,7 +340,7 @@ export default function SuppliersManagement() {
                   type="number"
                   min="0"
                   step="0.01"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-transparent"
                   value={formData.debt}
                   onChange={(e) => setFormData({ ...formData, debt: parseFloat(e.target.value) || 0 })}
                   placeholder="0.00"
@@ -363,7 +363,7 @@ export default function SuppliersManagement() {
                 <button
                   type="submit"
                   className="flex-1 px-4 py-2 rounded-lg text-white flex items-center justify-center gap-2"
-                  style={{ backgroundColor: '#FF8C00' }}
+                  style={{ backgroundColor: '#1E7FD8' }}
                   disabled={submitting}
                 >
                   {submitting ? (
@@ -388,7 +388,7 @@ export default function SuppliersManagement() {
       {deleteConfirm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-md w-full p-6">
-            <h2 className="text-xl font-bold mb-4" style={{ color: '#FF8C00' }}>Confirmer la suppression</h2>
+            <h2 className="text-xl font-bold mb-4" style={{ color: '#1E7FD8' }}>Confirmer la suppression</h2>
             <p className="text-gray-600 mb-6">
               Êtes-vous sûr de vouloir supprimer ce fournisseur ? Cette action est irréversible.
             </p>

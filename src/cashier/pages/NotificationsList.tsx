@@ -12,7 +12,7 @@ import {
 const TYPE_META: Record<string, {
   Icon: React.ElementType; color: string; light: string; border: string; label: string;
 }> = {
-  order:      { Icon: ShoppingCart,  color: '#f97316', light: 'rgba(249,115,22,0.1)',  border: 'rgba(249,115,22,0.22)',  label: 'Commande'   },
+  order:      { Icon: ShoppingCart,  color: '#1E7FD8', light: 'rgba(249,115,22,0.1)',  border: 'rgba(249,115,22,0.22)',  label: 'Commande'   },
   alert:      { Icon: AlertTriangle, color: '#ef4444', light: 'rgba(239,68,68,0.1)',   border: 'rgba(239,68,68,0.22)',   label: 'Alerte'     },
   ingredient: { Icon: Package,       color: '#8b5cf6', light: 'rgba(139,92,246,0.1)',  border: 'rgba(139,92,246,0.22)', label: 'Stock'      },
   table:      { Icon: Armchair,      color: '#06b6d4', light: 'rgba(6,182,212,0.1)',   border: 'rgba(6,182,212,0.22)',  label: 'Table'      },
@@ -111,7 +111,7 @@ export default function NotificationsList() {
             <div>
               <div style={{ display:'flex', alignItems:'center', gap:9 }}>
                 <div style={S.bellWrap}>
-                  <Bell size={18} style={{ color:'#f97316' }} />
+                  <Bell size={18} style={{ color:'#1E7FD8' }} />
                   {unreadCount > 0 && <div style={S.bellDot} />}
                 </div>
                 <h1 style={S.pageTitle}>Centre de Notifications</h1>
@@ -178,15 +178,15 @@ export default function NotificationsList() {
                     ...S.tabBtn,
                     color:           active ? '#0f172a' : '#94a3b8',
                     fontWeight:      active ? 700 : 500,
-                    borderBottomColor: active ? '#f97316' : 'transparent',
+                    borderBottomColor: active ? '#1E7FD8' : 'transparent',
                   }}
                 >
-                  <TabIcon size={13} style={{ color: active ? '#f97316' : '#94a3b8' }} />
+                  <TabIcon size={13} style={{ color: active ? '#1E7FD8' : '#94a3b8' }} />
                   {label}
                   {tabCounts[key] > 0 && (
                     <span style={{
                       ...S.tabBadge,
-                      background: active ? '#f97316' : '#e2e8f0',
+                      background: active ? '#1E7FD8' : '#e2e8f0',
                       color:      active ? '#fff'    : '#64748b',
                     }}>
                       {tabCounts[key]}
@@ -209,10 +209,10 @@ export default function NotificationsList() {
                     onClick={() => setFilterType(value)}
                     style={{
                       ...S.chip,
-                      background:  active ? (m?.color ?? '#f97316')       : 'rgba(255,255,255,0.85)',
+                      background:  active ? (m?.color ?? '#1E7FD8')       : 'rgba(255,255,255,0.85)',
                       borderColor: active ? 'transparent'                   : '#e2e8f0',
                       color:       active ? '#fff'                          : '#475569',
-                      boxShadow:   active ? `0 2px 10px ${m?.color ?? '#f97316'}30` : 'none',
+                      boxShadow:   active ? `0 2px 10px ${m?.color ?? '#1E7FD8'}30` : 'none',
                     }}
                   >
                     <FIcon size={11} />
@@ -228,7 +228,7 @@ export default function NotificationsList() {
                 onClick={() => setShowUnreadOnly(v => !v)}
                 style={{
                   ...S.toggleTrack,
-                  background: showUnreadOnly ? '#f97316' : '#e2e8f0',
+                  background: showUnreadOnly ? '#1E7FD8' : '#e2e8f0',
                 }}
               >
                 <div style={{
@@ -431,7 +431,7 @@ const S: Record<string, React.CSSProperties> = {
   },
   bellDot: {
     position:'absolute', top:4, right:4, width:8, height:8, borderRadius:'50%',
-    background:'#f97316', border:'2px solid white',
+    background:'#1E7FD8', border:'2px solid white',
   },
   pageTitle: {
     fontSize:19, fontWeight:800, color:'#0f172a',
@@ -441,7 +441,7 @@ const S: Record<string, React.CSSProperties> = {
   markAllBtn: {
     display:'flex', alignItems:'center', gap:7,
     padding:'9px 18px',
-    background:'linear-gradient(135deg,#f97316,#ea580c)',
+    background:'linear-gradient(135deg,#1E7FD8,#1769B8)',
     color:'#fff', border:'none', borderRadius:12,
     fontSize:12, fontWeight:700, cursor:'pointer',
     boxShadow:'0 4px 14px rgba(249,115,22,0.35)',
@@ -572,7 +572,7 @@ const S: Record<string, React.CSSProperties> = {
   viewBtn: {
     display:'flex', alignItems:'center', gap:5,
     padding:'7px 13px',
-    background:'linear-gradient(135deg,#f97316,#ea580c)',
+    background:'linear-gradient(135deg,#1E7FD8,#1769B8)',
     color:'#fff', border:'none', borderRadius:10,
     fontSize:11, fontWeight:700, cursor:'pointer',
     boxShadow:'0 3px 10px rgba(249,115,22,0.3)',

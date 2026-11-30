@@ -223,15 +223,15 @@ export default function Promotions() {
             {/* Header */}
             <div className="mb-6 lg:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#FF8C00' }}>
+                    <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#1E7FD8' }}>
                         <FaTags /> Gestion des promotions
                     </h1>
-                    <p className="text-sm sm:text-base" style={{ color: '#999999' }}>Gérez les remises, les packs et les campagnes marketing</p>
+                    <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>Gérez les remises, les packs et les campagnes marketing</p>
                 </div>
                 <button
                     onClick={resetForm}
                     className="flex items-center gap-2 px-6 py-3 rounded-lg text-white font-semibold transition-all shadow-md active:scale-95 hover:brightness-110"
-                    style={{ backgroundColor: '#FF8C00' }}
+                    style={{ backgroundColor: '#1E7FD8' }}
                 >
                     <Plus size={20} />
                     Nouvelle promotion
@@ -239,7 +239,7 @@ export default function Promotions() {
             </div>
 
             {/* Actions Bar */}
-            <div className="bg-white rounded-lg border p-4 mb-6 flex flex-col sm:flex-row gap-4" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white rounded-lg border p-4 mb-6 flex flex-col sm:flex-row gap-4" style={{ borderColor: '#4DB3E6' }}>
                 <div className="relative flex-grow">
                     <Search size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                     <input
@@ -253,10 +253,10 @@ export default function Promotions() {
                 <button
                     onClick={fetchData}
                     className="p-2 border rounded-lg transition-all hover:bg-gray-50 flex items-center justify-center"
-                    style={{ borderColor: '#FFD700' }}
+                    style={{ borderColor: '#4DB3E6' }}
                     disabled={loading}
                 >
-                    <RefreshCw size={18} className={loading ? 'animate-spin' : ''} style={{ color: '#FF8C00' }} />
+                    <RefreshCw size={18} className={loading ? 'animate-spin' : ''} style={{ color: '#1E7FD8' }} />
                 </button>
             </div>
 
@@ -273,26 +273,26 @@ export default function Promotions() {
 
             {/* Table */}
             {loading ? (
-                <div className="bg-white rounded-lg border p-12 flex items-center justify-center shadow-sm" style={{ borderColor: '#FFD700' }}>
-                    <Loader2 size={42} className="animate-spin text-orange-500" />
+                <div className="bg-white rounded-lg border p-12 flex items-center justify-center shadow-sm" style={{ borderColor: '#4DB3E6' }}>
+                    <Loader2 size={42} className="animate-spin text-sky-500" />
                 </div>
             ) : filteredPromotions.length === 0 ? (
-                <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
+                <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
                     <Package size={48} className="mx-auto mb-4 text-gray-300" />
                     <p className="text-gray-500 font-medium">Aucune promotion trouvée</p>
                 </div>
             ) : (
-                <div className="bg-white rounded-lg border overflow-hidden shadow-sm" style={{ borderColor: '#FFD700' }}>
+                <div className="bg-white rounded-lg border overflow-hidden shadow-sm" style={{ borderColor: '#4DB3E6' }}>
                     <div className="overflow-x-auto">
                         <table className="w-full">
                             <thead>
-                                <tr className="bg-[#FFFAF0]" style={{ borderBottom: '1px solid #FFD700' }}>
-                                    <th className="px-6 py-4 text-left text-xs font-bold text-orange-800 uppercase tracking-widest">Promotion</th>
-                                    <th className="px-6 py-4 text-left text-xs font-bold text-orange-800 uppercase tracking-widest">Type</th>
-                                    <th className="px-6 py-4 text-left text-xs font-bold text-orange-800 uppercase tracking-widest">Valeur</th>
-                                    <th className="px-6 py-4 text-left text-xs font-bold text-orange-800 uppercase tracking-widest">Statut</th>
-                                    <th className="px-6 py-4 text-left text-xs font-bold text-orange-800 uppercase tracking-widest">Planification</th>
-                                    <th className="px-6 py-4 text-right text-xs font-bold text-orange-800 uppercase tracking-widest">Actions</th>
+                                <tr className="bg-[#EAF3FD]" style={{ borderBottom: '1px solid #4DB3E6' }}>
+                                    <th className="px-6 py-4 text-left text-xs font-bold text-sky-800 uppercase tracking-widest">Promotion</th>
+                                    <th className="px-6 py-4 text-left text-xs font-bold text-sky-800 uppercase tracking-widest">Type</th>
+                                    <th className="px-6 py-4 text-left text-xs font-bold text-sky-800 uppercase tracking-widest">Valeur</th>
+                                    <th className="px-6 py-4 text-left text-xs font-bold text-sky-800 uppercase tracking-widest">Statut</th>
+                                    <th className="px-6 py-4 text-left text-xs font-bold text-sky-800 uppercase tracking-widest">Planification</th>
+                                    <th className="px-6 py-4 text-right text-xs font-bold text-sky-800 uppercase tracking-widest">Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-100">
@@ -306,7 +306,7 @@ export default function Promotions() {
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-2">
-                                                <div className="p-1.5 rounded bg-orange-50 text-orange-600">
+                                                <div className="p-1.5 rounded bg-sky-50 text-sky-600">
                                                     {p.promotion_type === 'percentage' && <Percent size={14} />}
                                                     {p.promotion_type === 'fixed_amount' && <DollarSign size={14} />}
                                                     {p.promotion_type === 'combo_fixed_price' && <Package size={14} />}
@@ -315,7 +315,7 @@ export default function Promotions() {
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className="text-sm font-black text-orange-600">
+                                            <span className="text-sm font-black text-sky-600">
                                                 {p.promotion_type === 'percentage' ? `${parseFloat(String(p.value))}%` : formatCurrency(parseFloat(String(p.value)))}
                                             </span>
                                         </td>
@@ -350,17 +350,17 @@ export default function Promotions() {
             {/* Modal-based Designer */}
             {isModalOpen && (
                 <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-2 sm:p-4">
-                    <div className="bg-white rounded-2xl sm:rounded-3xl w-full max-w-5xl max-h-[95vh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in border border-orange-100">
+                    <div className="bg-white rounded-2xl sm:rounded-3xl w-full max-w-5xl max-h-[95vh] sm:max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in border border-sky-100">
                         {/* Header */}
-                        <div className="px-4 sm:px-8 py-4 sm:py-6 border-b flex justify-between items-center bg-[#FFFAF0]" style={{ borderColor: '#FFD700' }}>
+                        <div className="px-4 sm:px-8 py-4 sm:py-6 border-b flex justify-between items-center bg-[#EAF3FD]" style={{ borderColor: '#4DB3E6' }}>
                             <div>
-                                <h3 className="text-base sm:text-xl font-bold flex items-center gap-2" style={{ color: '#FF8C00' }}>
+                                <h3 className="text-base sm:text-xl font-bold flex items-center gap-2" style={{ color: '#1E7FD8' }}>
                                     {editingPromotion ? <Edit className="w-4 h-4 sm:w-5 sm:h-5" /> : <Plus className="w-4 h-4 sm:w-5 sm:h-5" />}
                                     <span className="text-sm sm:text-xl">{editingPromotion ? 'Modifier la stratégie' : 'Créer une nouvelle stratégie'}</span>
                                 </h3>
-                                <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-orange-300 mt-1">Concepteur de campagne</p>
+                                <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-sky-300 mt-1">Concepteur de campagne</p>
                             </div>
-                            <button onClick={() => setIsModalOpen(false)} className="p-1.5 sm:p-2 hover:bg-orange-100 rounded-full transition-colors text-gray-400">
+                            <button onClick={() => setIsModalOpen(false)} className="p-1.5 sm:p-2 hover:bg-sky-100 rounded-full transition-colors text-gray-400">
                                 <X className="w-5 h-5 sm:w-6 sm:h-6" />
                             </button>
                         </div>
@@ -376,8 +376,8 @@ export default function Promotions() {
                                             <input
                                                 value={formData.name}
                                                 onChange={e => setFormData({ ...formData, name: e.target.value })}
-                                                className="w-full px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border-2 focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 outline-none transition-all font-semibold text-sm sm:text-base"
-                                                style={{ borderColor: '#FFD700' }}
+                                                className="w-full px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border-2 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 outline-none transition-all font-semibold text-sm sm:text-base"
+                                                style={{ borderColor: '#4DB3E6' }}
                                                 placeholder="ex. Spécial Aïd"
                                             />
                                         </div>
@@ -388,14 +388,14 @@ export default function Promotions() {
                                                     value={formData.status}
                                                     onChange={e => setFormData({ ...formData, status: e.target.value as any })}
                                                     className="flex-1 px-4 py-2.5 sm:py-3 rounded-xl border-2 font-bold text-sm outline-none"
-                                                    style={{ borderColor: '#FFD700' }}
+                                                    style={{ borderColor: '#4DB3E6' }}
                                                 >
                                                     <option value="draft">Brouillon</option>
                                                     <option value="active">Actif</option>
                                                 </select>
                                                 <button
                                                     onClick={() => setFormData({ ...formData, is_active: !formData.is_active })}
-                                                    className={`px-4 py-2.5 sm:py-3 rounded-xl border-2 font-bold text-[9px] sm:text-[10px] uppercase transition-all ${formData.is_active ? 'bg-orange-500 border-orange-500 text-white' : 'bg-gray-50 border-gray-200 text-gray-400'}`}
+                                                    className={`px-4 py-2.5 sm:py-3 rounded-xl border-2 font-bold text-[9px] sm:text-[10px] uppercase transition-all ${formData.is_active ? 'bg-sky-500 border-sky-500 text-white' : 'bg-gray-50 border-gray-200 text-gray-400'}`}
                                                 >{formData.is_active ? 'En ligne' : 'Hors ligne'}</button>
                                             </div>
                                         </div>
@@ -406,22 +406,22 @@ export default function Promotions() {
                                             value={formData.description}
                                             onChange={e => setFormData({ ...formData, description: e.target.value })}
                                             className="w-full px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border-2 min-h-[60px] sm:min-h-[80px] text-xs sm:text-sm resize-none outline-none font-medium text-gray-600"
-                                            style={{ borderColor: '#FFD700' }}
+                                            style={{ borderColor: '#4DB3E6' }}
                                             placeholder="Ceci apparaîtra sur la bannière client"
                                         />
                                     </div>
                                 </section>
 
-                                <section className="p-4 sm:p-6 rounded-2xl bg-orange-50 border border-orange-100 space-y-4 sm:space-y-6">
+                                <section className="p-4 sm:p-6 rounded-2xl bg-sky-50 border border-sky-100 space-y-4 sm:space-y-6">
                                     <div className="flex flex-col gap-4 sm:gap-6">
                                         <div className="flex-1 space-y-3">
-                                            <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-orange-600">Modèle</label>
+                                            <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-sky-600">Modèle</label>
                                             <div className="grid grid-cols-3 gap-2">
                                                 {(['percentage', 'fixed_amount', 'combo_fixed_price'] as const).map(t => (
                                                     <button
                                                         key={t}
                                                         onClick={() => setFormData({ ...formData, promotion_type: t })}
-                                                        className={`p-2 sm:p-3 rounded-xl border-2 flex flex-col items-center gap-1 sm:gap-2 transition-all ${formData.promotion_type === t ? 'border-orange-500 bg-white text-orange-600 shadow-sm' : 'border-orange-100 bg-white/50 text-gray-400 hover:border-orange-200'}`}
+                                                        className={`p-2 sm:p-3 rounded-xl border-2 flex flex-col items-center gap-1 sm:gap-2 transition-all ${formData.promotion_type === t ? 'border-sky-500 bg-white text-sky-600 shadow-sm' : 'border-sky-100 bg-white/50 text-gray-400 hover:border-sky-200'}`}
                                                     >
                                                         {t === 'percentage' && <Percent size={16} className="sm:w-[18px] sm:h-[18px]" />}
                                                         {t === 'fixed_amount' && <DollarSign size={16} className="sm:w-[18px] sm:h-[18px]" />}
@@ -432,41 +432,41 @@ export default function Promotions() {
                                             </div>
                                         </div>
                                         <div className="flex-1 space-y-3">
-                                            <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-orange-600">Valeur</label>
+                                            <label className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-sky-600">Valeur</label>
                                             <div className="relative">
                                                 <input
                                                     type="number"
                                                     value={formData.value}
                                                     onChange={e => setFormData({ ...formData, value: e.target.value })}
                                                     className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-xl border-2 text-xl sm:text-2xl font-black outline-none"
-                                                    style={{ borderColor: '#FFD700' }}
+                                                    style={{ borderColor: '#4DB3E6' }}
                                                     placeholder="0.00"
                                                 />
-                                                <span className="absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 font-black text-orange-400 text-base sm:text-lg">{formData.promotion_type === 'percentage' ? '%' : 'DA'}</span>
+                                                <span className="absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 font-black text-sky-400 text-base sm:text-lg">{formData.promotion_type === 'percentage' ? '%' : 'DA'}</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-orange-200/30">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-sky-200/30">
                                         <div className="space-y-2">
-                                            <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-orange-400 flex items-center gap-1">
+                                            <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-sky-400 flex items-center gap-1">
                                                 <Calendar size={10} /> Date de début
                                             </label>
                                             <input
                                                 type="datetime-local"
                                                 value={formData.start_date}
                                                 onChange={e => setFormData({ ...formData, start_date: e.target.value })}
-                                                className="w-full p-2 sm:p-2.5 rounded-lg border border-orange-200 bg-white text-[11px] sm:text-xs font-bold"
+                                                className="w-full p-2 sm:p-2.5 rounded-lg border border-sky-200 bg-white text-[11px] sm:text-xs font-bold"
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-orange-400 flex items-center gap-1">
+                                            <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-sky-400 flex items-center gap-1">
                                                 <Clock size={10} /> Date de fin
                                             </label>
                                             <input
                                                 type="datetime-local"
                                                 value={formData.end_date}
                                                 onChange={e => setFormData({ ...formData, end_date: e.target.value })}
-                                                className="w-full p-2 sm:p-2.5 rounded-lg border border-orange-200 bg-white text-[11px] sm:text-xs font-bold"
+                                                className="w-full p-2 sm:p-2.5 rounded-lg border border-sky-200 bg-white text-[11px] sm:text-xs font-bold"
                                             />
                                         </div>
                                     </div>
@@ -492,7 +492,7 @@ export default function Promotions() {
                                             <div className="space-y-4 sm:space-y-6">
                                                 {/* Combo Status */}
                                                 <div className="p-3 sm:p-4 rounded-xl bg-gray-900 text-white space-y-3 shadow-lg">
-                                                    <div className="flex items-center gap-2 text-orange-500">
+                                                    <div className="flex items-center gap-2 text-sky-500">
                                                         <Package size={12} className="sm:w-[14px] sm:h-[14px]" />
                                                         <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em]">Pack en cours</span>
                                                     </div>
@@ -521,7 +521,7 @@ export default function Promotions() {
                                                 {/* Selector */}
                                                 <div className="space-y-2">
                                                     {filteredMenuItems.map(item => (
-                                                        <div key={item.id} className="p-2.5 sm:p-3 bg-white rounded-xl border border-gray-100 hover:border-orange-300 transition-all cursor-default">
+                                                        <div key={item.id} className="p-2.5 sm:p-3 bg-white rounded-xl border border-gray-100 hover:border-sky-300 transition-all cursor-default">
                                                             <h5 className="text-[10px] sm:text-[11px] font-black">{item.name}</h5>
                                                             {item.sizes && item.sizes.length > 0 ? (
                                                                 <div className="flex flex-wrap gap-1 mt-2">
@@ -529,7 +529,7 @@ export default function Promotions() {
                                                                         <button
                                                                             key={sz.id}
                                                                             onClick={() => setFormData({ ...formData, combo_items: [...formData.combo_items, { menu_item: item.id, menu_item_size: sz.id, quantity: 1 }] })}
-                                                                            className="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md bg-orange-50 text-orange-600 text-[7px] sm:text-[8px] font-black hover:bg-orange-600 hover:text-white transition-all"
+                                                                            className="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md bg-sky-50 text-sky-600 text-[7px] sm:text-[8px] font-black hover:bg-sky-600 hover:text-white transition-all"
                                                                         >
                                                                             + {sz.size}
                                                                         </button>
@@ -538,7 +538,7 @@ export default function Promotions() {
                                                             ) : (
                                                                 <button
                                                                     onClick={() => setFormData({ ...formData, combo_items: [...formData.combo_items, { menu_item: item.id, quantity: 1 }] })}
-                                                                    className="mt-2 w-full py-1.5 rounded-lg bg-orange-50 text-orange-600 text-[7px] sm:text-[8px] font-black hover:bg-orange-600 hover:text-white transition-all"
+                                                                    className="mt-2 w-full py-1.5 rounded-lg bg-sky-50 text-sky-600 text-[7px] sm:text-[8px] font-black hover:bg-sky-600 hover:text-white transition-all"
                                                                 >
                                                                     AJOUTER SEUL
                                                                 </button>
@@ -555,7 +555,7 @@ export default function Promotions() {
                                                     const szSel = formData.applicable_sizes?.filter(id => item.sizes?.some(s => s.id === id)).length || 0;
 
                                                     return (
-                                                        <div key={item.id} className={`p-3 sm:p-4 rounded-xl border-2 transition-all ${isFullSelected || szSel > 0 ? 'bg-white border-orange-500 shadow-sm' : 'bg-white border-transparent hover:border-orange-100'}`}>
+                                                        <div key={item.id} className={`p-3 sm:p-4 rounded-xl border-2 transition-all ${isFullSelected || szSel > 0 ? 'bg-white border-sky-500 shadow-sm' : 'bg-white border-transparent hover:border-sky-100'}`}>
                                                             <div className="flex justify-between items-start mb-2">
                                                                 <div className="flex flex-col">
                                                                     <span className="text-[10px] sm:text-[11px] font-bold text-gray-900">{item.name}</span>
@@ -567,7 +567,7 @@ export default function Promotions() {
                                                                             const cur = formData.applicable_items!;
                                                                             setFormData({ ...formData, applicable_items: isFullSelected ? cur.filter(id => id !== item.id) : [...cur, item.id] })
                                                                         }}
-                                                                        className={`p-1 sm:p-1.5 rounded-lg border-2 ${isFullSelected ? 'bg-orange-500 border-orange-500 text-white' : 'border-gray-100 text-gray-200'}`}
+                                                                        className={`p-1 sm:p-1.5 rounded-lg border-2 ${isFullSelected ? 'bg-sky-500 border-sky-500 text-white' : 'border-gray-100 text-gray-200'}`}
                                                                     >
                                                                         <CheckCircle size={12} className="sm:w-[14px] sm:h-[14px]" />
                                                                     </button>
@@ -584,7 +584,7 @@ export default function Promotions() {
                                                                                     const cur = formData.applicable_sizes!;
                                                                                     setFormData({ ...formData, applicable_sizes: sel ? cur.filter(id => id !== sz.id) : [...cur, sz.id] })
                                                                                 }}
-                                                                                className={`py-1 sm:py-1.5 rounded flex items-center justify-between px-1.5 sm:px-2 text-[7px] sm:text-[8px] font-black uppercase tracking-tighter ${sel ? 'bg-orange-600 text-white' : 'bg-gray-100 text-gray-400'}`}
+                                                                                className={`py-1 sm:py-1.5 rounded flex items-center justify-between px-1.5 sm:px-2 text-[7px] sm:text-[8px] font-black uppercase tracking-tighter ${sel ? 'bg-sky-600 text-white' : 'bg-gray-100 text-gray-400'}`}
                                                                             >
                                                                                 {sz.size} {sel && <CheckCircle size={8} />}
                                                                             </button>
@@ -605,15 +605,15 @@ export default function Promotions() {
                         {/* Footer */}
                         <div className="p-4 sm:p-8 border-t bg-gray-50 flex flex-col gap-4 sm:gap-6">
                             {livePreview && (
-                                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 p-3 sm:p-4 rounded-2xl bg-white border border-orange-200 shadow-sm">
+                                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 p-3 sm:p-4 rounded-2xl bg-white border border-sky-200 shadow-sm">
                                     <div className="flex flex-col w-full sm:w-auto">
-                                        <span className="text-[9px] sm:text-[10px] font-black text-orange-300 uppercase">Aperçu de l'impact</span>
+                                        <span className="text-[9px] sm:text-[10px] font-black text-sky-300 uppercase">Aperçu de l'impact</span>
                                         <div className="flex items-baseline gap-2">
                                             <span className="text-xl sm:text-2xl font-black text-gray-900">{formatCurrency(livePreview.final)}</span>
                                             <span className="text-xs text-gray-400 line-through">{formatCurrency(livePreview.original)}</span>
                                         </div>
                                     </div>
-                                    <div className="hidden sm:block h-10 w-px bg-orange-100" />
+                                    <div className="hidden sm:block h-10 w-px bg-sky-100" />
                                     <div className="flex flex-col w-full sm:w-auto">
                                         <span className="text-[9px] sm:text-[10px] font-black text-green-500 uppercase">Efficacité</span>
                                         <span className="text-xs sm:text-sm font-bold text-green-600">Économie de {formatCurrency(livePreview.saved)} (-{((livePreview.saved / livePreview.original) * 100).toFixed(0)}%)</span>
@@ -629,8 +629,8 @@ export default function Promotions() {
                                 </button>
                                 <button
                                     onClick={handleSave}
-                                    className="w-full sm:flex-1 px-6 sm:px-12 py-3 sm:py-4 rounded-xl text-white font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-xs sm:text-sm shadow-xl hover:shadow-orange-200 transition-all active:scale-95 group flex items-center justify-center gap-2 sm:gap-3"
-                                    style={{ backgroundColor: '#FF8C00' }}
+                                    className="w-full sm:flex-1 px-6 sm:px-12 py-3 sm:py-4 rounded-xl text-white font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] text-xs sm:text-sm shadow-xl hover:shadow-sky-200 transition-all active:scale-95 group flex items-center justify-center gap-2 sm:gap-3"
+                                    style={{ backgroundColor: '#1E7FD8' }}
                                 >
                                     {submitting ? (
                                         <Loader2 className="animate-spin w-5 h-5" />
@@ -651,7 +651,7 @@ export default function Promotions() {
                 .custom-scrollbar::-webkit-scrollbar { width: 4px; }
                 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
                 .custom-scrollbar::-webkit-scrollbar-thumb { background: #fee2e2; border-radius: 10px; }
-                .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #FFD700; }
+                .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #4DB3E6; }
                 @keyframes fade-in {
                     from { opacity: 0; transform: scale(0.95); }
                     to { opacity: 1; transform: scale(1); }

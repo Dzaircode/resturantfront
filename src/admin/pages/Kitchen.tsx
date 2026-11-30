@@ -128,8 +128,8 @@ export default function KitchenDisplay() {
   const getTimeColor = (orderTime: Date): string => {
     const diff = Math.floor((currentTime.getTime() - orderTime.getTime()) / 60000);
     if (diff >= 10) return '#FF4444';
-    if (diff >= 7) return '#FF8C00';
-    return '#999999';
+    if (diff >= 7) return '#1E7FD8';
+    return '#6B7A90';
   };
 
   const updateOrderStatus = (orderId: string, newStatus: Order['status']) => {
@@ -141,7 +141,7 @@ export default function KitchenDisplay() {
   const getStatusBadgeStyle = (status: Order['status']) => {
     switch (status) {
       case 'new':
-        return { bg: '#FEF3C7', text: '#FF8C00', label: 'Nouvelle commande' };
+        return { bg: '#FEF3C7', text: '#1E7FD8', label: 'Nouvelle commande' };
       case 'preparing':
         return { bg: '#DBEAFE', text: '#2563EB', label: 'En préparation' };
       case 'ready':
@@ -164,7 +164,7 @@ export default function KitchenDisplay() {
       <header 
         className="sticky top-0 z-40 border-b"
         style={{ 
-          background: 'linear-gradient(135deg, #FFFAF0 0%, #FFFFFF 100%)',
+          background: 'linear-gradient(135deg, #EAF3FD 0%, #FFFFFF 100%)',
           borderColor: '#E5E7EB',
           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
           position: 'sticky'
@@ -176,17 +176,17 @@ export default function KitchenDisplay() {
               <div 
                 className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0"
                 style={{ 
-                  background: 'linear-gradient(135deg, #FF8C00 0%, #FFD700 100%)',
-                  boxShadow: '0 4px 12px rgba(255, 140, 0, 0.2)'
+                  background: 'linear-gradient(135deg, #1E7FD8 0%, #4DB3E6 100%)',
+                  boxShadow: '0 4px 12px rgba(30, 127, 216, 0.2)'
                 }}
               >
                 <ChefHat className="text-white" size={20} style={{ width: '20px', height: '20px' }} />
               </div>
               <div className="min-w-0">
-                <h1 className="text-lg sm:text-xl lg:text-2xl font-bold truncate" style={{ color: '#333333' }}>
+                <h1 className="text-lg sm:text-xl lg:text-2xl font-bold truncate" style={{ color: '#1F2A44' }}>
                   Système d'affichage cuisine
                 </h1>
-                <p className="text-xs sm:text-sm" style={{ color: '#999999' }}>
+                <p className="text-xs sm:text-sm" style={{ color: '#6B7A90' }}>
                   Restaurant Nostalgie
                 </p>
               </div>
@@ -196,29 +196,29 @@ export default function KitchenDisplay() {
               {/* Stats */}
               <div className="flex items-center gap-3 sm:gap-4 lg:gap-6">
                 <div className="text-center">
-                  <div className="text-xl sm:text-2xl font-bold" style={{ color: '#FF8C00' }}>
+                  <div className="text-xl sm:text-2xl font-bold" style={{ color: '#1E7FD8' }}>
                     {newOrders.length}
                   </div>
-                  <div className="text-xs" style={{ color: '#999999' }}>Nouveau</div>
+                  <div className="text-xs" style={{ color: '#6B7A90' }}>Nouveau</div>
                 </div>
                 <div className="text-center">
                   <div className="text-xl sm:text-2xl font-bold" style={{ color: '#2563EB' }}>
                     {preparingOrders.length}
                   </div>
-                  <div className="text-xs" style={{ color: '#999999' }}>En préparation</div>
+                  <div className="text-xs" style={{ color: '#6B7A90' }}>En préparation</div>
                 </div>
                 <div className="text-center">
                   <div className="text-xl sm:text-2xl font-bold" style={{ color: '#059669' }}>
                     {readyOrders.length}
                   </div>
-                  <div className="text-xs" style={{ color: '#999999' }}>Prête</div>
+                  <div className="text-xs" style={{ color: '#6B7A90' }}>Prête</div>
                 </div>
               </div>
 
               {/* Clock */}
-              <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-1.5 sm:py-2 rounded-lg shrink-0" style={{ background: '#FFFAF0' }}>
-                <Clock size={16} className="sm:w-5 sm:h-5" style={{ color: '#FF8C00' }} />
-                <div className="text-sm sm:text-base lg:text-lg font-semibold whitespace-nowrap" style={{ color: '#333333' }}>
+              <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-1.5 sm:py-2 rounded-lg shrink-0" style={{ background: '#EAF3FD' }}>
+                <Clock size={16} className="sm:w-5 sm:h-5" style={{ color: '#1E7FD8' }} />
+                <div className="text-sm sm:text-base lg:text-lg font-semibold whitespace-nowrap" style={{ color: '#1F2A44' }}>
                   {currentTime.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                 </div>
               </div>
@@ -241,7 +241,7 @@ export default function KitchenDisplay() {
                 className="rounded-xl border overflow-hidden transition-all duration-300 hover:shadow-lg"
                 style={{
                   background: '#FFFFFF',
-                  borderColor: order.priority === 'high' ? '#FF8C00' : '#E5E7EB',
+                  borderColor: order.priority === 'high' ? '#1E7FD8' : '#E5E7EB',
                   borderWidth: order.priority === 'high' ? '2px' : '1px',
                   boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
                 }}
@@ -250,13 +250,13 @@ export default function KitchenDisplay() {
                 <div 
                   className="px-3 sm:px-4 py-2 sm:py-3 border-b"
                   style={{ 
-                    background: order.priority === 'high' ? '#FEF3C7' : 'linear-gradient(135deg, #FFFAF0 0%, #FFFFFF 100%)',
+                    background: order.priority === 'high' ? '#FEF3C7' : 'linear-gradient(135deg, #EAF3FD 0%, #FFFFFF 100%)',
                     borderColor: '#E5E7EB'
                   }}
                 >
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-2 gap-2">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-lg sm:text-xl font-bold" style={{ color: '#333333' }}>
+                      <span className="text-lg sm:text-xl font-bold" style={{ color: '#1F2A44' }}>
                         {order.orderNumber}
                       </span>
                       {order.priority === 'high' && (
@@ -280,12 +280,12 @@ export default function KitchenDisplay() {
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
                     <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                       <div className="flex items-center gap-1.5">
-                        <User size={12} className="sm:w-3.5 sm:h-3.5" style={{ color: '#999999' }} />
-                        <span className="truncate max-w-[120px] sm:max-w-none" style={{ color: '#333333' }}>{order.customerName}</span>
+                        <User size={12} className="sm:w-3.5 sm:h-3.5" style={{ color: '#6B7A90' }} />
+                        <span className="truncate max-w-[120px] sm:max-w-none" style={{ color: '#1F2A44' }}>{order.customerName}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span style={{ color: '#999999' }}>Table</span>
-                        <span className="font-semibold" style={{ color: '#FF8C00' }}>
+                        <span style={{ color: '#6B7A90' }}>Table</span>
+                        <span className="font-semibold" style={{ color: '#1E7FD8' }}>
                           {order.table}
                         </span>
                       </div>
@@ -305,12 +305,12 @@ export default function KitchenDisplay() {
                     <div 
                       key={idx}
                       className="flex items-start gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg"
-                      style={{ background: '#FFFAF0' }}
+                      style={{ background: '#EAF3FD' }}
                     >
                       <div 
                         className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-sm sm:text-base shrink-0"
                         style={{ 
-                          background: '#FF8C00',
+                          background: '#1E7FD8',
                           color: '#FFFFFF'
                         }}
                       >
@@ -318,7 +318,7 @@ export default function KitchenDisplay() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
-                          <span className="font-semibold text-sm sm:text-base break-words" style={{ color: '#333333' }}>
+                          <span className="font-semibold text-sm sm:text-base break-words" style={{ color: '#1F2A44' }}>
                             {item.name}
                           </span>
                           {item.priority === 'high' && (
@@ -346,8 +346,8 @@ export default function KitchenDisplay() {
                   className="px-3 sm:px-4 py-2 sm:py-3 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0"
                   style={{ borderColor: '#E5E7EB' }}
                 >
-                  <div className="text-xs sm:text-sm" style={{ color: '#999999' }}>
-                    Serveur : <span className="font-semibold" style={{ color: '#333333' }}>{order.server}</span>
+                  <div className="text-xs sm:text-sm" style={{ color: '#6B7A90' }}>
+                    Serveur : <span className="font-semibold" style={{ color: '#1F2A44' }}>{order.server}</span>
                   </div>
                   <div className="flex gap-2 w-full sm:w-auto">
                     {order.status === 'new' && (
@@ -355,7 +355,7 @@ export default function KitchenDisplay() {
                         onClick={() => updateOrderStatus(order.id, 'preparing')}
                         className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 hover:opacity-90 flex-1 sm:flex-initial text-center"
                         style={{ 
-                          background: '#FF8C00',
+                          background: '#1E7FD8',
                           color: '#FFFFFF'
                         }}
                       >
@@ -397,10 +397,10 @@ export default function KitchenDisplay() {
         {activeOrders.length === 0 && (
           <div className="text-center py-12 sm:py-20">
             <ChefHat size={48} className="sm:w-16 sm:h-16 mx-auto" style={{ color: '#E5E7EB' }} />
-            <h2 className="text-xl sm:text-2xl font-bold mt-4" style={{ color: '#333333' }}>
+            <h2 className="text-xl sm:text-2xl font-bold mt-4" style={{ color: '#1F2A44' }}>
               Aucune commande en cours
             </h2>
-            <p className="text-sm sm:text-base px-4" style={{ color: '#999999' }}>
+            <p className="text-sm sm:text-base px-4" style={{ color: '#6B7A90' }}>
               Toutes les commandes sont terminées. Beau travail !
             </p>
           </div>

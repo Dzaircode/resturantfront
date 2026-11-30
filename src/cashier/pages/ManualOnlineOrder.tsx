@@ -49,17 +49,17 @@ function ExtrasModal({ item, sizeId: _sizeId, onClose, onAdd }: ExtrasModalProps
         <div className="space-y-3 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
           {item.extras && item.extras.length > 0 ? (
             item.extras.map(extra => (
-              <label key={extra.id} className={`flex items-center justify-between p-3 rounded-xl border-2 cursor-pointer transition-all ${selectedExtras.find(e => e.id === extra.id) ? 'border-orange-500 bg-orange-50' : 'border-gray-100 hover:border-orange-200'}`}>
+              <label key={extra.id} className={`flex items-center justify-between p-3 rounded-xl border-2 cursor-pointer transition-all ${selectedExtras.find(e => e.id === extra.id) ? 'border-sky-500 bg-sky-50' : 'border-gray-100 hover:border-sky-200'}`}>
                 <div className="flex items-center gap-3">
                   <input
                     type="checkbox"
                     checked={!!selectedExtras.find(e => e.id === extra.id)}
                     onChange={() => toggleExtra(extra)}
-                    className="w-5 h-5 text-orange-600 rounded focus:ring-orange-500"
+                    className="w-5 h-5 text-sky-600 rounded focus:ring-sky-500"
                   />
                   <span className="font-semibold text-gray-700">{extra.name}</span>
                 </div>
-                <span className="font-bold text-orange-600">+{Number(extra.price).toFixed(2)} DA</span>
+                <span className="font-bold text-sky-600">+{Number(extra.price).toFixed(2)} DA</span>
               </label>
             ))
           ) : (
@@ -69,11 +69,11 @@ function ExtrasModal({ item, sizeId: _sizeId, onClose, onAdd }: ExtrasModalProps
 
         <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
           <div className="text-sm text-gray-500">
-            Total: <span className="font-bold text-orange-600">{totalExtras.toFixed(2)} DA</span>
+            Total: <span className="font-bold text-sky-600">{totalExtras.toFixed(2)} DA</span>
           </div>
           <button
             onClick={() => onAdd(selectedExtras)}
-            className="px-6 py-2 bg-orange-500 text-white rounded-xl font-bold hover:bg-orange-600 shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-0.5"
+            className="px-6 py-2 bg-sky-500 text-white rounded-xl font-bold hover:bg-sky-600 shadow-lg shadow-sky-500/30 transition-all hover:-translate-y-0.5"
           >
             Ajouter au panier
           </button>
@@ -326,9 +326,9 @@ export default function ManualOnlineOrder() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-gray-50 to-orange-50/20">
+      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-gray-50 to-sky-50/20">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-orange-500 mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 animate-spin text-sky-500 mx-auto mb-4" />
           <p className="text-gray-500 font-medium">Chargement des données...</p>
         </div>
       </div>
@@ -336,12 +336,12 @@ export default function ManualOnlineOrder() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-orange-50/20 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-sky-50/20 p-4 sm:p-6 lg:p-8">
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-1">
-          <div className="p-2.5 bg-orange-100 rounded-xl">
-            <Truck className="w-6 h-6 text-orange-600" strokeWidth={2.5} />
+          <div className="p-2.5 bg-sky-100 rounded-xl">
+            <Truck className="w-6 h-6 text-sky-600" strokeWidth={2.5} />
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 tracking-tight">Commande en Ligne Manuelle</h2>
         </div>
@@ -364,8 +364,8 @@ export default function ManualOnlineOrder() {
         <div className="min-w-0 space-y-6">
           <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-100 p-6">
             <div className="flex items-center gap-2 mb-5">
-              <div className="p-2 bg-orange-100 rounded-xl">
-                <Package size={18} className="text-orange-600" strokeWidth={2.5} />
+              <div className="p-2 bg-sky-100 rounded-xl">
+                <Package size={18} className="text-sky-600" strokeWidth={2.5} />
               </div>
               <h3 className="text-xl font-bold text-gray-800">Sélectionner des Articles</h3>
             </div>
@@ -377,8 +377,8 @@ export default function ManualOnlineOrder() {
                   onClick={() => setSelectedCategory('all')}
                   className={`px-4 py-2 rounded-xl border-2 font-bold text-sm transition-all ${
                     selectedCategory === 'all'
-                      ? 'bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-200'
-                      : 'bg-white border-gray-200 text-gray-600 hover:border-orange-300 hover:text-orange-600'
+                      ? 'bg-sky-500 border-sky-500 text-white shadow-md shadow-sky-200'
+                      : 'bg-white border-gray-200 text-gray-600 hover:border-sky-300 hover:text-sky-600'
                   }`}
                 >
                   Toutes
@@ -390,8 +390,8 @@ export default function ManualOnlineOrder() {
                     onClick={() => setSelectedCategory(category)}
                     className={`px-4 py-2 rounded-xl border-2 font-bold text-sm transition-all ${
                       selectedCategory === category
-                        ? 'bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-200'
-                        : 'bg-white border-gray-200 text-gray-600 hover:border-orange-300 hover:text-orange-600'
+                        ? 'bg-sky-500 border-sky-500 text-white shadow-md shadow-sky-200'
+                        : 'bg-white border-gray-200 text-gray-600 hover:border-sky-300 hover:text-sky-600'
                     }`}
                   >
                     {formatCategory(category)}
@@ -407,7 +407,7 @@ export default function ManualOnlineOrder() {
                 placeholder="Rechercher des produits..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-orange-300 outline-none transition-all bg-gray-50 focus:bg-white placeholder:text-gray-400 font-medium"
+                className="w-full pl-11 pr-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-sky-300 outline-none transition-all bg-gray-50 focus:bg-white placeholder:text-gray-400 font-medium"
               />
             </div>
 
@@ -445,8 +445,8 @@ export default function ManualOnlineOrder() {
 
             {/* Products */}
             <div className="flex items-center gap-2 mb-4">
-              <div className="p-1.5 bg-orange-100 rounded-lg">
-                <ShoppingCart size={14} className="text-orange-600" strokeWidth={2.5} />
+              <div className="p-1.5 bg-sky-100 rounded-lg">
+                <ShoppingCart size={14} className="text-sky-600" strokeWidth={2.5} />
               </div>
               <h4 className="text-base font-bold text-gray-800">Tous les Produits</h4>
             </div>
@@ -457,9 +457,9 @@ export default function ManualOnlineOrder() {
                 const hasDiscount = bestPrice < originalPrice;
 
                 return (
-                  <div key={item.id} className="min-w-0 border-2 border-gray-100 rounded-2xl overflow-hidden hover:border-orange-300 hover:shadow-lg transition-all bg-white group">
+                  <div key={item.id} className="min-w-0 border-2 border-gray-100 rounded-2xl overflow-hidden hover:border-sky-300 hover:shadow-lg transition-all bg-white group">
                     {/* Product image */}
-                    <div className="relative h-36 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden">
+                    <div className="relative h-36 bg-gradient-to-br from-sky-50 to-sky-50 overflow-hidden">
                       {item.image ? (
                         <img
                           src={normalizeImageUrl(item.image) || undefined}
@@ -474,8 +474,8 @@ export default function ManualOnlineOrder() {
                       {/* Fallback placeholder */}
                       <div className={`absolute inset-0 flex items-center justify-center ${item.image ? 'hidden' : 'flex'}`}>
                         <div className="text-center">
-                          <Package size={32} className="text-orange-200 mx-auto mb-1" />
-                          <span className="text-[10px] text-orange-300 font-semibold">Pas d'image</span>
+                          <Package size={32} className="text-sky-200 mx-auto mb-1" />
+                          <span className="text-[10px] text-sky-300 font-semibold">Pas d'image</span>
                         </div>
                       </div>
                       {/* Price badge */}
@@ -485,7 +485,7 @@ export default function ManualOnlineOrder() {
                             {originalPrice.toFixed(2)} DA
                           </span>
                         )}
-                        <span className={`text-sm font-black px-2.5 py-1 rounded-full shadow-md backdrop-blur-sm ${hasDiscount ? 'bg-red-500 text-white' : 'bg-orange-500 text-white'}`}>
+                        <span className={`text-sm font-black px-2.5 py-1 rounded-full shadow-md backdrop-blur-sm ${hasDiscount ? 'bg-red-500 text-white' : 'bg-sky-500 text-white'}`}>
                           {bestPrice.toFixed(2)} DA
                         </span>
                       </div>
@@ -511,7 +511,7 @@ export default function ManualOnlineOrder() {
                                   </div>
                                   <button
                                     onClick={() => addToCart(item, size.id)}
-                                    className="w-7 h-7 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-sm font-black transition-all shadow-sm flex items-center justify-center"
+                                    className="w-7 h-7 bg-sky-500 text-white rounded-lg hover:bg-sky-600 text-sm font-black transition-all shadow-sm flex items-center justify-center"
                                   >
                                     +
                                   </button>
@@ -523,7 +523,7 @@ export default function ManualOnlineOrder() {
                       ) : (
                         <button
                           onClick={() => addToCart(item)}
-                          className="w-full mt-2.5 px-3 py-2 bg-orange-500 text-white rounded-xl hover:bg-orange-600 transition-all font-bold text-xs shadow-sm flex items-center justify-center gap-1.5"
+                          className="w-full mt-2.5 px-3 py-2 bg-sky-500 text-white rounded-xl hover:bg-sky-600 transition-all font-bold text-xs shadow-sm flex items-center justify-center gap-1.5"
                         >
                           <Plus size={13} /> Ajouter au Panier
                         </button>
@@ -563,7 +563,7 @@ export default function ManualOnlineOrder() {
                     onClick={() => setOrderType('delivery')}
                     className={`flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 font-bold text-sm transition-all ${
                       orderType === 'delivery'
-                        ? 'bg-orange-50 border-orange-500 text-orange-700 shadow-md shadow-orange-200/50'
+                        ? 'bg-sky-50 border-sky-500 text-sky-700 shadow-md shadow-sky-200/50'
                         : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300'
                     }`}
                   >
@@ -573,7 +573,7 @@ export default function ManualOnlineOrder() {
                     onClick={() => setOrderType('takeaway')}
                     className={`flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 font-bold text-sm transition-all ${
                       orderType === 'takeaway'
-                        ? 'bg-orange-50 border-orange-500 text-orange-700 shadow-md shadow-orange-200/50'
+                        ? 'bg-sky-50 border-sky-500 text-sky-700 shadow-md shadow-sky-200/50'
                         : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300'
                     }`}
                   >
@@ -591,7 +591,7 @@ export default function ManualOnlineOrder() {
                     type="text"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-orange-300 outline-none transition-all bg-gray-50 focus:bg-white font-medium placeholder:text-gray-400"
+                    className="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-sky-300 outline-none transition-all bg-gray-50 focus:bg-white font-medium placeholder:text-gray-400"
                     placeholder="Nom du Client"
                   />
                 </div>
@@ -606,7 +606,7 @@ export default function ManualOnlineOrder() {
                     type="tel"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-orange-300 outline-none transition-all bg-gray-50 focus:bg-white font-medium placeholder:text-gray-400"
+                    className="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-sky-300 outline-none transition-all bg-gray-50 focus:bg-white font-medium placeholder:text-gray-400"
                     placeholder="Numéro de Téléphone"
                   />
                 </div>
@@ -621,7 +621,7 @@ export default function ManualOnlineOrder() {
                     <textarea
                       value={customerAddress}
                       onChange={(e) => setCustomerAddress(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-orange-300 outline-none transition-all bg-gray-50 focus:bg-white font-medium placeholder:text-gray-400 resize-none"
+                      className="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-sky-300 outline-none transition-all bg-gray-50 focus:bg-white font-medium placeholder:text-gray-400 resize-none"
                       placeholder="Adresse de Livraison"
                       rows={2}
                     />
@@ -635,7 +635,7 @@ export default function ManualOnlineOrder() {
                 <textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-orange-300 outline-none transition-all bg-gray-50 focus:bg-white font-medium placeholder:text-gray-400 resize-none"
+                  className="w-full px-4 py-3 border-2 border-gray-100 rounded-2xl focus:border-sky-300 outline-none transition-all bg-gray-50 focus:bg-white font-medium placeholder:text-gray-400 resize-none"
                   placeholder="Instructions spéciales..."
                   rows={2}
                 />
@@ -646,10 +646,10 @@ export default function ManualOnlineOrder() {
           {/* Cart Summary Card */}
           <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-100 p-6 sticky top-4">
             <div className="flex items-center gap-2 mb-5">
-              <div className="p-2 bg-orange-100 rounded-xl relative">
-                <ShoppingCart size={18} className="text-orange-600" strokeWidth={2.5} />
+              <div className="p-2 bg-sky-100 rounded-xl relative">
+                <ShoppingCart size={18} className="text-sky-600" strokeWidth={2.5} />
                 {cart.length > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-orange-500 rounded-full text-[10px] flex items-center justify-center text-white font-bold">
+                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-sky-500 rounded-full text-[10px] flex items-center justify-center text-white font-bold">
                     {cart.reduce((s, i) => s + i.quantity, 0)}
                   </span>
                 )}
@@ -666,7 +666,7 @@ export default function ManualOnlineOrder() {
               <div className="space-y-4">
                 <div className="space-y-3 max-h-60 overflow-y-auto pr-1 custom-scrollbar">
                   {cart.map((item, index) => (
-                    <div key={index} className="border-2 border-gray-100 rounded-2xl p-3 hover:border-orange-100 transition-all">
+                    <div key={index} className="border-2 border-gray-100 rounded-2xl p-3 hover:border-sky-100 transition-all">
                       <div className="flex justify-between items-start mb-2">
                         <div className="flex-1">
                           <div className="font-bold text-gray-800 text-sm leading-tight">{item.name}</div>
@@ -674,7 +674,7 @@ export default function ManualOnlineOrder() {
                           {item.extras && item.extras.length > 0 && (
                             <div className="flex flex-wrap gap-1 mt-1">
                               {item.extras.map((extra: any, eIdx: number) => (
-                                <span key={eIdx} className="inline-block bg-orange-100 text-orange-700 text-[9px] px-1.5 py-0.5 rounded-lg font-bold border border-orange-200">
+                                <span key={eIdx} className="inline-block bg-sky-100 text-sky-700 text-[9px] px-1.5 py-0.5 rounded-lg font-bold border border-sky-200">
                                   + {extra.name}
                                 </span>
                               ))}
@@ -696,7 +696,7 @@ export default function ManualOnlineOrder() {
                 </div>
 
                 {/* Totals */}
-                <div className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-4 border-2 border-orange-200 space-y-2">
+                <div className="bg-gradient-to-br from-sky-50 to-sky-50 rounded-2xl p-4 border-2 border-sky-200 space-y-2">
                   <div className="flex justify-between text-gray-600 font-semibold">
                     <span>Sous-total</span>
                     <span>{subtotal.toFixed(2)} DA</span>
@@ -707,16 +707,16 @@ export default function ManualOnlineOrder() {
                       <span>{tax.toFixed(2)} DA</span>
                     </div>
                   )}
-                  <div className="flex justify-between pt-2 border-t-2 border-orange-300">
-                    <span className="text-lg font-bold text-orange-700">Total</span>
-                    <span className="text-xl font-black text-orange-600">{total.toFixed(2)} DA</span>
+                  <div className="flex justify-between pt-2 border-t-2 border-sky-300">
+                    <span className="text-lg font-bold text-sky-700">Total</span>
+                    <span className="text-xl font-black text-sky-600">{total.toFixed(2)} DA</span>
                   </div>
                 </div>
 
                 <button
                   onClick={handleSubmit}
                   disabled={submitting}
-                  className="w-full py-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-2xl hover:from-orange-600 hover:to-amber-600 transition-all font-black text-lg flex items-center justify-center gap-2 shadow-xl shadow-orange-400/30 hover:shadow-2xl hover:shadow-orange-400/40 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-4 bg-gradient-to-r from-sky-500 to-sky-500 text-white rounded-2xl hover:from-sky-600 hover:to-sky-600 transition-all font-black text-lg flex items-center justify-center gap-2 shadow-xl shadow-sky-400/30 hover:shadow-2xl hover:shadow-sky-400/40 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {submitting ? (
                     <>

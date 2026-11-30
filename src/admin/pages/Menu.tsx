@@ -402,17 +402,17 @@ Donnez uniquement la description, sans introduction ni conclusion.`
       <div className="mb-6 lg:mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
               <FaUtensils /> Produits du menu
             </h1>
-            <p className="text-sm sm:text-base" style={{ color: '#999999' }}>Gérez vos articles et produits du menu</p>
+            <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>Gérez vos articles et produits du menu</p>
           </div>
           <button
             onClick={openNewModal}
             className="px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center gap-2 self-start sm:self-auto"
-            style={{ backgroundColor: '#FF8C00' }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+            style={{ backgroundColor: '#1E7FD8' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
           >
             <Plus size={18} />
             Ajouter un article
@@ -438,13 +438,13 @@ Donnez uniquement la description, sans introduction ni conclusion.`
       )}
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
         {/* Search */}
         <div className="relative flex-1 min-w-[250px]">
           <Search
             size={20}
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
           <input
             type="text"
@@ -452,7 +452,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           />
         </div>
 
@@ -462,7 +462,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
             className="pl-4 pr-10 py-2 rounded-lg border focus:outline-none cursor-pointer appearance-none"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           >
             <option value="name">Trier par : Nom</option>
             <option value="price">Trier par : Prix</option>
@@ -472,7 +472,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
           <ChevronDown
             size={18}
             className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
         </div>
 
@@ -481,9 +481,9 @@ Donnez uniquement la description, sans introduction ni conclusion.`
           onClick={handleRefresh}
           disabled={refreshing || loading}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+          style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
           onMouseEnter={(e) => {
-            if (!refreshing) e.currentTarget.style.backgroundColor = '#FFFAF0';
+            if (!refreshing) e.currentTarget.style.backgroundColor = '#EAF3FD';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent';
@@ -495,7 +495,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
       </div>
 
       {/* Category Tabs */}
-      <div className="bg-white rounded-lg border mb-6 p-2 overflow-x-auto" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border mb-6 p-2 overflow-x-auto" style={{ borderColor: '#4DB3E6' }}>
         <div className="flex gap-2 min-w-max">
           {categories.map((category) => {
             const isActive = activeTab === category;
@@ -505,16 +505,16 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                 onClick={() => setActiveTab(category)}
                 className="px-4 py-2 rounded-lg font-medium transition-all flex items-center gap-2 whitespace-nowrap"
                 style={{
-                  backgroundColor: isActive ? '#FF8C00' : 'transparent',
-                  color: isActive ? '#FFFFFF' : '#333333',
+                  backgroundColor: isActive ? '#1E7FD8' : 'transparent',
+                  color: isActive ? '#FFFFFF' : '#1F2A44',
                 }}
               >
                 {categoryLabels[category]}
                 <span
                   className="text-xs px-2 py-0.5 rounded-full font-bold"
                   style={{
-                    backgroundColor: isActive ? 'rgba(255, 255, 255, 0.2)' : '#FFFAF0',
-                    color: isActive ? '#FFFFFF' : '#FF8C00',
+                    backgroundColor: isActive ? 'rgba(255, 255, 255, 0.2)' : '#EAF3FD',
+                    color: isActive ? '#FFFFFF' : '#1E7FD8',
                   }}
                 >
                   {getCategoryCount(category)}
@@ -529,8 +529,8 @@ Donnez uniquement la description, sans introduction ni conclusion.`
       {loading && !refreshing && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement des articles du menu...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement des articles du menu...</p>
           </div>
         </div>
       )}
@@ -538,10 +538,10 @@ Donnez uniquement la description, sans introduction ni conclusion.`
       {/* Menu Items Grid */}
       {!loading && (
         filteredItems.length === 0 ? (
-          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
-            <Package size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-            <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Aucun résultat trouvé</p>
-            <p style={{ color: '#999999' }}>
+          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
+            <Package size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+            <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Aucun résultat trouvé</p>
+            <p style={{ color: '#6B7A90' }}>
               {searchQuery ? 'Essayez de modifier vos critères de recherche' : 'Aucun article dans cette catégorie'}
             </p>
           </div>
@@ -552,7 +552,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                 <div
                   key={item.id}
                   className="bg-white rounded-lg border overflow-hidden hover:shadow-lg transition-all duration-300"
-                  style={{ borderColor: '#FFD700' }}
+                  style={{ borderColor: '#4DB3E6' }}
                 >
                   {/* Card Image */}
                   <div className="h-48 bg-gray-100 relative overflow-hidden">
@@ -563,14 +563,14 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: '#FFFAF0' }}>
-                        <Package size={48} style={{ color: '#FFD700' }} />
+                      <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: '#EAF3FD' }}>
+                        <Package size={48} style={{ color: '#4DB3E6' }} />
                       </div>
                     )}
                     <div className="absolute top-3 left-3">
                       <span
                         className="px-3 py-1 rounded-full text-xs font-bold"
-                        style={{ backgroundColor: 'rgba(255, 255, 255, 0.92)', color: '#333333', border: '1px solid #FFD700' }}
+                        style={{ backgroundColor: 'rgba(255, 255, 255, 0.92)', color: '#1F2A44', border: '1px solid #4DB3E6' }}
                       >
                         {categoryLabels[item.category] || item.category}
                       </span>
@@ -578,7 +578,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                     {item.featured && (
                       <div
                         className="absolute top-3 right-3 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full"
-                        style={{ backgroundColor: '#FF8C00' }}
+                        style={{ backgroundColor: '#1E7FD8' }}
                       >
                         À la une
                       </div>
@@ -587,21 +587,21 @@ Donnez uniquement la description, sans introduction ni conclusion.`
 
                   {/* Card Body */}
                   <div className="p-5">
-                    <h3 className="font-bold text-lg mb-1" style={{ color: '#333333' }}>{item.name}</h3>
-                    <p className="text-sm mb-3 line-clamp-2 italic" style={{ color: '#999999', minHeight: '40px' }}>
+                    <h3 className="font-bold text-lg mb-1" style={{ color: '#1F2A44' }}>{item.name}</h3>
+                    <p className="text-sm mb-3 line-clamp-2 italic" style={{ color: '#6B7A90', minHeight: '40px' }}>
                       {item.description || 'Une recette secrète de Nostalgie...'}
                     </p>
 
                     {item.extras && item.extras.length > 0 && (
                       <div className="mb-3 text-xs" style={{ color: '#666666' }}>
-                        <span className="font-semibold" style={{ color: '#333333' }}>Suppléments : </span>
+                        <span className="font-semibold" style={{ color: '#1F2A44' }}>Suppléments : </span>
                         {item.extras.map(extra => `${extra.name} (+${Number(extra.price).toFixed(0)} DA)`).join(', ')}
                       </div>
                     )}
 
-                    <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: '#FFFAF0' }}>
-                      <span className="text-xl font-bold" style={{ color: '#FF8C00' }}>
-                        {Number(item.price).toFixed(2)} <span className="text-sm font-semibold" style={{ color: '#FFB347' }}>DA</span>
+                    <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: '#EAF3FD' }}>
+                      <span className="text-xl font-bold" style={{ color: '#1E7FD8' }}>
+                        {Number(item.price).toFixed(2)} <span className="text-sm font-semibold" style={{ color: '#4DB3E6' }}>DA</span>
                       </span>
                       <div className="flex gap-1">
                         <button
@@ -633,14 +633,14 @@ Donnez uniquement la description, sans introduction ni conclusion.`
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="bg-white rounded-lg border p-4 flex items-center justify-between flex-wrap gap-4" style={{ borderColor: '#FFD700' }}>
-                <p className="text-sm" style={{ color: '#999999' }}>
-                  Page <strong style={{ color: '#FF8C00' }}>{currentPage}</strong> sur <strong style={{ color: '#333333' }}>{totalPages}</strong>
+              <div className="bg-white rounded-lg border p-4 flex items-center justify-between flex-wrap gap-4" style={{ borderColor: '#4DB3E6' }}>
+                <p className="text-sm" style={{ color: '#6B7A90' }}>
+                  Page <strong style={{ color: '#1E7FD8' }}>{currentPage}</strong> sur <strong style={{ color: '#1F2A44' }}>{totalPages}</strong>
                 </p>
                 <div className="flex items-center gap-2">
                   <button
                     className="p-2 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                    style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                     disabled={currentPage === 1 || loading}
                     onClick={() => setCurrentPage(currentPage - 1)}
                   >
@@ -653,9 +653,9 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                       disabled={loading}
                       className="w-10 h-10 rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                       style={{
-                        backgroundColor: currentPage === page ? '#FF8C00' : 'transparent',
-                        color: currentPage === page ? '#FFFFFF' : '#333333',
-                        border: `1px solid ${currentPage === page ? '#FF8C00' : '#FFD700'}`,
+                        backgroundColor: currentPage === page ? '#1E7FD8' : 'transparent',
+                        color: currentPage === page ? '#FFFFFF' : '#1F2A44',
+                        border: `1px solid ${currentPage === page ? '#1E7FD8' : '#4DB3E6'}`,
                       }}
                     >
                       {page}
@@ -663,7 +663,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                   ))}
                   <button
                     className="p-2 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                    style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                     disabled={currentPage === totalPages || loading}
                     onClick={() => setCurrentPage(currentPage + 1)}
                   >
@@ -679,21 +679,21 @@ Donnez uniquement la description, sans introduction ni conclusion.`
       {/* Add/Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg border max-w-2xl w-full max-h-[90vh] overflow-y-auto" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-2xl w-full max-h-[90vh] overflow-y-auto" style={{ borderColor: '#4DB3E6' }}>
             {/* Modal Header */}
-            <div className="sticky top-0 bg-white px-6 py-4 border-b flex justify-between items-center z-10" style={{ borderColor: '#FFD700' }}>
+            <div className="sticky top-0 bg-white px-6 py-4 border-b flex justify-between items-center z-10" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <Plus size={20} style={{ color: '#FF8C00' }} />
+                <div className="p-2 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <Plus size={20} style={{ color: '#1E7FD8' }} />
                 </div>
-                <h2 className="text-xl font-bold" style={{ color: '#333333' }}>
+                <h2 className="text-xl font-bold" style={{ color: '#1F2A44' }}>
                   {editingItem ? 'Modifier le produit' : 'Créer un nouveau produit'}
                 </h2>
               </div>
               <button
                 onClick={closeModal}
                 className="p-1 rounded-lg transition-colors hover:bg-gray-100"
-                style={{ color: '#999999' }}
+                style={{ color: '#6B7A90' }}
               >
                 <X size={22} />
               </button>
@@ -705,14 +705,14 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                 {/* Name & Description */}
                 <div className="md:col-span-2 space-y-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                       Nom <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       required
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                      style={{ borderColor: '#FFD700', color: '#333333' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="ex. Burger Royal au Fromage"
@@ -720,10 +720,10 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                       Description
                       {generatingDescription && (
-                        <span className="ml-2 text-xs" style={{ color: '#FF8C00' }}>
+                        <span className="ml-2 text-xs" style={{ color: '#1E7FD8' }}>
                           <Sparkles size={11} className="inline animate-pulse mr-1" />
                           Génération en cours...
                         </span>
@@ -731,7 +731,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                     </label>
                     <textarea
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all resize-none"
-                      style={{ borderColor: '#FFD700', color: '#333333' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                       rows={3}
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -739,7 +739,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                       disabled={generatingDescription}
                     />
                     {generatingDescription && (
-                      <p className="text-xs mt-1 flex items-center gap-1" style={{ color: '#FF8C00' }}>
+                      <p className="text-xs mt-1 flex items-center gap-1" style={{ color: '#1E7FD8' }}>
                         <Loader2 size={11} className="animate-spin" />
                         L'IA analyse votre image et génère une description appétissante...
                       </p>
@@ -750,13 +750,13 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                 {/* Category & Featured */}
                 <div className="space-y-4">
                   <div>
-                    <label className="flex items-center gap-2 text-sm font-medium mb-1" style={{ color: '#333333' }}>
-                      <Tag size={15} style={{ color: '#FF8C00' }} /> Catégorie <span className="text-red-500">*</span>
+                    <label className="flex items-center gap-2 text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
+                      <Tag size={15} style={{ color: '#1E7FD8' }} /> Catégorie <span className="text-red-500">*</span>
                     </label>
                     <select
                       required
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer"
-                      style={{ borderColor: '#FFD700', color: '#333333' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     >
@@ -766,16 +766,16 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                     </select>
                   </div>
 
-                  <div className="flex items-center gap-3 p-3 rounded-lg" style={{ backgroundColor: '#FFFAF0', border: '1px solid #FFD700' }}>
+                  <div className="flex items-center gap-3 p-3 rounded-lg" style={{ backgroundColor: '#EAF3FD', border: '1px solid #4DB3E6' }}>
                     <input
                       type="checkbox"
                       id="featured-check"
                       className="w-5 h-5 cursor-pointer"
-                      style={{ accentColor: '#FF8C00' }}
+                      style={{ accentColor: '#1E7FD8' }}
                       checked={formData.featured}
                       onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
                     />
-                    <label htmlFor="featured-check" className="text-sm font-medium cursor-pointer select-none" style={{ color: '#333333' }}>
+                    <label htmlFor="featured-check" className="text-sm font-medium cursor-pointer select-none" style={{ color: '#1F2A44' }}>
                       Marquer comme vedette / Produit populaire
                     </label>
                   </div>
@@ -784,7 +784,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                 {/* Prices */}
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                       Prix de vente (DA)
                     </label>
                     <input
@@ -793,27 +793,27 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                       min="0"
                       step="0.01"
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all font-bold"
-                      style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                       value={formData.price}
                       onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) || 0 })}
                       placeholder="0,00"
                     />
                   </div>
-                  <p className="text-xs italic" style={{ color: '#999999' }}>Saisissez les prix en dinar algérien (DA)</p>
+                  <p className="text-xs italic" style={{ color: '#6B7A90' }}>Saisissez les prix en dinar algérien (DA)</p>
 
                   {/* IS RESOLD TOGGLE */}
-                  <div className="rounded-xl border-2 p-3 transition-all" style={{ borderColor: (formData as any).is_resold ? '#FF8C00' : '#E5E7EB', background: (formData as any).is_resold ? '#FEF3C7' : '#FAFAFA' }}>
+                  <div className="rounded-xl border-2 p-3 transition-all" style={{ borderColor: (formData as any).is_resold ? '#1E7FD8' : '#E5E7EB', background: (formData as any).is_resold ? '#FEF3C7' : '#FAFAFA' }}>
                     <div className="flex items-center gap-3">
                       <input
                         type="checkbox"
                         id="is-resold-check"
                         className="w-5 h-5 cursor-pointer"
-                        style={{ accentColor: '#FF8C00' }}
+                        style={{ accentColor: '#1E7FD8' }}
                         checked={(formData as any).is_resold || false}
                         onChange={(e) => setFormData({ ...formData, is_resold: e.target.checked, resold_article: undefined } as any)}
                       />
                       <label htmlFor="is-resold-check" className="text-sm font-semibold cursor-pointer flex items-center gap-2" style={{ color: '#374151' }}>
-                        <ShoppingBag size={15} style={{ color: '#FF8C00' }} />
+                        <ShoppingBag size={15} style={{ color: '#1E7FD8' }} />
                         Article revendu (stock géré séparément)
                       </label>
                     </div>
@@ -823,7 +823,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                         <select
                           required={(formData as any).is_resold}
                           className="w-full px-3 py-2.5 rounded-lg border text-sm outline-none"
-                          style={{ borderColor: '#FF8C00', color: '#1F2937' }}
+                          style={{ borderColor: '#1E7FD8', color: '#1F2937' }}
                           value={(formData as any).resold_article || ''}
                           onChange={(e) => setFormData({ ...formData, resold_article: e.target.value ? parseInt(e.target.value) : undefined } as any)}
                         >
@@ -844,9 +844,9 @@ Donnez uniquement la description, sans introduction ni conclusion.`
 
                 {/* Image Section */}
                 <div className="md:col-span-2">
-                  <label className="flex items-center gap-2 text-sm font-medium mb-3" style={{ color: '#333333' }}>
+                  <label className="flex items-center gap-2 text-sm font-medium mb-3" style={{ color: '#1F2A44' }}>
                     Image du produit
-                    {/* <span className="flex items-center gap-1 text-xs" style={{ color: '#FF8C00' }}>
+                    {/* <span className="flex items-center gap-1 text-xs" style={{ color: '#1E7FD8' }}>
                       <Sparkles size={11} />
                       Description auto-générée par IA
                     </span> */}
@@ -859,7 +859,7 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                             src={normalizeImageUrl(imagePreview) || undefined}
                             alt="Aperçu"
                             className="w-36 h-36 object-cover rounded-lg border"
-                            style={{ borderColor: '#FFD700' }}
+                            style={{ borderColor: '#4DB3E6' }}
                           />
                           <button
                             type="button"
@@ -876,10 +876,10 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                       ) : (
                         <div
                           className="w-36 h-36 rounded-lg border-2 border-dashed flex flex-col items-center justify-center gap-1"
-                          style={{ borderColor: '#FFD700', backgroundColor: '#FFFAF0' }}
+                          style={{ borderColor: '#4DB3E6', backgroundColor: '#EAF3FD' }}
                         >
-                          <Plus size={22} style={{ color: '#FFD700' }} />
-                          <span className="text-xs font-medium" style={{ color: '#999999' }}>Aucune image</span>
+                          <Plus size={22} style={{ color: '#4DB3E6' }} />
+                          <span className="text-xs font-medium" style={{ color: '#6B7A90' }}>Aucune image</span>
                         </div>
                       )}
                     </div>
@@ -895,13 +895,13 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                       <label
                         htmlFor="image-upload"
                         className={`flex flex-col items-center justify-center w-full p-5 rounded-lg cursor-pointer transition-all ${generatingDescription ? 'opacity-50 cursor-not-allowed' : ''}`}
-                        style={{ border: '2px dashed #FFD700', backgroundColor: '#FFFAF0' }}
+                        style={{ border: '2px dashed #4DB3E6', backgroundColor: '#EAF3FD' }}
                       >
-                        <span className="text-sm font-semibold mb-1" style={{ color: '#FF8C00' }}>
+                        <span className="text-sm font-semibold mb-1" style={{ color: '#1E7FD8' }}>
                           {generatingDescription ? 'Traitement en cours...' : 'Cliquez pour téléverser la photo'}
                         </span>
-                        <span className="text-xs" style={{ color: '#999999' }}>PNG, JPG ou WebP (Max. 5 Mo)</span>
-                        <span className="text-xs mt-1 flex items-center gap-1" style={{ color: '#FF8C00' }}>
+                        <span className="text-xs" style={{ color: '#6B7A90' }}>PNG, JPG ou WebP (Max. 5 Mo)</span>
+                        <span className="text-xs mt-1 flex items-center gap-1" style={{ color: '#1E7FD8' }}>
                           <Sparkles size={10} />
                           Description générée automatiquement
                         </span>
@@ -912,21 +912,21 @@ Donnez uniquement la description, sans introduction ni conclusion.`
 
                 {/* Existing extras preview (read-only) */}
                 {editingItem && editingItem.extras && editingItem.extras.length > 0 && (
-                  <div className="md:col-span-2 space-y-2 p-4 rounded-lg border" style={{ borderColor: '#FFD700', backgroundColor: '#FFFAF0' }}>
-                    <h3 className="text-sm font-semibold" style={{ color: '#333333' }}>
+                  <div className="md:col-span-2 space-y-2 p-4 rounded-lg border" style={{ borderColor: '#4DB3E6', backgroundColor: '#EAF3FD' }}>
+                    <h3 className="text-sm font-semibold" style={{ color: '#1F2A44' }}>
                       Suppléments configurés pour ce produit
                     </h3>
                     <ul className="text-xs space-y-1" style={{ color: '#666666' }}>
                       {editingItem.extras.map(extra => (
                         <li key={extra.id} className="flex items-center justify-between">
                           <span>{extra.name}</span>
-                          <span className="font-semibold" style={{ color: '#FF8C00' }}>
+                          <span className="font-semibold" style={{ color: '#1E7FD8' }}>
                             +{Number(extra.price).toFixed(0)} DA
                           </span>
                         </li>
                       ))}
                     </ul>
-                    <p className="text-xs" style={{ color: '#999999' }}>
+                    <p className="text-xs" style={{ color: '#6B7A90' }}>
                       Ces suppléments apparaissent sur l&apos;interface client et sont ajoutés au prix de base.
                     </p>
                   </div>
@@ -934,13 +934,13 @@ Donnez uniquement la description, sans introduction ni conclusion.`
               </div>
 
               {/* Form Actions */}
-              <div className="flex gap-3 pt-4 border-t" style={{ borderColor: '#FFD700' }}>
+              <div className="flex gap-3 pt-4 border-t" style={{ borderColor: '#4DB3E6' }}>
                 <button
                   type="button"
                   onClick={closeModal}
                   className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                   disabled={submitting || generatingDescription}
                 >
@@ -949,9 +949,9 @@ Donnez uniquement la description, sans introduction ni conclusion.`
                 <button
                   type="submit"
                   className="flex-[2] px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                   disabled={submitting || generatingDescription}
                 >
                   {submitting ? (
@@ -975,23 +975,23 @@ Donnez uniquement la description, sans introduction ni conclusion.`
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60] p-4">
-          <div className="bg-white rounded-lg border max-w-md w-full p-6 text-center" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-md w-full p-6 text-center" style={{ borderColor: '#4DB3E6' }}>
             <div
               className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
               style={{ backgroundColor: '#FEE2E2' }}
             >
               <Trash2 size={32} className="text-red-500" />
             </div>
-            <h2 className="text-xl font-bold mb-2" style={{ color: '#333333' }}>Supprimer le produit ?</h2>
-            <p className="mb-6 leading-relaxed" style={{ color: '#999999' }}>
+            <h2 className="text-xl font-bold mb-2" style={{ color: '#1F2A44' }}>Supprimer le produit ?</h2>
+            <p className="mb-6 leading-relaxed" style={{ color: '#6B7A90' }}>
               Êtes-vous sûr de vouloir supprimer cet article ? Cette action supprimera définitivement le produit de votre menu.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteConfirm(null)}
                 className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
                 Annuler

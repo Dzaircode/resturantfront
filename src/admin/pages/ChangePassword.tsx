@@ -148,9 +148,9 @@ export default function ChangePasswordPage() {
                 }}
                 placeholder="Entrez votre mot de passe actuel"
                 onFocus={(e: React.FocusEvent<HTMLInputElement>) => {
-                  e.currentTarget.style.borderColor = '#FF8C00'
+                  e.currentTarget.style.borderColor = '#1E7FD8'
                   e.currentTarget.style.background = '#FFFFFF'
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255, 140, 0, 0.08)'
+                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(30, 127, 216, 0.08)'
                 }}
                 onBlur={(e: React.FocusEvent<HTMLInputElement>) => {
                   e.currentTarget.style.borderColor = validationErrors.oldPassword ? '#DC2626' : '#E5E7EB'
@@ -196,9 +196,9 @@ export default function ChangePasswordPage() {
                 }}
                 placeholder="Entrez votre nouveau mot de passe (min. 8 caractères)"
                 onFocus={(e: React.FocusEvent<HTMLInputElement>) => {
-                  e.currentTarget.style.borderColor = '#FF8C00'
+                  e.currentTarget.style.borderColor = '#1E7FD8'
                   e.currentTarget.style.background = '#FFFFFF'
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255, 140, 0, 0.08)'
+                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(30, 127, 216, 0.08)'
                 }}
                 onBlur={(e: React.FocusEvent<HTMLInputElement>) => {
                   e.currentTarget.style.borderColor = validationErrors.newPassword ? '#DC2626' : '#E5E7EB'
@@ -247,9 +247,9 @@ export default function ChangePasswordPage() {
                 }}
                 placeholder="Confirmez votre nouveau mot de passe"
                 onFocus={(e: React.FocusEvent<HTMLInputElement>) => {
-                  e.currentTarget.style.borderColor = '#FF8C00'
+                  e.currentTarget.style.borderColor = '#1E7FD8'
                   e.currentTarget.style.background = '#FFFFFF'
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255, 140, 0, 0.08)'
+                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(30, 127, 216, 0.08)'
                 }}
                 onBlur={(e: React.FocusEvent<HTMLInputElement>) => {
                   e.currentTarget.style.borderColor = validationErrors.confirmPassword ? '#DC2626' : '#E5E7EB'

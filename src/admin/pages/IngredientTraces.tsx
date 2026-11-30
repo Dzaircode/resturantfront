@@ -186,10 +186,10 @@ export default function IngredientTracesManagement() {
 
       {/* Header */}
       <div className="mb-6 lg:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
           <FaHistory /> Traçabilité des ingrédients
         </h1>
-        <p className="text-sm sm:text-base" style={{ color: '#999999' }}>
+        <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>
           Historique de consommation des ingrédients et journaux des transactions de stock
         </p>
       </div>
@@ -213,43 +213,43 @@ export default function IngredientTracesManagement() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="bg-white rounded-lg border p-4 flex items-center gap-4" style={{ borderColor: '#FFD700' }}>
-          <div className="p-3 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-            <History size={20} style={{ color: '#FF8C00' }} />
+        <div className="bg-white rounded-lg border p-4 flex items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
+          <div className="p-3 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+            <History size={20} style={{ color: '#1E7FD8' }} />
           </div>
           <div>
-            <p className="text-xs font-medium" style={{ color: '#999999' }}>Journaux totaux</p>
-            <p className="text-xl font-bold" style={{ color: '#333333' }}>{totalTraces.toLocaleString('fr-FR')}</p>
+            <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Journaux totaux</p>
+            <p className="text-xl font-bold" style={{ color: '#1F2A44' }}>{totalTraces.toLocaleString('fr-FR')}</p>
           </div>
         </div>
-        <div className="bg-white rounded-lg border p-4 flex items-center gap-4" style={{ borderColor: '#FFD700' }}>
-          <div className="p-3 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-            <Calendar size={20} style={{ color: '#FF8C00' }} />
+        <div className="bg-white rounded-lg border p-4 flex items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
+          <div className="p-3 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+            <Calendar size={20} style={{ color: '#1E7FD8' }} />
           </div>
           <div>
-            <p className="text-xs font-medium" style={{ color: '#999999' }}>Plage de données</p>
-            <p className="text-xl font-bold" style={{ color: '#333333' }}>Page {currentPage} / {totalPages}</p>
+            <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Plage de données</p>
+            <p className="text-xl font-bold" style={{ color: '#1F2A44' }}>Page {currentPage} / {totalPages}</p>
           </div>
         </div>
-        <div className="bg-white rounded-lg border p-4 flex items-center gap-4" style={{ borderColor: '#FFD700' }}>
-          <div className="p-3 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-            <Filter size={20} style={{ color: '#FF8C00' }} />
+        <div className="bg-white rounded-lg border p-4 flex items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
+          <div className="p-3 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+            <Filter size={20} style={{ color: '#1E7FD8' }} />
           </div>
           <div>
-            <p className="text-xs font-medium" style={{ color: '#999999' }}>Éléments visibles</p>
-            <p className="text-xl font-bold" style={{ color: '#333333' }}>{filteredTraces.length}</p>
+            <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Éléments visibles</p>
+            <p className="text-xl font-bold" style={{ color: '#1F2A44' }}>{filteredTraces.length}</p>
           </div>
         </div>
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
         {/* Search */}
         <div className="relative flex-1 min-w-[250px]">
           <Search
             size={20}
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
           <input
             type="text"
@@ -257,7 +257,7 @@ export default function IngredientTracesManagement() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           />
         </div>
 
@@ -266,9 +266,9 @@ export default function IngredientTracesManagement() {
           onClick={() => setShowFilters(!showFilters)}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all"
           style={{
-            borderColor: '#FFD700',
-            backgroundColor: showFilters || hasActiveFilters ? '#FF8C00' : 'transparent',
-            color: showFilters || hasActiveFilters ? '#FFFFFF' : '#FF8C00',
+            borderColor: '#4DB3E6',
+            backgroundColor: showFilters || hasActiveFilters ? '#1E7FD8' : 'transparent',
+            color: showFilters || hasActiveFilters ? '#FFFFFF' : '#1E7FD8',
           }}
         >
           <Filter size={18} />
@@ -291,9 +291,9 @@ export default function IngredientTracesManagement() {
           onClick={handleRefresh}
           disabled={refreshing}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+          style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
           onMouseEnter={(e) => {
-            if (!refreshing) e.currentTarget.style.backgroundColor = '#FFFAF0';
+            if (!refreshing) e.currentTarget.style.backgroundColor = '#EAF3FD';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent';
@@ -306,16 +306,16 @@ export default function IngredientTracesManagement() {
 
       {/* Advanced Filter Panel */}
       {showFilters && (
-        <div className="bg-white rounded-lg border p-6 mb-6" style={{ borderColor: '#FFD700' }}>
+        <div className="bg-white rounded-lg border p-6 mb-6" style={{ borderColor: '#4DB3E6' }}>
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-sm font-semibold flex items-center gap-2" style={{ color: '#FF8C00' }}>
+            <h3 className="text-sm font-semibold flex items-center gap-2" style={{ color: '#1E7FD8' }}>
               <Filter size={16} /> Paramètres avancés
             </h3>
             {hasActiveFilters && (
               <button
                 onClick={clearFilters}
                 className="text-xs font-medium hover:underline"
-                style={{ color: '#FF8C00' }}
+                style={{ color: '#1E7FD8' }}
               >
                 Réinitialiser les filtres
               </button>
@@ -323,7 +323,7 @@ export default function IngredientTracesManagement() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Ingrédient</label>
+              <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Ingrédient</label>
               <div className="relative">
                 <select
                   value={selectedIngredient || ''}
@@ -332,7 +332,7 @@ export default function IngredientTracesManagement() {
                     setCurrentPage(1);
                   }}
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                   disabled={loadingIngredients}
                 >
                   <option value="">Tous les ingrédients</option>
@@ -340,13 +340,13 @@ export default function IngredientTracesManagement() {
                     <option key={ing.id} value={ing.id}>{ing.name}</option>
                   ))}
                 </select>
-                <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Référence commande</label>
+              <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Référence commande</label>
               <div className="relative">
-                <Hash className="absolute left-3 top-1/2 -translate-y-1/2" size={16} style={{ color: '#999999' }} />
+                <Hash className="absolute left-3 top-1/2 -translate-y-1/2" size={16} style={{ color: '#6B7A90' }} />
                 <input
                   type="text"
                   placeholder="ex. 1024"
@@ -356,7 +356,7 @@ export default function IngredientTracesManagement() {
                     setCurrentPage(1);
                   }}
                   className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                 />
               </div>
             </div>
@@ -368,8 +368,8 @@ export default function IngredientTracesManagement() {
       {loading && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement de l'historique...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement de l'historique...</p>
           </div>
         </div>
       )}
@@ -377,10 +377,10 @@ export default function IngredientTracesManagement() {
       {/* Table Content */}
       {!loading && (
         filteredTraces.length === 0 ? (
-          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
-            <Package size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-            <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Aucun journal trouvé</p>
-            <p style={{ color: '#999999' }}>
+          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
+            <Package size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+            <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Aucun journal trouvé</p>
+            <p style={{ color: '#6B7A90' }}>
               {searchQuery || hasActiveFilters
                 ? 'Aucune trace ne correspond aux filtres spécifiés'
                 : 'Aucune transaction d\'ingrédients enregistrée pour l\'instant'}
@@ -388,16 +388,16 @@ export default function IngredientTracesManagement() {
           </div>
         ) : (
           <>
-            <div className="bg-white rounded-lg border overflow-hidden mb-6" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white rounded-lg border overflow-hidden mb-6" style={{ borderColor: '#4DB3E6' }}>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[900px]">
-                  <thead style={{ background: 'linear-gradient(135deg, #FFFAF0, #FFFFFF)' }}>
+                  <thead style={{ background: 'linear-gradient(135deg, #EAF3FD, #FFFFFF)' }}>
                     <tr>
-                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Date / Heure</th>
-                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Ingrédient</th>
-                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Transaction</th>
-                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Référence</th>
-                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Opérateur</th>
+                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Date / Heure</th>
+                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Ingrédient</th>
+                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Transaction</th>
+                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Référence</th>
+                      <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Opérateur</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -407,21 +407,21 @@ export default function IngredientTracesManagement() {
                         <tr
                           key={trace.id}
                           className="border-t hover:bg-gray-50 transition-colors"
-                          style={{ borderColor: '#FFFAF0' }}
+                          style={{ borderColor: '#EAF3FD' }}
                         >
                           <td className="px-4 sm:px-6 py-3 sm:py-4">
                             <div className="flex items-center gap-2">
-                              <Clock size={14} style={{ color: '#FF8C00' }} />
+                              <Clock size={14} style={{ color: '#1E7FD8' }} />
                               <div>
-                                <p className="text-sm font-semibold" style={{ color: '#333333' }}>{formatRelativeTime(trace.timestamp)}</p>
-                                <p className="text-xs" style={{ color: '#999999' }}>{formatDateTime(trace.timestamp)}</p>
+                                <p className="text-sm font-semibold" style={{ color: '#1F2A44' }}>{formatRelativeTime(trace.timestamp)}</p>
+                                <p className="text-xs" style={{ color: '#6B7A90' }}>{formatDateTime(trace.timestamp)}</p>
                               </div>
                             </div>
                           </td>
                           <td className="px-4 sm:px-6 py-3 sm:py-4">
                             <div className="flex items-center gap-2">
-                              <Scale size={14} style={{ color: '#FF8C00' }} />
-                              <span className="text-sm font-semibold" style={{ color: '#333333' }}>
+                              <Scale size={14} style={{ color: '#1E7FD8' }} />
+                              <span className="text-sm font-semibold" style={{ color: '#1F2A44' }}>
                                 {trace.ingredient_name || trace.ingredient?.name || 'Ingrédient inconnu'}
                               </span>
                             </div>
@@ -430,13 +430,13 @@ export default function IngredientTracesManagement() {
                             <div>
                               <div className="flex items-baseline gap-1">
                                 <span className="text-base font-bold text-red-500">-{trace.quantity_used}</span>
-                                <span className="text-xs" style={{ color: '#999999' }}>{unit}</span>
+                                <span className="text-xs" style={{ color: '#6B7A90' }}>{unit}</span>
                               </div>
                               <div className="flex items-center gap-1 mt-0.5">
-                                <span className="text-xs" style={{ color: '#999999' }}>Stock :</span>
+                                <span className="text-xs" style={{ color: '#6B7A90' }}>Stock :</span>
                                 <span
                                   className="text-xs font-medium px-1.5 py-0.5 rounded"
-                                  style={{ backgroundColor: '#FFFAF0', color: '#333333', border: '1px solid #FFD700' }}
+                                  style={{ backgroundColor: '#EAF3FD', color: '#1F2A44', border: '1px solid #4DB3E6' }}
                                 >
                                   {trace.stock_before} → {trace.stock_after}
                                 </span>
@@ -461,13 +461,13 @@ export default function IngredientTracesManagement() {
                               </span>
                             )}
                             {trace.notes && (
-                              <p className="text-xs mt-1 max-w-[200px] truncate" style={{ color: '#999999' }}>{trace.notes}</p>
+                              <p className="text-xs mt-1 max-w-[200px] truncate" style={{ color: '#6B7A90' }}>{trace.notes}</p>
                             )}
                           </td>
                           <td className="px-4 sm:px-6 py-3 sm:py-4">
                             <div className="flex items-center gap-2">
-                              <User size={14} style={{ color: '#999999' }} />
-                              <span className="text-sm" style={{ color: '#333333' }}>
+                              <User size={14} style={{ color: '#6B7A90' }} />
+                              <span className="text-sm" style={{ color: '#1F2A44' }}>
                                 {trace.used_by_username || 'Système'}
                               </span>
                             </div>
@@ -482,8 +482,8 @@ export default function IngredientTracesManagement() {
 
             {/* Pagination */}
             {totalPages > 0 && (
-              <div className="bg-white rounded-lg border p-4 flex items-center justify-between flex-wrap gap-4" style={{ borderColor: '#FFD700' }}>
-                <p className="text-sm" style={{ color: '#999999' }}>
+              <div className="bg-white rounded-lg border p-4 flex items-center justify-between flex-wrap gap-4" style={{ borderColor: '#4DB3E6' }}>
+                <p className="text-sm" style={{ color: '#6B7A90' }}>
                   Page {currentPage} sur {totalPages} • {totalTraces} journaux au total
                 </p>
 
@@ -492,7 +492,7 @@ export default function IngredientTracesManagement() {
                     onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
                     disabled={currentPage === 1 || loading}
                     className="p-2 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                    style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                   >
                     <ChevronLeft size={18} />
                   </button>
@@ -516,9 +516,9 @@ export default function IngredientTracesManagement() {
                           disabled={loading}
                           className="w-10 h-10 rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                           style={{
-                            backgroundColor: currentPage === 1 ? '#FF8C00' : 'transparent',
-                            color: currentPage === 1 ? '#FFFFFF' : '#333333',
-                            border: `1px solid ${currentPage === 1 ? '#FF8C00' : '#FFD700'}`
+                            backgroundColor: currentPage === 1 ? '#1E7FD8' : 'transparent',
+                            color: currentPage === 1 ? '#FFFFFF' : '#1F2A44',
+                            border: `1px solid ${currentPage === 1 ? '#1E7FD8' : '#4DB3E6'}`
                           }}
                         >
                           1
@@ -526,7 +526,7 @@ export default function IngredientTracesManagement() {
                       );
                       if (startPage > 2) {
                         pages.push(
-                          <span key="ellipsis1" className="px-2" style={{ color: '#999999' }}>...</span>
+                          <span key="ellipsis1" className="px-2" style={{ color: '#6B7A90' }}>...</span>
                         );
                       }
                     }
@@ -539,9 +539,9 @@ export default function IngredientTracesManagement() {
                           disabled={loading}
                           className="w-10 h-10 rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                           style={{
-                            backgroundColor: currentPage === i ? '#FF8C00' : 'transparent',
-                            color: currentPage === i ? '#FFFFFF' : '#333333',
-                            border: `1px solid ${currentPage === i ? '#FF8C00' : '#FFD700'}`
+                            backgroundColor: currentPage === i ? '#1E7FD8' : 'transparent',
+                            color: currentPage === i ? '#FFFFFF' : '#1F2A44',
+                            border: `1px solid ${currentPage === i ? '#1E7FD8' : '#4DB3E6'}`
                           }}
                         >
                           {i}
@@ -552,7 +552,7 @@ export default function IngredientTracesManagement() {
                     if (endPage < totalPages) {
                       if (endPage < totalPages - 1) {
                         pages.push(
-                          <span key="ellipsis2" className="px-2" style={{ color: '#999999' }}>...</span>
+                          <span key="ellipsis2" className="px-2" style={{ color: '#6B7A90' }}>...</span>
                         );
                       }
                       pages.push(
@@ -562,9 +562,9 @@ export default function IngredientTracesManagement() {
                           disabled={loading}
                           className="w-10 h-10 rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                           style={{
-                            backgroundColor: currentPage === totalPages ? '#FF8C00' : 'transparent',
-                            color: currentPage === totalPages ? '#FFFFFF' : '#333333',
-                            border: `1px solid ${currentPage === totalPages ? '#FF8C00' : '#FFD700'}`
+                            backgroundColor: currentPage === totalPages ? '#1E7FD8' : 'transparent',
+                            color: currentPage === totalPages ? '#FFFFFF' : '#1F2A44',
+                            border: `1px solid ${currentPage === totalPages ? '#1E7FD8' : '#4DB3E6'}`
                           }}
                         >
                           {totalPages}
@@ -579,7 +579,7 @@ export default function IngredientTracesManagement() {
                     onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
                     disabled={currentPage === totalPages || loading}
                     className="p-2 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                    style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                   >
                     <ChevronRight size={18} />
                   </button>

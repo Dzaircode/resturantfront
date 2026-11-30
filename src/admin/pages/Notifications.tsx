@@ -121,18 +121,18 @@ export default function NotificationsPage() {
       <div className="mb-6 lg:mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
               <FaBell /> Notifications
             </h1>
-            <p className="text-sm sm:text-base" style={{ color: '#999999' }}>Gérez et consultez toutes les notifications du système</p>
+            <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>Gérez et consultez toutes les notifications du système</p>
           </div>
           <div className="flex items-center gap-3 self-start sm:self-auto">
             <button
               onClick={fetchNotifications}
               disabled={loading}
               className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ borderColor: '#FFD700', color: '#FF8C00' }}
-              onMouseEnter={(e) => { if (!loading) e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+              style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
+              onMouseEnter={(e) => { if (!loading) e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
               onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
             >
               <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
@@ -142,9 +142,9 @@ export default function NotificationsPage() {
               <button
                 onClick={handleMarkAllAsRead}
                 className="px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center gap-2"
-                style={{ backgroundColor: '#FF8C00' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                style={{ backgroundColor: '#1E7FD8' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
               >
                 <CheckCheck size={18} />
                 Tout marquer comme lu
@@ -156,35 +156,35 @@ export default function NotificationsPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-        <div className="bg-white rounded-lg border p-4 shadow-sm" style={{ borderColor: '#FFD700' }}>
+        <div className="bg-white rounded-lg border p-4 shadow-sm" style={{ borderColor: '#4DB3E6' }}>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-              <LucideBell size={20} style={{ color: '#FF8C00' }} />
+            <div className="p-2.5 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+              <LucideBell size={20} style={{ color: '#1E7FD8' }} />
             </div>
             <div>
-              <p className="text-xs font-medium" style={{ color: '#999999' }}>Total des notifications</p>
-              <p className="text-xl font-bold" style={{ color: '#333333' }}>{notifications.length}</p>
+              <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Total des notifications</p>
+              <p className="text-xl font-bold" style={{ color: '#1F2A44' }}>{notifications.length}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-lg border p-4 shadow-sm" style={{ borderColor: '#FFD700' }}>
+        <div className="bg-white rounded-lg border p-4 shadow-sm" style={{ borderColor: '#4DB3E6' }}>
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-red-50">
               <Info size={20} className="text-red-600" />
             </div>
             <div>
-              <p className="text-xs font-medium" style={{ color: '#999999' }}>Non lues</p>
+              <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Non lues</p>
               <p className="text-xl font-bold text-red-600">{unreadCount}</p>
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-lg border p-4 shadow-sm" style={{ borderColor: '#FFD700' }}>
+        <div className="bg-white rounded-lg border p-4 shadow-sm" style={{ borderColor: '#4DB3E6' }}>
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-lg bg-red-100">
               <AlertCircle size={20} className="text-red-700" />
             </div>
             <div>
-              <p className="text-xs font-medium" style={{ color: '#999999' }}>Alertes critiques</p>
+              <p className="text-xs font-medium" style={{ color: '#6B7A90' }}>Alertes critiques</p>
               <p className="text-xl font-bold text-red-700">{criticalCount}</p>
             </div>
           </div>
@@ -192,7 +192,7 @@ export default function NotificationsPage() {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-2 mb-6" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-2 mb-6" style={{ borderColor: '#4DB3E6' }}>
         <div className="flex flex-wrap gap-2">
           {(['all', 'unread', 'critical', 'medium', 'low'] as const).map((filterOption) => (
             <button
@@ -200,8 +200,8 @@ export default function NotificationsPage() {
               onClick={() => setFilter(filterOption)}
               className="px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2"
               style={{
-                backgroundColor: filter === filterOption ? '#FF8C00' : 'transparent',
-                color: filter === filterOption ? '#FFFFFF' : '#333333',
+                backgroundColor: filter === filterOption ? '#1E7FD8' : 'transparent',
+                color: filter === filterOption ? '#FFFFFF' : '#1F2A44',
               }}
             >
               {filterLabel(filterOption)}
@@ -209,8 +209,8 @@ export default function NotificationsPage() {
                 <span
                   className="text-xs px-2 py-0.5 rounded-full font-bold"
                   style={{
-                    backgroundColor: filter === filterOption ? 'rgba(255, 255, 255, 0.2)' : '#FFFAF0',
-                    color: filter === filterOption ? '#FFFFFF' : '#FF8C00'
+                    backgroundColor: filter === filterOption ? 'rgba(255, 255, 255, 0.2)' : '#EAF3FD',
+                    color: filter === filterOption ? '#FFFFFF' : '#1E7FD8'
                   }}
                 >
                   {unreadCount}
@@ -222,28 +222,28 @@ export default function NotificationsPage() {
       </div>
 
       {/* Notifications List */}
-      <div className="bg-white rounded-lg border overflow-hidden shadow-sm" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border overflow-hidden shadow-sm" style={{ borderColor: '#4DB3E6' }}>
         {loading ? (
           <div className="flex flex-col items-center justify-center py-12">
-            <RefreshCw size={32} className="animate-spin mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement des notifications...</p>
+            <RefreshCw size={32} className="animate-spin mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement des notifications...</p>
           </div>
         ) : filteredNotifications.length === 0 ? (
           <div className="p-12 text-center">
-            <LucideBell size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-            <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Aucune notification trouvée</p>
-            <p style={{ color: '#999999' }}>
+            <LucideBell size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+            <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Aucune notification trouvée</p>
+            <p style={{ color: '#6B7A90' }}>
               {filter !== 'all' ? `Essayez de modifier le filtre pour voir plus de notifications.` : 'Tout est à jour !'}
             </p>
           </div>
         ) : (
-          <div className="divide-y" style={{ borderColor: '#FFFAF0' }}>
+          <div className="divide-y" style={{ borderColor: '#EAF3FD' }}>
             {filteredNotifications.map((notification) => {
               const priorityStyle = getPriorityColor(notification.priority);
               return (
                 <div
                   key={notification.id}
-                  className={`p-4 transition-all hover:bg-gray-50 group ${!notification.is_read ? 'bg-orange-50/20' : ''}`}
+                  className={`p-4 transition-all hover:bg-gray-50 group ${!notification.is_read ? 'bg-sky-50/20' : ''}`}
                 >
                   <div className="flex items-start gap-4">
                     {/* Icon */}
@@ -265,7 +265,7 @@ export default function NotificationsPage() {
                               {notification.title}
                             </h3>
                             {!notification.is_read && (
-                              <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: '#FF8C00' }}></span>
+                              <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: '#1E7FD8' }}></span>
                             )}
                           </div>
                           <p className="text-sm mb-3" style={{ color: '#666666' }}>{notification.message}</p>
@@ -279,7 +279,7 @@ export default function NotificationsPage() {
                               }}>
                               {getPriorityLabel(notification.priority)}
                             </span>
-                            <span className="text-[10px] sm:text-xs font-medium" style={{ color: '#999999' }}>{notification.time_ago}</span>
+                            <span className="text-[10px] sm:text-xs font-medium" style={{ color: '#6B7A90' }}>{notification.time_ago}</span>
                             
                             {/* Tags for related entities */}
                             <div className="flex flex-wrap gap-2">
@@ -308,9 +308,9 @@ export default function NotificationsPage() {
                             <button
                               onClick={() => handleMarkAsRead(notification.id)}
                               className="p-2 rounded-lg transition-all"
-                              style={{ color: '#999999' }}
-                              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; e.currentTarget.style.color = '#FF8C00'; }}
-                              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#999999'; }}
+                              style={{ color: '#6B7A90' }}
+                              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; e.currentTarget.style.color = '#1E7FD8'; }}
+                              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#6B7A90'; }}
                               title="Marquer comme lue"
                             >
                               <Check size={18} />

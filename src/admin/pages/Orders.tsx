@@ -160,10 +160,10 @@ export default function OrdersManagement() {
     <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
       {/* Header */}
       <div className="mb-6 lg:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
           <FaBox /> Gestion des commandes
         </h1>
-        <p className="text-sm sm:text-base" style={{ color: '#999999' }}>Gérez et suivez toutes vos commandes</p>
+        <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>Gérez et suivez toutes vos commandes</p>
       </div>
 
       {/* Error Message */}
@@ -184,7 +184,7 @@ export default function OrdersManagement() {
       )}
 
       {/* Tabs */}
-      <div className="bg-white rounded-lg border mb-6 p-2" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border mb-6 p-2" style={{ borderColor: '#4DB3E6' }}>
         <div className="flex flex-wrap gap-2">
           {tabs.map((tab) => (
             <button
@@ -192,16 +192,16 @@ export default function OrdersManagement() {
               onClick={() => handleTabChange(tab)}
               className="px-4 py-2 rounded-lg font-medium transition-all flex items-center gap-2"
               style={{
-                backgroundColor: activeTab === tab ? '#FF8C00' : 'transparent',
-                color: activeTab === tab ? '#FFFFFF' : '#333333',
+                backgroundColor: activeTab === tab ? '#1E7FD8' : 'transparent',
+                color: activeTab === tab ? '#FFFFFF' : '#1F2A44',
               }}
             >
               {tabLabel(tab)}
               <span
                 className="text-xs px-2 py-0.5 rounded-full font-bold"
                 style={{
-                  backgroundColor: activeTab === tab ? 'rgba(255, 255, 255, 0.2)' : '#FFFAF0',
-                  color: activeTab === tab ? '#FFFFFF' : '#FF8C00'
+                  backgroundColor: activeTab === tab ? 'rgba(255, 255, 255, 0.2)' : '#EAF3FD',
+                  color: activeTab === tab ? '#FFFFFF' : '#1E7FD8'
                 }}
               >
                 {loading ? '...' : getStatusCount(tab)}
@@ -212,13 +212,13 @@ export default function OrdersManagement() {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
         {/* Search */}
         <div className="relative flex-1 min-w-[250px]">
           <Search
             size={20}
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
           <input
             type="text"
@@ -226,7 +226,7 @@ export default function OrdersManagement() {
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           />
         </div>
 
@@ -236,7 +236,7 @@ export default function OrdersManagement() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
             className="pl-4 pr-10 py-2 rounded-lg border focus:outline-none cursor-pointer appearance-none"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           >
             <option value="date">Trier par : Date</option>
             <option value="total">Trier par : Total</option>
@@ -244,7 +244,7 @@ export default function OrdersManagement() {
           <ChevronDown
             size={18}
             className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
         </div>
 
@@ -253,10 +253,10 @@ export default function OrdersManagement() {
           onClick={handleRefresh}
           disabled={refreshing}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+          style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
           onMouseEnter={(e) => {
             if (!refreshing) {
-              e.currentTarget.style.backgroundColor = '#FFFAF0';
+              e.currentTarget.style.backgroundColor = '#EAF3FD';
             }
           }}
           onMouseLeave={(e) => {
@@ -268,13 +268,13 @@ export default function OrdersManagement() {
         </button>
 
         {/* View Toggle */}
-        <div className="flex gap-2 border rounded-lg p-1" style={{ borderColor: '#FFD700' }}>
+        <div className="flex gap-2 border rounded-lg p-1" style={{ borderColor: '#4DB3E6' }}>
           <button
             onClick={() => setViewMode('cards')}
             className="px-3 py-1 rounded text-sm font-medium transition-all"
             style={{
-              backgroundColor: viewMode === 'cards' ? '#FF8C00' : 'transparent',
-              color: viewMode === 'cards' ? '#FFFFFF' : '#333333'
+              backgroundColor: viewMode === 'cards' ? '#1E7FD8' : 'transparent',
+              color: viewMode === 'cards' ? '#FFFFFF' : '#1F2A44'
             }}
           >
             Cartes
@@ -283,8 +283,8 @@ export default function OrdersManagement() {
             onClick={() => setViewMode('table')}
             className="px-3 py-1 rounded text-sm font-medium transition-all"
             style={{
-              backgroundColor: viewMode === 'table' ? '#FF8C00' : 'transparent',
-              color: viewMode === 'table' ? '#FFFFFF' : '#333333'
+              backgroundColor: viewMode === 'table' ? '#1E7FD8' : 'transparent',
+              color: viewMode === 'table' ? '#FFFFFF' : '#1F2A44'
             }}
           >
             Tableau
@@ -296,8 +296,8 @@ export default function OrdersManagement() {
       {loading && !refreshing && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement des commandes...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement des commandes...</p>
           </div>
         </div>
       )}
@@ -306,10 +306,10 @@ export default function OrdersManagement() {
       {!loading && !error && (
         <>
           {paginatedOrders.length === 0 ? (
-            <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
-              <Package size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-              <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Aucune commande trouvée</p>
-              <p style={{ color: '#999999' }}>
+            <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
+              <Package size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+              <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Aucune commande trouvée</p>
+              <p style={{ color: '#6B7A90' }}>
                 {searchQuery ? 'Essayez de modifier vos critères de recherche' : 'Aucune commande ne correspond au filtre actuel'}
               </p>
             </div>
@@ -324,11 +324,11 @@ export default function OrdersManagement() {
                       <div
                         key={order.id}
                         className="bg-white rounded-lg border p-6 hover:shadow-lg transition-all cursor-pointer"
-                        style={{ borderColor: '#FFD700' }}
+                        style={{ borderColor: '#4DB3E6' }}
                       >
                         {/* Header */}
                         <div className="flex items-center justify-between mb-4">
-                          <h3 className="text-lg font-bold" style={{ color: '#333333' }}>
+                          <h3 className="text-lg font-bold" style={{ color: '#1F2A44' }}>
                             {order.id}
                           </h3>
                           <span
@@ -346,28 +346,28 @@ export default function OrdersManagement() {
                         {/* Customer Info */}
                         <div className="space-y-2 mb-4">
                           <div className="flex items-center gap-2">
-                            <User size={16} style={{ color: '#999999' }} />
-                            <span className="text-sm" style={{ color: '#333333' }}>{order.customer}</span>
+                            <User size={16} style={{ color: '#6B7A90' }} />
+                            <span className="text-sm" style={{ color: '#1F2A44' }}>{order.customer}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Phone size={16} style={{ color: '#999999' }} />
-                            <span className="text-sm" style={{ color: '#333333' }}>{order.phone}</span>
+                            <Phone size={16} style={{ color: '#6B7A90' }} />
+                            <span className="text-sm" style={{ color: '#1F2A44' }}>{order.phone}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <MapPin size={16} style={{ color: '#999999' }} />
-                            <span className="text-sm" style={{ color: '#333333' }}>{order.address}</span>
+                            <MapPin size={16} style={{ color: '#6B7A90' }} />
+                            <span className="text-sm" style={{ color: '#1F2A44' }}>{order.address}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Clock size={16} style={{ color: '#999999' }} />
-                            <span className="text-sm" style={{ color: '#333333' }}>{order.time}</span>
+                            <Clock size={16} style={{ color: '#6B7A90' }} />
+                            <span className="text-sm" style={{ color: '#1F2A44' }}>{order.time}</span>
                           </div>
                         </div>
 
                         {/* Items */}
-                        <div className="mb-4 pb-4 border-b" style={{ borderColor: '#FFFAF0' }}>
+                        <div className="mb-4 pb-4 border-b" style={{ borderColor: '#EAF3FD' }}>
                           <div className="flex items-center gap-2 mb-2">
-                            <Package size={16} style={{ color: '#FF8C00' }} />
-                            <span className="text-sm font-semibold" style={{ color: '#FF8C00' }}>Articles :</span>
+                            <Package size={16} style={{ color: '#1E7FD8' }} />
+                            <span className="text-sm font-semibold" style={{ color: '#1E7FD8' }}>Articles :</span>
                           </div>
                           <ul className="text-sm space-y-1" style={{ color: '#666666' }}>
                             {order.items.map((item, idx) => {
@@ -404,11 +404,11 @@ export default function OrdersManagement() {
                                         const totalExtraPrice = extraPrice * (detail.quantity || 1);
                                         return (
                                           <div key={eIdx} className="flex justify-between items-center text-xs">
-                                            <span className="text-orange-600 font-medium italic">
+                                            <span className="text-sky-600 font-medium italic">
                                               + {extra.name}
                                             </span>
                                             {totalExtraPrice > 0 && (
-                                              <span className="text-orange-600 font-bold">
+                                              <span className="text-sky-600 font-bold">
                                                 +{totalExtraPrice.toFixed(2)} DA
                                               </span>
                                             )}
@@ -425,7 +425,7 @@ export default function OrdersManagement() {
 
                         <div className="flex items-center justify-between mt-2 pt-2 border-t border-gray-100">
                           <div className="flex items-center gap-2">
-                            <span className="text-xl font-bold" style={{ color: '#333333' }}>
+                            <span className="text-xl font-bold" style={{ color: '#1F2A44' }}>
                               {(() => {
                                 const computedSubtotal = order.items.reduce((s: number, it: any) => {
                                   if (typeof it === 'string') return s;
@@ -447,17 +447,17 @@ export default function OrdersManagement() {
                 </div>
               ) : (
                 /* Table View */
-                <div className="bg-white rounded-lg border overflow-hidden mb-6" style={{ borderColor: '#FFD700' }}>
+                <div className="bg-white rounded-lg border overflow-hidden mb-6" style={{ borderColor: '#4DB3E6' }}>
                   <div className="overflow-x-auto -mx-4 sm:mx-0">
                     <table className="w-full">
-                      <thead style={{ background: 'linear-gradient(135deg, #FFFAF0, #FFFFFF)' }}>
+                      <thead style={{ background: 'linear-gradient(135deg, #EAF3FD, #FFFFFF)' }}>
                         <tr>
-                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>ID commande</th>
-                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Client</th>
-                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold hidden md:table-cell" style={{ color: '#FF8C00' }}>Articles</th>
-                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Total</th>
-                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Statut</th>
-                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold hidden lg:table-cell" style={{ color: '#FF8C00' }}>Heure</th>
+                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>ID commande</th>
+                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Client</th>
+                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold hidden md:table-cell" style={{ color: '#1E7FD8' }}>Articles</th>
+                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Total</th>
+                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Statut</th>
+                          <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold hidden lg:table-cell" style={{ color: '#1E7FD8' }}>Heure</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -467,15 +467,15 @@ export default function OrdersManagement() {
                             <tr
                               key={order.id}
                               className="border-t hover:bg-gray-50 transition-colors"
-                              style={{ borderColor: '#FFFAF0' }}
+                              style={{ borderColor: '#EAF3FD' }}
                             >
                               <td className="px-3 sm:px-6 py-3 sm:py-4">
-                                <span className="font-semibold text-xs sm:text-sm" style={{ color: '#333333' }}>{order.id}</span>
+                                <span className="font-semibold text-xs sm:text-sm" style={{ color: '#1F2A44' }}>{order.id}</span>
                               </td>
                               <td className="px-3 sm:px-6 py-3 sm:py-4">
                                 <div>
-                                  <p className="font-medium text-xs sm:text-sm" style={{ color: '#333333' }}>{order.customer}</p>
-                                  <p className="text-xs hidden sm:block" style={{ color: '#999999' }}>{order.phone}</p>
+                                  <p className="font-medium text-xs sm:text-sm" style={{ color: '#1F2A44' }}>{order.customer}</p>
+                                  <p className="text-xs hidden sm:block" style={{ color: '#6B7A90' }}>{order.phone}</p>
                                 </div>
                               </td>
                               <td className="px-3 sm:px-6 py-3 sm:py-4 hidden md:table-cell">
@@ -524,8 +524,8 @@ export default function OrdersManagement() {
 
               {/* Pagination */}
               {totalPages > 0 && (
-                <div className="bg-white rounded-lg border p-4 flex items-center justify-between flex-wrap gap-4" style={{ borderColor: '#FFD700' }}>
-                  <p className="text-sm" style={{ color: '#999999' }}>
+                <div className="bg-white rounded-lg border p-4 flex items-center justify-between flex-wrap gap-4" style={{ borderColor: '#4DB3E6' }}>
+                  <p className="text-sm" style={{ color: '#6B7A90' }}>
                     Affichage de {((currentPage - 1) * pageSize) + 1} à {Math.min(currentPage * pageSize, totalOrders)} sur {totalOrders} commandes
                   </p>
 
@@ -537,7 +537,7 @@ export default function OrdersManagement() {
                       }}
                       disabled={currentPage === 1 || loading}
                       className="p-2 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                      style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                     >
                       <ChevronLeft size={18} />
                     </button>
@@ -564,9 +564,9 @@ export default function OrdersManagement() {
                             disabled={loading}
                             className="w-10 h-10 rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                             style={{
-                              backgroundColor: currentPage === 1 ? '#FF8C00' : 'transparent',
-                              color: currentPage === 1 ? '#FFFFFF' : '#333333',
-                              border: `1px solid ${currentPage === 1 ? '#FF8C00' : '#FFD700'}`
+                              backgroundColor: currentPage === 1 ? '#1E7FD8' : 'transparent',
+                              color: currentPage === 1 ? '#FFFFFF' : '#1F2A44',
+                              border: `1px solid ${currentPage === 1 ? '#1E7FD8' : '#4DB3E6'}`
                             }}
                           >
                             1
@@ -574,7 +574,7 @@ export default function OrdersManagement() {
                         );
                         if (startPage > 2) {
                           pages.push(
-                            <span key="ellipsis1" className="px-2" style={{ color: '#999999' }}>
+                            <span key="ellipsis1" className="px-2" style={{ color: '#6B7A90' }}>
                               ...
                             </span>
                           );
@@ -590,9 +590,9 @@ export default function OrdersManagement() {
                             disabled={loading}
                             className="w-10 h-10 rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                             style={{
-                              backgroundColor: currentPage === i ? '#FF8C00' : 'transparent',
-                              color: currentPage === i ? '#FFFFFF' : '#333333',
-                              border: `1px solid ${currentPage === i ? '#FF8C00' : '#FFD700'}`
+                              backgroundColor: currentPage === i ? '#1E7FD8' : 'transparent',
+                              color: currentPage === i ? '#FFFFFF' : '#1F2A44',
+                              border: `1px solid ${currentPage === i ? '#1E7FD8' : '#4DB3E6'}`
                             }}
                           >
                             {i}
@@ -604,7 +604,7 @@ export default function OrdersManagement() {
                       if (endPage < totalPages) {
                         if (endPage < totalPages - 1) {
                           pages.push(
-                            <span key="ellipsis2" className="px-2" style={{ color: '#999999' }}>
+                            <span key="ellipsis2" className="px-2" style={{ color: '#6B7A90' }}>
                               ...
                             </span>
                           );
@@ -616,9 +616,9 @@ export default function OrdersManagement() {
                             disabled={loading}
                             className="w-10 h-10 rounded-lg font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                             style={{
-                              backgroundColor: currentPage === totalPages ? '#FF8C00' : 'transparent',
-                              color: currentPage === totalPages ? '#FFFFFF' : '#333333',
-                              border: `1px solid ${currentPage === totalPages ? '#FF8C00' : '#FFD700'}`
+                              backgroundColor: currentPage === totalPages ? '#1E7FD8' : 'transparent',
+                              color: currentPage === totalPages ? '#FFFFFF' : '#1F2A44',
+                              border: `1px solid ${currentPage === totalPages ? '#1E7FD8' : '#4DB3E6'}`
                             }}
                           >
                             {totalPages}
@@ -636,7 +636,7 @@ export default function OrdersManagement() {
                       }}
                       disabled={currentPage === totalPages || loading}
                       className="p-2 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                      style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                     >
                       <ChevronRight size={18} />
                     </button>

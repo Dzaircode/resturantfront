@@ -182,10 +182,10 @@ export default function MenuItemExtrasManagement() {
       <div className="mb-6 lg:mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
               <FaPlusCircle /> Suppléments des articles
             </h1>
-            <p className="text-sm sm:text-base" style={{ color: '#999999' }}>
+            <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>
               Gérez les suppléments et extras payants pour vos produits du menu
             </p>
           </div>
@@ -197,9 +197,9 @@ export default function MenuItemExtrasManagement() {
               setIsModalOpen(true);
             }}
             className="px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center gap-2 self-start sm:self-auto"
-            style={{ backgroundColor: '#FF8C00' }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+            style={{ backgroundColor: '#1E7FD8' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
           >
             <Plus size={18} />
             Ajouter un supplément
@@ -225,13 +225,13 @@ export default function MenuItemExtrasManagement() {
       )}
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
         {/* Search */}
         <div className="relative flex-1 min-w-[250px]">
           <Search
             size={20}
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
           <input
             type="text"
@@ -239,7 +239,7 @@ export default function MenuItemExtrasManagement() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           />
         </div>
 
@@ -249,7 +249,7 @@ export default function MenuItemExtrasManagement() {
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="w-full pl-4 pr-10 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer text-sm font-semibold"
-            style={{ borderColor: '#FFD700', color: '#FF8C00', backgroundColor: '#FFFFFF' }}
+            style={{ borderColor: '#4DB3E6', color: '#1E7FD8', backgroundColor: '#FFFFFF' }}
           >
             <option value="all">Toutes les catégories</option>
             {categories.map((cat) => (
@@ -259,7 +259,7 @@ export default function MenuItemExtrasManagement() {
           <ChevronDown
             size={18}
             className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: '#FF8C00' }}
+            style={{ color: '#1E7FD8' }}
           />
         </div>
 
@@ -268,9 +268,9 @@ export default function MenuItemExtrasManagement() {
           onClick={fetchData}
           disabled={loading}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+          style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
           onMouseEnter={(e) => {
-            if (!loading) e.currentTarget.style.backgroundColor = '#FFFAF0';
+            if (!loading) e.currentTarget.style.backgroundColor = '#EAF3FD';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent';
@@ -285,8 +285,8 @@ export default function MenuItemExtrasManagement() {
       {loading && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement des suppléments...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement des suppléments...</p>
           </div>
         </div>
       )}
@@ -294,10 +294,10 @@ export default function MenuItemExtrasManagement() {
       {/* Content */}
       {!loading && (
         filteredExtras.length === 0 ? (
-          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
-            <PlusCircle size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-            <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Aucun supplément trouvé</p>
-            <p style={{ color: '#999999' }}>
+          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
+            <PlusCircle size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+            <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Aucun supplément trouvé</p>
+            <p style={{ color: '#6B7A90' }}>
               {searchQuery
                 ? 'Essayez de modifier vos critères de recherche'
                 : 'Ajoutez des extras comme "Fromage supplémentaire", "Sauce piquante", etc.'}
@@ -311,9 +311,9 @@ export default function MenuItemExtrasManagement() {
                   setIsModalOpen(true);
                 }}
                 className="mt-4 px-4 py-2 rounded-lg font-semibold text-white transition-all"
-                style={{ backgroundColor: '#FF8C00' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                style={{ backgroundColor: '#1E7FD8' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
               >
                 Créer le premier supplément
               </button>
@@ -322,17 +322,17 @@ export default function MenuItemExtrasManagement() {
         ) : (
           <div className="space-y-6">
             {Object.entries(groupedExtras).map(([itemName, itemExtras]) => (
-              <div key={itemName} className="bg-white rounded-lg border overflow-hidden" style={{ borderColor: '#FFD700' }}>
+              <div key={itemName} className="bg-white rounded-lg border overflow-hidden" style={{ borderColor: '#4DB3E6' }}>
                 {/* Group Header */}
                 <div
                   className="px-4 sm:px-6 py-3 sm:py-4 border-b flex items-center gap-3"
-                  style={{ borderColor: '#FFD700', background: 'linear-gradient(135deg, #FFFAF0, #FFFFFF)' }}
+                  style={{ borderColor: '#4DB3E6', background: 'linear-gradient(135deg, #EAF3FD, #FFFFFF)' }}
                 >
-                  <div className="w-2 h-5 rounded-full" style={{ backgroundColor: '#FF8C00' }} />
-                  <h2 className="text-base sm:text-lg font-bold" style={{ color: '#333333' }}>{itemName}</h2>
+                  <div className="w-2 h-5 rounded-full" style={{ backgroundColor: '#1E7FD8' }} />
+                  <h2 className="text-base sm:text-lg font-bold" style={{ color: '#1F2A44' }}>{itemName}</h2>
                   <span
                     className="ml-auto px-3 py-0.5 rounded-full text-xs font-bold"
-                    style={{ backgroundColor: '#FFFAF0', color: '#FF8C00', border: '1px solid #FFD700' }}
+                    style={{ backgroundColor: '#EAF3FD', color: '#1E7FD8', border: '1px solid #4DB3E6' }}
                   >
                     {itemExtras.length} supplément{itemExtras.length > 1 ? 's' : ''}
                   </span>
@@ -341,13 +341,13 @@ export default function MenuItemExtrasManagement() {
                 {/* Extras Table */}
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[500px]">
-                    <thead style={{ background: 'linear-gradient(135deg, #FFFAF0, #FFFFFF)' }}>
+                    <thead style={{ background: 'linear-gradient(135deg, #EAF3FD, #FFFFFF)' }}>
                       <tr>
-                        <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Nom du supplément</th>
-                        <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Prix de vente</th>
-                        <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Coût de production</th>
-                        <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Ingrédient lié</th>
-                        <th className="px-4 sm:px-6 py-3 text-right text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Actions</th>
+                        <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Nom du supplément</th>
+                        <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Prix de vente</th>
+                        <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Coût de production</th>
+                        <th className="px-4 sm:px-6 py-3 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Ingrédient lié</th>
+                        <th className="px-4 sm:px-6 py-3 text-right text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -355,40 +355,40 @@ export default function MenuItemExtrasManagement() {
                         <tr
                           key={extra.id}
                           className="border-t hover:bg-gray-50 transition-colors"
-                          style={{ borderColor: '#FFFAF0' }}
+                          style={{ borderColor: '#EAF3FD' }}
                         >
                           <td className="px-4 sm:px-6 py-3 sm:py-4">
                             <div className="flex items-center gap-2">
-                              <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#FFD700' }} />
-                              <span className="text-sm font-semibold" style={{ color: '#333333' }}>
+                              <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#4DB3E6' }} />
+                              <span className="text-sm font-semibold" style={{ color: '#1F2A44' }}>
                                 {extra.name}
                               </span>
                             </div>
                           </td>
                           <td className="px-4 sm:px-6 py-3 sm:py-4">
-                            <span className="font-bold text-sm" style={{ color: '#FF8C00' }}>
-                              +{Number(extra.price).toFixed(0)} <span className="text-xs font-semibold" style={{ color: '#FFB347' }}>DA</span>
+                            <span className="font-bold text-sm" style={{ color: '#1E7FD8' }}>
+                              +{Number(extra.price).toFixed(0)} <span className="text-xs font-semibold" style={{ color: '#4DB3E6' }}>DA</span>
                             </span>
                           </td>
                           <td className="px-4 sm:px-6 py-3 sm:py-4">
                             <span className="text-sm font-medium" style={{ color: '#666666' }}>
-                              {Number(extra.cost_price || 0).toFixed(2)} <span className="text-xs" style={{ color: '#999999' }}>DA</span>
+                              {Number(extra.cost_price || 0).toFixed(2)} <span className="text-xs" style={{ color: '#6B7A90' }}>DA</span>
                             </span>
                           </td>
                           <td className="px-4 sm:px-6 py-3 sm:py-4">
                             {extra.ingredient ? (
                               <div className="flex flex-col">
-                                <span className="text-sm font-semibold" style={{ color: '#333333' }}>
+                                <span className="text-sm font-semibold" style={{ color: '#1F2A44' }}>
                                   {ingredients.find((i) => i.id === extra.ingredient)?.name || `Ingrédient #${extra.ingredient}`}
                                 </span>
                                 {extra.ingredient_quantity && (
-                                  <span className="text-xs font-medium" style={{ color: '#FF8C00' }}>
+                                  <span className="text-xs font-medium" style={{ color: '#1E7FD8' }}>
                                     Qté: {extra.ingredient_quantity} {ingredients.find((i) => i.id === extra.ingredient)?.unit || ''}
                                   </span>
                                 )}
                               </div>
                             ) : (
-                              <span className="text-xs italic" style={{ color: '#999999' }}>Aucun</span>
+                              <span className="text-xs italic" style={{ color: '#6B7A90' }}>Aucun</span>
                             )}
                           </td>
                           <td className="px-4 sm:px-6 py-3 sm:py-4">
@@ -429,21 +429,21 @@ export default function MenuItemExtrasManagement() {
       {/* Add/Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg border max-w-md w-full max-h-[90vh] overflow-y-auto" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-md w-full max-h-[90vh] overflow-y-auto" style={{ borderColor: '#4DB3E6' }}>
             {/* Modal Header */}
-            <div className="sticky top-0 bg-white px-6 py-4 border-b flex justify-between items-center z-10" style={{ borderColor: '#FFD700' }}>
+            <div className="sticky top-0 bg-white px-6 py-4 border-b flex justify-between items-center z-10" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <PlusCircle size={18} style={{ color: '#FF8C00' }} />
+                <div className="p-2 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <PlusCircle size={18} style={{ color: '#1E7FD8' }} />
                 </div>
-                <h2 className="text-lg font-bold" style={{ color: '#333333' }}>
+                <h2 className="text-lg font-bold" style={{ color: '#1F2A44' }}>
                   {editingExtra ? 'Modifier le supplément' : 'Nouveau supplément'}
                 </h2>
               </div>
               <button
                 onClick={resetForm}
                 className="p-1 rounded-lg hover:bg-gray-100 transition-colors"
-                style={{ color: '#999999' }}
+                style={{ color: '#6B7A90' }}
               >
                 <X size={20} />
               </button>
@@ -454,14 +454,14 @@ export default function MenuItemExtrasManagement() {
               {/* Category selector - only shown when adding new */}
               {!editingExtra && (
                 <div>
-                  <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                  <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                     Catégorie <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
                     <select
                       required
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer"
-                      style={{ borderColor: '#FFD700', color: '#333333' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                       value={selectedCategory}
                       onChange={(e) => setSelectedCategory(e.target.value)}
                     >
@@ -470,10 +470,10 @@ export default function MenuItemExtrasManagement() {
                         <option key={cat} value={cat}>{cat}</option>
                       ))}
                     </select>
-                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
                   </div>
                   {selectedCategory && (
-                    <p className="text-xs mt-1 font-medium" style={{ color: '#FF8C00' }}>
+                    <p className="text-xs mt-1 font-medium" style={{ color: '#1E7FD8' }}>
                       ✓ Ce supplément sera ajouté à{' '}
                       <strong>{menuItems.filter((i) => i.category === selectedCategory).length}</strong>{' '}
                       article(s) de la catégorie "{selectedCategory}"
@@ -484,14 +484,14 @@ export default function MenuItemExtrasManagement() {
 
               {/* Extra name */}
               <div>
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Nom du supplément <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="ex. Fromage supplémentaire, Sauce piquante..."
@@ -500,7 +500,7 @@ export default function MenuItemExtrasManagement() {
 
               {/* Prices */}
               <div className="mb-4">
-                <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                   Prix de vente (DA) <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -509,7 +509,7 @@ export default function MenuItemExtrasManagement() {
                   min="0"
                   step="1"
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all font-bold"
-                  style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                   value={formData.price}
                   onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                   placeholder="100"
@@ -517,15 +517,15 @@ export default function MenuItemExtrasManagement() {
               </div>
 
               {/* Linked Ingredient */}
-              <div className="pt-4 border-t space-y-4" style={{ borderColor: '#FFD700' }}>
+              <div className="pt-4 border-t space-y-4" style={{ borderColor: '#4DB3E6' }}>
                 <div>
-                  <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                  <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                     Ingrédient d'inventaire lié
                   </label>
                   <div className="relative">
                     <select
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer"
-                      style={{ borderColor: '#FFD700', color: '#333333' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                       value={formData.ingredient || ''}
                       onChange={(e) => setFormData({ ...formData, ingredient: e.target.value ? Number(e.target.value) : null })}
                     >
@@ -536,16 +536,16 @@ export default function MenuItemExtrasManagement() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                    <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
                   </div>
-                  <p className="text-xs mt-1" style={{ color: '#999999' }}>
+                  <p className="text-xs mt-1" style={{ color: '#6B7A90' }}>
                     Associez un ingrédient pour mettre à jour le stock automatiquement.
                   </p>
                 </div>
 
                 {formData.ingredient && (
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                       Quantité utilisée <span className="text-red-500">*</span>
                     </label>
                     <div className="flex items-center gap-3">
@@ -555,7 +555,7 @@ export default function MenuItemExtrasManagement() {
                         min="0"
                         step="0.01"
                         className="flex-1 px-4 py-2 rounded-lg border focus:outline-none transition-all font-bold"
-                        style={{ borderColor: '#FFD700', color: '#333333' }}
+                        style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                         value={formData.ingredient_quantity ?? ''}
                         onChange={(e) => {
                           const val = e.target.value;
@@ -570,7 +570,7 @@ export default function MenuItemExtrasManagement() {
                       />
                       <span
                         className="px-3 py-2 rounded-lg border font-semibold text-sm"
-                        style={{ borderColor: '#FFD700', color: '#666666', backgroundColor: '#FFFAF0' }}
+                        style={{ borderColor: '#4DB3E6', color: '#666666', backgroundColor: '#EAF3FD' }}
                       >
                         {ingredients.find((i) => i.id === formData.ingredient)?.unit || ''}
                       </span>
@@ -581,23 +581,23 @@ export default function MenuItemExtrasManagement() {
 
               {/* Preview */}
               {formData.name && Number(formData.price) > 0 && (
-                <div className="p-3 rounded-lg border" style={{ borderColor: '#FFD700', backgroundColor: '#FFFAF0' }}>
-                  <p className="text-xs font-bold uppercase mb-1" style={{ color: '#FF8C00' }}>Aperçu</p>
-                  <p className="text-sm font-semibold" style={{ color: '#333333' }}>
+                <div className="p-3 rounded-lg border" style={{ borderColor: '#4DB3E6', backgroundColor: '#EAF3FD' }}>
+                  <p className="text-xs font-bold uppercase mb-1" style={{ color: '#1E7FD8' }}>Aperçu</p>
+                  <p className="text-sm font-semibold" style={{ color: '#1F2A44' }}>
                     {formData.name}{' '}
-                    <span style={{ color: '#FF8C00' }}>+{formData.price} DA</span>
+                    <span style={{ color: '#1E7FD8' }}>+{formData.price} DA</span>
                   </p>
                 </div>
               )}
 
               {/* Form Actions */}
-              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#FFD700' }}>
+              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#4DB3E6' }}>
                 <button
                   type="button"
                   onClick={resetForm}
                   className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                   disabled={submitting}
                 >
@@ -606,9 +606,9 @@ export default function MenuItemExtrasManagement() {
                 <button
                   type="submit"
                   className="flex-[2] px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                   disabled={submitting}
                 >
                   {submitting ? (
@@ -629,20 +629,20 @@ export default function MenuItemExtrasManagement() {
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60] p-4">
-          <div className="bg-white rounded-lg border max-w-sm w-full p-6 text-center" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-sm w-full p-6 text-center" style={{ borderColor: '#4DB3E6' }}>
             <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: '#FEE2E2' }}>
               <Trash2 size={28} className="text-red-500" />
             </div>
-            <h2 className="text-xl font-bold mb-2" style={{ color: '#333333' }}>Supprimer le supplément ?</h2>
-            <p className="mb-6 leading-relaxed" style={{ color: '#999999' }}>
+            <h2 className="text-xl font-bold mb-2" style={{ color: '#1F2A44' }}>Supprimer le supplément ?</h2>
+            <p className="mb-6 leading-relaxed" style={{ color: '#6B7A90' }}>
               Cela supprimera définitivement ce supplément. Les commandes existantes ne seront pas affectées.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteConfirm(null)}
                 className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
                 Annuler

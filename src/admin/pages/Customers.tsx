@@ -58,7 +58,7 @@ export default function CustomersManagement() {
         <div className="mb-6 lg:mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+              <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
                 <FaUsers /> Clients
               </h1>
               <p className="text-sm sm:text-base" style={{ color: '#6B7280' }}>
@@ -86,7 +86,7 @@ export default function CustomersManagement() {
               placeholder="Rechercher par nom, téléphone ou adresse..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border-2 border-gray-300 focus:border-orange-500 focus:ring focus:ring-orange-200 focus:ring-opacity-50 transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg border-2 border-gray-300 focus:border-sky-500 focus:ring focus:ring-sky-200 focus:ring-opacity-50 transition-all"
             />
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function CustomersManagement() {
         {/* Liste des clients */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 size={32} className="animate-spin" style={{ color: '#FF8C00' }} />
+            <Loader2 size={32} className="animate-spin" style={{ color: '#1E7FD8' }} />
           </div>
         ) : filteredCustomers.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-lg border-2" style={{ borderColor: '#E5E7EB' }}>
@@ -122,7 +122,7 @@ export default function CustomersManagement() {
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-semibold text-lg"
-                    style={{ background: 'linear-gradient(135deg, #FF8C00, #FFD700)' }}>
+                    style={{ background: 'linear-gradient(135deg, #1E7FD8, #4DB3E6)' }}>
                     {customer.name.split(' ').map(n => n[0]).join('').toUpperCase()}
                   </div>
                 </div>
@@ -161,7 +161,7 @@ export default function CustomersManagement() {
                       <DollarSign size={16} />
                       <span>Total dépensé</span>
                     </div>
-                    <span className="font-semibold" style={{ color: '#FF8C00' }}>
+                    <span className="font-semibold" style={{ color: '#1E7FD8' }}>
                       {Number(customer.total_spent).toFixed(2)} DA
                     </span>
                   </div>

@@ -109,10 +109,10 @@ export default function IngredientStockManagement() {
 
       {/* Header */}
       <div className="mb-6 lg:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
           <FaBoxes /> Stock des ingrédients
         </h1>
-        <p className="text-sm sm:text-base" style={{ color: '#999999' }}>
+        <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>
           Surveillez les niveaux de stock en temps réel et définissez des alertes de réapprovisionnement
         </p>
       </div>
@@ -135,13 +135,13 @@ export default function IngredientStockManagement() {
       )}
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
         {/* Search */}
         <div className="relative flex-1 min-w-[250px]">
           <Search
             size={20}
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
           <input
             type="text"
@@ -149,7 +149,7 @@ export default function IngredientStockManagement() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
           />
         </div>
 
@@ -159,7 +159,7 @@ export default function IngredientStockManagement() {
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="w-full pl-4 pr-10 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer text-sm font-semibold"
-            style={{ borderColor: '#FFD700', color: '#FF8C00', backgroundColor: '#FFFFFF' }}
+            style={{ borderColor: '#4DB3E6', color: '#1E7FD8', backgroundColor: '#FFFFFF' }}
           >
             <option value="all">Tous les statuts</option>
             <option value="ok">✅ En stock</option>
@@ -168,7 +168,7 @@ export default function IngredientStockManagement() {
           <ChevronDown
             size={18}
             className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: '#FF8C00' }}
+            style={{ color: '#1E7FD8' }}
           />
         </div>
 
@@ -178,7 +178,7 @@ export default function IngredientStockManagement() {
             value={unitFilter}
             onChange={(e) => setUnitFilter(e.target.value)}
             className="w-full pl-4 pr-10 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer text-sm font-semibold"
-            style={{ borderColor: '#FFD700', color: '#FF8C00', backgroundColor: '#FFFFFF' }}
+            style={{ borderColor: '#4DB3E6', color: '#1E7FD8', backgroundColor: '#FFFFFF' }}
           >
             <option value="all">Toutes les unités</option>
             {availableUnits.map(unit => (
@@ -188,7 +188,7 @@ export default function IngredientStockManagement() {
           <ChevronDown
             size={18}
             className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: '#FF8C00' }}
+            style={{ color: '#1E7FD8' }}
           />
         </div>
 
@@ -197,9 +197,9 @@ export default function IngredientStockManagement() {
           onClick={fetchData}
           disabled={loading}
           className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+          style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
           onMouseEnter={(e) => {
-            if (!loading) e.currentTarget.style.backgroundColor = '#FFFAF0';
+            if (!loading) e.currentTarget.style.backgroundColor = '#EAF3FD';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.backgroundColor = 'transparent';
@@ -214,8 +214,8 @@ export default function IngredientStockManagement() {
       {loading && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement des niveaux de stock...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement des niveaux de stock...</p>
           </div>
         </div>
       )}
@@ -223,24 +223,24 @@ export default function IngredientStockManagement() {
       {/* Stocks Table */}
       {!loading && (
         filteredStocks.length === 0 ? (
-          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
-            <Package size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-            <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Aucun enregistrement trouvé</p>
-            <p style={{ color: '#999999' }}>
+          <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
+            <Package size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+            <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Aucun enregistrement trouvé</p>
+            <p style={{ color: '#6B7A90' }}>
               {searchQuery ? 'Aucun stock ne correspond à vos critères de recherche' : 'Aucun stock enregistré pour l\'instant'}
             </p>
           </div>
         ) : (
-          <div className="bg-white rounded-lg border overflow-hidden" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border overflow-hidden" style={{ borderColor: '#4DB3E6' }}>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[750px]">
-                <thead style={{ background: 'linear-gradient(135deg, #FFFAF0, #FFFFFF)' }}>
+                <thead style={{ background: 'linear-gradient(135deg, #EAF3FD, #FFFFFF)' }}>
                   <tr>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Ingrédient</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Quantité actuelle</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Seuil d'alerte</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Statut</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-right text-xs sm:text-sm font-semibold" style={{ color: '#FF8C00' }}>Actions</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Ingrédient</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Quantité actuelle</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Seuil d'alerte</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Statut</th>
+                    <th className="px-4 sm:px-6 py-3 sm:py-4 text-right text-xs sm:text-sm font-semibold" style={{ color: '#1E7FD8' }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -252,14 +252,14 @@ export default function IngredientStockManagement() {
                       <tr
                         key={stock.id}
                         className="border-t hover:bg-gray-50 transition-colors"
-                        style={{ borderColor: '#FFFAF0' }}
+                        style={{ borderColor: '#EAF3FD' }}
                       >
                         <td className="px-4 sm:px-6 py-3 sm:py-4">
                           <div>
-                            <span className="font-semibold text-sm" style={{ color: '#333333' }}>
+                            <span className="font-semibold text-sm" style={{ color: '#1F2A44' }}>
                               {stock.ingredient_name || stock.ingredient?.name || 'Ingrédient inconnu'}
                             </span>
-                            <p className="text-xs mt-0.5" style={{ color: '#999999' }}>
+                            <p className="text-xs mt-0.5" style={{ color: '#6B7A90' }}>
                               ID: #{stock.id.toString().padStart(4, '0')}
                             </p>
                           </div>
@@ -268,11 +268,11 @@ export default function IngredientStockManagement() {
                           <div className="flex items-baseline gap-1">
                             <span
                               className="text-lg font-bold"
-                              style={{ color: isLow ? '#EF4444' : '#333333' }}
+                              style={{ color: isLow ? '#EF4444' : '#1F2A44' }}
                             >
                               {Number(stock.quantity).toFixed(2)}
                             </span>
-                            <span className="text-xs font-medium uppercase" style={{ color: '#999999' }}>
+                            <span className="text-xs font-medium uppercase" style={{ color: '#6B7A90' }}>
                               {unit}
                             </span>
                           </div>
@@ -280,7 +280,7 @@ export default function IngredientStockManagement() {
                         <td className="px-4 sm:px-6 py-3 sm:py-4">
                           <span
                             className="px-3 py-0.5 rounded-full text-xs font-bold"
-                            style={{ backgroundColor: '#FFFAF0', color: '#FF8C00', border: '1px solid #FFD700' }}
+                            style={{ backgroundColor: '#EAF3FD', color: '#1E7FD8', border: '1px solid #4DB3E6' }}
                           >
                             {stock.reorder_level ? `${Number(stock.reorder_level).toFixed(2)} ${unit}` : 'Désactivé'}
                           </span>
@@ -326,14 +326,14 @@ export default function IngredientStockManagement() {
       {/* Edit Limit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg border max-w-md w-full" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border max-w-md w-full" style={{ borderColor: '#4DB3E6' }}>
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b flex justify-between items-center" style={{ borderColor: '#FFD700' }}>
+            <div className="px-6 py-4 border-b flex justify-between items-center" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <TrendingDown size={18} style={{ color: '#FF8C00' }} />
+                <div className="p-2 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <TrendingDown size={18} style={{ color: '#1E7FD8' }} />
                 </div>
-                <h2 className="text-lg font-bold" style={{ color: '#333333' }}>
+                <h2 className="text-lg font-bold" style={{ color: '#1F2A44' }}>
                   Définir le seuil d'alerte
                 </h2>
               </div>
@@ -343,7 +343,7 @@ export default function IngredientStockManagement() {
                   setEditingStock(null);
                 }}
                 className="p-1 rounded-lg hover:bg-gray-100 transition-colors"
-                style={{ color: '#999999' }}
+                style={{ color: '#6B7A90' }}
               >
                 <X size={20} />
               </button>
@@ -353,9 +353,9 @@ export default function IngredientStockManagement() {
               {/* Info box */}
               <div
                 className="p-3 rounded-lg border"
-                style={{ borderColor: '#FFD700', backgroundColor: '#FFFAF0' }}
+                style={{ borderColor: '#4DB3E6', backgroundColor: '#EAF3FD' }}
               >
-                <p className="text-sm" style={{ color: '#333333' }}>
+                <p className="text-sm" style={{ color: '#1F2A44' }}>
                   Quantité minimale pour <strong>{editingStock?.ingredient_name || editingStock?.ingredient?.name}</strong> avant de déclencher une alerte de réapprovisionnement.
                 </p>
               </div>
@@ -363,10 +363,10 @@ export default function IngredientStockManagement() {
               {/* Reorder Level */}
               <div>
                 <div className="flex justify-between items-end mb-1">
-                  <label className="text-sm font-medium" style={{ color: '#333333' }}>
+                  <label className="text-sm font-medium" style={{ color: '#1F2A44' }}>
                     Niveau de seuil <span className="text-red-500">*</span>
                   </label>
-                  <span className="text-xs font-medium" style={{ color: '#FF8C00' }}>
+                  <span className="text-xs font-medium" style={{ color: '#1E7FD8' }}>
                     Unité : {editingStock?.ingredient_unit || editingStock?.ingredient?.unit}
                   </span>
                 </div>
@@ -376,7 +376,7 @@ export default function IngredientStockManagement() {
                   step="0.01"
                   min="0"
                   className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all font-bold text-lg"
-                  style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                   value={limitFormData.reorder_level}
                   onChange={(e) => setLimitFormData({ ...limitFormData, reorder_level: parseFloat(e.target.value) || 0 })}
                   placeholder="0.00"
@@ -384,7 +384,7 @@ export default function IngredientStockManagement() {
               </div>
 
               {/* Form Actions */}
-              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#FFD700' }}>
+              <div className="flex gap-3 pt-2 border-t" style={{ borderColor: '#4DB3E6' }}>
                 <button
                   type="button"
                   onClick={() => {
@@ -392,8 +392,8 @@ export default function IngredientStockManagement() {
                     setEditingStock(null);
                   }}
                   className="flex-1 px-4 py-2 rounded-lg font-medium transition-all border"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                   disabled={submitting}
                 >
@@ -402,9 +402,9 @@ export default function IngredientStockManagement() {
                 <button
                   type="submit"
                   className="flex-[2] px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                   disabled={submitting}
                 >
                   {submitting ? (

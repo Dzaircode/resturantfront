@@ -60,7 +60,7 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
         <button
           onClick={handleMenuClick}
           className="lg:hidden p-2 rounded-lg transition-all duration-200 hover:bg-gray-50 relative z-50"
-          style={{ color: '#FF8C00' }}
+          style={{ color: '#1E7FD8' }}
           aria-label="Ouvrir le menu"
           type="button"
         >
@@ -77,16 +77,16 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
             placeholder="Rechercher des commandes, produits, personnel..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-orange-100"
+            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-sky-100"
             style={{ 
               borderColor: '#E5E7EB',
               color: '#374151',
               background: '#FAFBFC'
             }}
             onFocus={(e: React.FocusEvent<HTMLInputElement>) => {
-              e.currentTarget.style.borderColor = '#FF8C00';
+              e.currentTarget.style.borderColor = '#1E7FD8';
               e.currentTarget.style.background = '#FFFFFF';
-              e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255, 140, 0, 0.08)';
+              e.currentTarget.style.boxShadow = '0 0 0 3px rgba(30, 127, 216, 0.08)';
             }}
             onBlur={(e: React.FocusEvent<HTMLInputElement>) => {
               e.currentTarget.style.borderColor = '#E5E7EB';
@@ -119,7 +119,7 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
               placeholder="Rechercher des commandes, produits, personnel..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-10 py-2.5 text-sm rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-orange-100"
+              className="w-full pl-10 pr-10 py-2.5 text-sm rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-sky-100"
               style={{ 
                 borderColor: '#E5E7EB',
                 color: '#374151',
@@ -151,12 +151,12 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
             title="Afficher les notifications"
             aria-label={`Afficher les notifications (${unreadCount} non lues)`}
           >
-            <Bell size={20} strokeWidth={2} style={{ color: '#6B7280' }} className="group-hover:text-orange-600" />
+            <Bell size={20} strokeWidth={2} style={{ color: '#6B7280' }} className="group-hover:text-sky-600" />
             {unreadCount > 0 && (
               <span 
                 className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full text-xs flex items-center justify-center text-white font-bold shadow-sm"
                 style={{ 
-                  backgroundColor: '#FF8C00',
+                  backgroundColor: '#1E7FD8',
                   fontSize: '10px'
                 }}
               >
@@ -185,7 +185,7 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
                   Notifications
                 </h3>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-sky-100 text-sky-700">
                     {unreadCount} nouveaux
                   </span>
                 )}
@@ -207,7 +207,7 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
                         {!notif.is_read && (
                           <div 
                             className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
-                            style={{ backgroundColor: '#FF8C00' }}
+                            style={{ backgroundColor: '#1E7FD8' }}
                           />
                         )}
                         <div className="flex-1 min-w-0">
@@ -237,7 +237,7 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
                         await markAllAsRead()
                       }}
                       className="w-full py-3 text-center text-sm font-medium hover:bg-gray-50 transition-colors"
-                      style={{ color: '#FF8C00' }}
+                      style={{ color: '#1E7FD8' }}
                     >
                       Tout marquer comme lu
                     </button>
@@ -249,7 +249,7 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
                     }}
                     className="w-full py-3 text-center text-sm font-medium hover:bg-gray-50 transition-colors border-t"
                     style={{ 
-                      color: '#FF8C00',
+                      color: '#1E7FD8',
                       borderColor: '#E5E7EB'
                     }}
                   >
@@ -274,7 +274,7 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
             <div 
               className="w-9 h-9 rounded-lg flex items-center justify-center text-white font-semibold shadow-sm"
               style={{ 
-                background: 'linear-gradient(135deg, #FF8C00 0%, #FF9F40 100%)',
+                background: 'linear-gradient(135deg, #1E7FD8 0%, #4DB3E6 100%)',
                 fontSize: '13px'
               }}
             >
@@ -288,7 +288,7 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
                 Gestionnaire
               </p>
             </div>
-            <ChevronDown size={16} style={{ color: '#6B7280' }} className="group-hover:text-orange-600" />
+            <ChevronDown size={16} style={{ color: '#6B7280' }} className="group-hover:text-sky-600" />
           </button>
 
           {/* Profile Dropdown */}
@@ -305,7 +305,7 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
                   <div 
                     className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-semibold"
                     style={{ 
-                      background: 'linear-gradient(135deg, #FF8C00 0%, #FF9F40 100%)',
+                      background: 'linear-gradient(135deg, #1E7FD8 0%, #4DB3E6 100%)',
                       fontSize: '14px'
                     }}
                   >
@@ -319,15 +319,15 @@ export default function NostalgieNavbar({ onMenuClick }: NostalgieNavbarProps) {
               </div>
               <div className="py-2">
                 <button className="w-full px-5 py-2.5 text-left hover:bg-gray-50 transition-colors text-sm flex items-center gap-3 group" style={{ color: '#374151' }}>
-                  <User size={16} style={{ color: '#9CA3AF' }} className="group-hover:text-orange-600" />
+                  <User size={16} style={{ color: '#9CA3AF' }} className="group-hover:text-sky-600" />
                   <span>Mon profil</span>
                 </button>
                 <button className="w-full px-5 py-2.5 text-left hover:bg-gray-50 transition-colors text-sm flex items-center gap-3 group" style={{ color: '#374151' }} onClick={()=>{ navigate("/change-password") }} >
-                  <Settings size={16} style={{ color: '#9CA3AF' }} className="group-hover:text-orange-600" />
+                  <Settings size={16} style={{ color: '#9CA3AF' }} className="group-hover:text-sky-600" />
                   <span>Changer le mot de passe</span>
                 </button>
                 <button className="w-full px-5 py-2.5 text-left hover:bg-gray-50 transition-colors text-sm flex items-center gap-3 group" style={{ color: '#374151' }}>
-                  <HelpCircle size={16} style={{ color: '#9CA3AF' }} className="group-hover:text-orange-600" />
+                  <HelpCircle size={16} style={{ color: '#9CA3AF' }} className="group-hover:text-sky-600" />
                   <span>Aide et support</span>
                 </button>
               </div>

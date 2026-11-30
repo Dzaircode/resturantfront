@@ -85,7 +85,7 @@ export default function TablesStatus() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-orange-500 mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 animate-spin text-sky-500 mx-auto mb-4" />
           <p className="text-gray-500 font-medium">Chargement des tables…</p>
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function TablesStatus() {
         <button
           onClick={handleRefresh}
           disabled={refreshing}
-          className="flex items-center gap-2 px-5 py-2.5 bg-white border-2 border-orange-100 rounded-xl font-bold text-orange-600 hover:bg-orange-50 hover:border-orange-300 transition-all shadow-sm disabled:opacity-50 group"
+          className="flex items-center gap-2 px-5 py-2.5 bg-white border-2 border-sky-100 rounded-xl font-bold text-sky-600 hover:bg-sky-50 hover:border-sky-300 transition-all shadow-sm disabled:opacity-50 group"
         >
           <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : 'group-hover:rotate-180 transition-transform duration-500'}`} />
           Actualiser
@@ -125,7 +125,7 @@ export default function TablesStatus() {
         <StatCard label="Total Tables" value={stats.total} color="gray" icon={<Table className="w-5 h-5 text-gray-600" />} />
         <StatCard label="Disponibles" value={stats.available} color="green" icon={<CheckCircle className="w-5 h-5 text-green-600" />} />
         <StatCard label="Occupées" value={stats.occupied} color="red" icon={<Users className="w-5 h-5 text-red-600" />} />
-        <StatCard label="Taux d'Occupation" value={`${occupancyRate}%`} color="orange" icon={<Users className="w-5 h-5 text-orange-600" />} />
+        <StatCard label="Taux d'Occupation" value={`${occupancyRate}%`} color="orange" icon={<Users className="w-5 h-5 text-sky-600" />} />
       </div>
 
       {/* ── Legend ─────────────────────────────────────────────────── */}
@@ -139,7 +139,7 @@ export default function TablesStatus() {
           Occupée
         </div>
         <div className="flex items-center gap-1.5">
-          <ShoppingBag size={13} className="text-orange-500" />
+          <ShoppingBag size={13} className="text-sky-500" />
           Commande en attente
         </div>
       </div>
@@ -176,7 +176,7 @@ export default function TablesStatus() {
                 {/* Pending order badge — top-right corner */}
                 {hasPendingOrder && (
                   <div
-                    className="absolute -top-2 -right-2 w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center shadow-md z-10"
+                    className="absolute -top-2 -right-2 w-6 h-6 bg-sky-500 rounded-full flex items-center justify-center shadow-md z-10"
                     title="Commande en attente pour cette table"
                   >
                     <ShoppingBag size={12} className="text-white" />
@@ -261,13 +261,13 @@ function StatCard({
     gray: 'bg-gray-50 border-gray-200',
     green: 'bg-emerald-50 border-emerald-200',
     red: 'bg-red-50 border-red-200',
-    orange: 'bg-orange-50 border-orange-200',
+    orange: 'bg-sky-50 border-sky-200',
   };
   const textColors: Record<string, string> = {
     gray: 'text-gray-800',
     green: 'text-emerald-700',
     red: 'text-red-700',
-    orange: 'text-orange-700',
+    orange: 'text-sky-700',
   };
   return (
     <div className={`rounded-2xl border-2 p-4 ${colors[color] || colors.gray}`}>

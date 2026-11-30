@@ -78,8 +78,8 @@ export default function SettingsPage() {
   // Appearance Settings
   const [appearanceSettings, setAppearanceSettings] = useState({
     theme: 'light',
-    primaryColor: '#FF8C00',
-    accentColor: '#FFD700',
+    primaryColor: '#1E7FD8',
+    accentColor: '#4DB3E6',
     fontSize: 'medium',
     showAnimations: true
   });
@@ -152,10 +152,10 @@ export default function SettingsPage() {
   const renderGeneralSettings = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4" style={{ color: '#333333' }}>Informations sur le restaurant</h3>
-        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#FFD700' }}>
+        <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F2A44' }}>Informations sur le restaurant</h3>
+        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#4DB3E6' }}>
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>
               Nom du restaurant *
             </label>
             <input
@@ -163,14 +163,14 @@ export default function SettingsPage() {
               value={generalSettings.restaurantName}
               onChange={(e) => handleInputChange(generalSettings, setGeneralSettings, 'restaurantName', e.target.value)}
               className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-              style={{ borderColor: '#FFD700', color: '#333333' }}
+              style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>
-                <Mail size={16} className="inline mr-1" style={{ color: '#999999' }} />
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>
+                <Mail size={16} className="inline mr-1" style={{ color: '#6B7A90' }} />
                 E-mail *
               </label>
               <input
@@ -178,12 +178,12 @@ export default function SettingsPage() {
                 value={generalSettings.email}
                 onChange={(e) => handleInputChange(generalSettings, setGeneralSettings, 'email', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>
-                <Phone size={16} className="inline mr-1" style={{ color: '#999999' }} />
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>
+                <Phone size={16} className="inline mr-1" style={{ color: '#6B7A90' }} />
                 Téléphone *
               </label>
               <input
@@ -191,14 +191,14 @@ export default function SettingsPage() {
                 value={generalSettings.phone}
                 onChange={(e) => handleInputChange(generalSettings, setGeneralSettings, 'phone', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>
-              <MapPin size={16} className="inline mr-1" style={{ color: '#999999' }} />
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>
+              <MapPin size={16} className="inline mr-1" style={{ color: '#6B7A90' }} />
               Adresse *
             </label>
             <input
@@ -206,47 +206,47 @@ export default function SettingsPage() {
               value={generalSettings.address}
               onChange={(e) => handleInputChange(generalSettings, setGeneralSettings, 'address', e.target.value)}
               className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-              style={{ borderColor: '#FFD700', color: '#333333' }}
+              style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Ville</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Ville</label>
               <input
                 type="text"
                 value={generalSettings.city}
                 onChange={(e) => handleInputChange(generalSettings, setGeneralSettings, 'city', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>État/Province</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>État/Province</label>
               <input
                 type="text"
                 value={generalSettings.state}
                 onChange={(e) => handleInputChange(generalSettings, setGeneralSettings, 'state', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Code postal</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Code postal</label>
               <input
                 type="text"
                 value={generalSettings.zipCode}
                 onChange={(e) => handleInputChange(generalSettings, setGeneralSettings, 'zipCode', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>
-                <Globe size={16} className="inline mr-1" style={{ color: '#999999' }} />
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>
+                <Globe size={16} className="inline mr-1" style={{ color: '#6B7A90' }} />
                 Site web
               </label>
               <input
@@ -254,16 +254,16 @@ export default function SettingsPage() {
                 value={generalSettings.website}
                 onChange={(e) => handleInputChange(generalSettings, setGeneralSettings, 'website', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Fuseau horaire</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Fuseau horaire</label>
               <select
                 value={generalSettings.timezone}
                 onChange={(e) => handleInputChange(generalSettings, setGeneralSettings, 'timezone', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               >
                 <option value="America/New_York">Heure de l'Est (ET)</option>
                 <option value="America/Chicago">Heure du Centre (CT)</option>
@@ -280,62 +280,62 @@ export default function SettingsPage() {
   const renderAccountSettings = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4" style={{ color: '#333333' }}>Informations du profil</h3>
-        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#FFD700' }}>
+        <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F2A44' }}>Informations du profil</h3>
+        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#4DB3E6' }}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Nom complet *</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Nom complet *</label>
               <input
                 type="text"
                 value={accountSettings.fullName}
                 onChange={(e) => handleInputChange(accountSettings, setAccountSettings, 'fullName', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Nom d'utilisateur *</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Nom d'utilisateur *</label>
               <input
                 type="text"
                 value={accountSettings.username}
                 onChange={(e) => handleInputChange(accountSettings, setAccountSettings, 'username', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>E-mail *</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>E-mail *</label>
               <input
                 type="email"
                 value={accountSettings.email}
                 onChange={(e) => handleInputChange(accountSettings, setAccountSettings, 'email', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Téléphone</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Téléphone</label>
               <input
                 type="tel"
                 value={accountSettings.phone}
                 onChange={(e) => handleInputChange(accountSettings, setAccountSettings, 'phone', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Langue</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Langue</label>
               <select
                 value={accountSettings.language}
                 onChange={(e) => handleInputChange(accountSettings, setAccountSettings, 'language', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               >
                 <option value="English">Anglais</option>
                 <option value="Spanish">Espagnol</option>
@@ -344,12 +344,12 @@ export default function SettingsPage() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Format de date</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Format de date</label>
               <select
                 value={accountSettings.dateFormat}
                 onChange={(e) => handleInputChange(accountSettings, setAccountSettings, 'dateFormat', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               >
                 <option value="MM/DD/YYYY">MM/DD/YYYY</option>
                 <option value="DD/MM/YYYY">DD/MM/YYYY</option>
@@ -361,30 +361,30 @@ export default function SettingsPage() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold mb-4" style={{ color: '#333333' }}>Changer le mot de passe</h3>
-        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#FFD700' }}>
+        <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F2A44' }}>Changer le mot de passe</h3>
+        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#4DB3E6' }}>
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Mot de passe actuel</label>
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Mot de passe actuel</label>
             <input
               type="password"
               className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-              style={{ borderColor: '#FFD700', color: '#333333' }}
+              style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Nouveau mot de passe</label>
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Nouveau mot de passe</label>
             <input
               type="password"
               className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-              style={{ borderColor: '#FFD700', color: '#333333' }}
+              style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Confirmer le nouveau mot de passe</label>
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Confirmer le nouveau mot de passe</label>
             <input
               type="password"
               className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-              style={{ borderColor: '#FFD700', color: '#333333' }}
+              style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             />
           </div>
         </div>
@@ -395,8 +395,8 @@ export default function SettingsPage() {
   const renderNotificationSettings = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4" style={{ color: '#333333' }}>Préférences de notification</h3>
-        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#FFD700' }}>
+        <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F2A44' }}>Préférences de notification</h3>
+        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#4DB3E6' }}>
           {Object.entries(notificationSettings).map(([key, value]) => {
             const labels: Record<string, string> = {
               orderNotifications: 'Notifications de nouvelles commandes',
@@ -410,10 +410,10 @@ export default function SettingsPage() {
             };
 
             return (
-              <div key={key} className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#FFFAF0' }}>
+              <div key={key} className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#EAF3FD' }}>
                 <div className="flex items-center gap-3">
-                  {key === 'soundEnabled' && <Volume2 size={18} style={{ color: '#999999' }} />}
-                  <span className="text-sm font-medium" style={{ color: '#333333' }}>
+                  {key === 'soundEnabled' && <Volume2 size={18} style={{ color: '#6B7A90' }} />}
+                  <span className="text-sm font-medium" style={{ color: '#1F2A44' }}>
                     {labels[key]}
                   </span>
                 </div>
@@ -438,10 +438,10 @@ export default function SettingsPage() {
   const renderOrderSettings = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4" style={{ color: '#333333' }}>Configuration des commandes</h3>
-        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#FFD700' }}>
-          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#FFFAF0' }}>
-            <span className="text-sm font-medium" style={{ color: '#333333' }}>Accepter automatiquement les commandes</span>
+        <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F2A44' }}>Configuration des commandes</h3>
+        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#4DB3E6' }}>
+          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#EAF3FD' }}>
+            <span className="text-sm font-medium" style={{ color: '#1F2A44' }}>Accepter automatiquement les commandes</span>
             <button
               onClick={() => toggleSwitch(orderSettings, setOrderSettings, 'autoAcceptOrders')}
               className={`relative w-11 h-6 rounded-full transition-colors ${orderSettings.autoAcceptOrders ? 'bg-green-500' : 'bg-gray-300'
@@ -455,7 +455,7 @@ export default function SettingsPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>
               Délai d'expiration des commandes (minutes)
             </label>
             <input
@@ -463,62 +463,62 @@ export default function SettingsPage() {
               value={orderSettings.orderTimeout}
               onChange={(e) => handleInputChange(orderSettings, setOrderSettings, 'orderTimeout', e.target.value)}
               className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-              style={{ borderColor: '#FFD700', color: '#333333' }}
+              style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Montant minimum de commande (DZD)</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Montant minimum de commande (DZD)</label>
               <input
                 type="number"
                 step="0.01"
                 value={orderSettings.minimumOrderAmount}
                 onChange={(e) => handleInputChange(orderSettings, setOrderSettings, 'minimumOrderAmount', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Frais de livraison (DZD)</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Frais de livraison (DZD)</label>
               <input
                 type="number"
                 step="0.01"
                 value={orderSettings.deliveryFee}
                 onChange={(e) => handleInputChange(orderSettings, setOrderSettings, 'deliveryFee', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Taux de taxe (%)</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Taux de taxe (%)</label>
               <input
                 type="number"
                 step="0.1"
                 value={orderSettings.taxRate}
                 onChange={(e) => handleInputChange(orderSettings, setOrderSettings, 'taxRate', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Pourcentage de pourboire par défaut (%)</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Pourcentage de pourboire par défaut (%)</label>
               <input
                 type="number"
                 value={orderSettings.defaultTipPercentage}
                 onChange={(e) => handleInputChange(orderSettings, setOrderSettings, 'defaultTipPercentage', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                 disabled={!orderSettings.allowTips}
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#FFFAF0' }}>
-            <span className="text-sm font-medium" style={{ color: '#333333' }}>Autoriser les pourboires</span>
+          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#EAF3FD' }}>
+            <span className="text-sm font-medium" style={{ color: '#1F2A44' }}>Autoriser les pourboires</span>
             <button
               onClick={() => toggleSwitch(orderSettings, setOrderSettings, 'allowTips')}
               className={`relative w-11 h-6 rounded-full transition-colors ${orderSettings.allowTips ? 'bg-green-500' : 'bg-gray-300'
@@ -538,8 +538,8 @@ export default function SettingsPage() {
   const renderPaymentSettings = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4" style={{ color: '#333333' }}>Méthodes de paiement</h3>
-        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#FFD700' }}>
+        <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F2A44' }}>Méthodes de paiement</h3>
+        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#4DB3E6' }}>
           {Object.entries(paymentSettings).map(([key, value]) => {
             if (typeof value === 'string') return null;
 
@@ -553,8 +553,8 @@ export default function SettingsPage() {
             };
 
             return (
-              <div key={key} className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#FFFAF0' }}>
-                <span className="text-sm font-medium" style={{ color: '#333333' }}>
+              <div key={key} className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#EAF3FD' }}>
+                <span className="text-sm font-medium" style={{ color: '#1F2A44' }}>
                   {labels[key]}
                 </span>
                 <button
@@ -572,12 +572,12 @@ export default function SettingsPage() {
           })}
 
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Fournisseur de paiement</label>
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Fournisseur de paiement</label>
             <select
               value={paymentSettings.paymentProvider}
               onChange={(e) => handleInputChange(paymentSettings, setPaymentSettings, 'paymentProvider', e.target.value)}
               className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-              style={{ borderColor: '#FFD700', color: '#333333' }}
+              style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             >
               <option value="Stripe">Stripe</option>
               <option value="PayPal">PayPal</option>
@@ -593,12 +593,12 @@ export default function SettingsPage() {
   const renderSecuritySettings = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4" style={{ color: '#333333' }}>Préférences de sécurité</h3>
-        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#FFD700' }}>
-          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#FFFAF0' }}>
+        <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F2A44' }}>Préférences de sécurité</h3>
+        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#4DB3E6' }}>
+          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#EAF3FD' }}>
             <div>
-              <span className="text-sm font-medium block" style={{ color: '#333333' }}>Authentification à deux facteurs</span>
-              <span className="text-xs" style={{ color: '#999999' }}>Ajoutez une couche de sécurité supplémentaire</span>
+              <span className="text-sm font-medium block" style={{ color: '#1F2A44' }}>Authentification à deux facteurs</span>
+              <span className="text-xs" style={{ color: '#6B7A90' }}>Ajoutez une couche de sécurité supplémentaire</span>
             </div>
             <button
               onClick={() => toggleSwitch(securitySettings, setSecuritySettings, 'twoFactorAuth')}
@@ -613,20 +613,20 @@ export default function SettingsPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Durée de session (minutes)</label>
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Durée de session (minutes)</label>
             <input
               type="number"
               value={securitySettings.sessionTimeout}
               onChange={(e) => handleInputChange(securitySettings, setSecuritySettings, 'sessionTimeout', e.target.value)}
               className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-              style={{ borderColor: '#FFD700', color: '#333333' }}
+              style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             />
           </div>
 
-          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#FFFAF0' }}>
+          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#EAF3FD' }}>
             <div>
-              <span className="text-sm font-medium block" style={{ color: '#333333' }}>Alertes de connexion</span>
-              <span className="text-xs" style={{ color: '#999999' }}>Recevez des notifications lors de nouvelles connexions</span>
+              <span className="text-sm font-medium block" style={{ color: '#1F2A44' }}>Alertes de connexion</span>
+              <span className="text-xs" style={{ color: '#6B7A90' }}>Recevez des notifications lors de nouvelles connexions</span>
             </div>
             <button
               onClick={() => toggleSwitch(securitySettings, setSecuritySettings, 'loginAlerts')}
@@ -640,10 +640,10 @@ export default function SettingsPage() {
             </button>
           </div>
 
-          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#FFFAF0' }}>
+          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#EAF3FD' }}>
             <div>
-              <span className="text-sm font-medium block" style={{ color: '#333333' }}>Exiger un changement de mot de passe</span>
-              <span className="text-xs" style={{ color: '#999999' }}>Forcer des mises à jour périodiques du mot de passe</span>
+              <span className="text-sm font-medium block" style={{ color: '#1F2A44' }}>Exiger un changement de mot de passe</span>
+              <span className="text-xs" style={{ color: '#6B7A90' }}>Forcer des mises à jour périodiques du mot de passe</span>
             </div>
             <button
               onClick={() => toggleSwitch(securitySettings, setSecuritySettings, 'requirePasswordChange')}
@@ -659,13 +659,13 @@ export default function SettingsPage() {
 
           {securitySettings.requirePasswordChange && (
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Intervalle de changement de mot de passe (jours)</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Intervalle de changement de mot de passe (jours)</label>
               <input
                 type="number"
                 value={securitySettings.passwordChangeDays}
                 onChange={(e) => handleInputChange(securitySettings, setSecuritySettings, 'passwordChangeDays', e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                style={{ borderColor: '#FFD700', color: '#333333' }}
+                style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
               />
             </div>
           )}
@@ -677,78 +677,78 @@ export default function SettingsPage() {
   const renderAppearanceSettings = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4" style={{ color: '#333333' }}>Thème et affichage</h3>
-        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#FFD700' }}>
+        <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F2A44' }}>Thème et affichage</h3>
+        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#4DB3E6' }}>
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Thème</label>
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Thème</label>
             <div className="flex gap-4">
               <button
                 onClick={() => handleInputChange(appearanceSettings, setAppearanceSettings, 'theme', 'light')}
-                className={`px-4 py-3 rounded-lg border-2 transition-all flex items-center gap-2 ${appearanceSettings.theme === 'light' ? 'border-orange-500' : 'border-gray-200'
+                className={`px-4 py-3 rounded-lg border-2 transition-all flex items-center gap-2 ${appearanceSettings.theme === 'light' ? 'border-sky-500' : 'border-gray-200'
                   }`}
               >
-                <Sun size={20} style={{ color: appearanceSettings.theme === 'light' ? '#FF8C00' : '#999999' }} />
-                <span className="font-medium" style={{ color: '#333333' }}>Clair</span>
+                <Sun size={20} style={{ color: appearanceSettings.theme === 'light' ? '#1E7FD8' : '#6B7A90' }} />
+                <span className="font-medium" style={{ color: '#1F2A44' }}>Clair</span>
               </button>
               <button
                 onClick={() => handleInputChange(appearanceSettings, setAppearanceSettings, 'theme', 'dark')}
-                className={`px-4 py-3 rounded-lg border-2 transition-all flex items-center gap-2 ${appearanceSettings.theme === 'dark' ? 'border-orange-500' : 'border-gray-200'
+                className={`px-4 py-3 rounded-lg border-2 transition-all flex items-center gap-2 ${appearanceSettings.theme === 'dark' ? 'border-sky-500' : 'border-gray-200'
                   }`}
               >
-                <Moon size={20} style={{ color: appearanceSettings.theme === 'dark' ? '#FF8C00' : '#999999' }} />
-                <span className="font-medium" style={{ color: '#333333' }}>Sombre</span>
+                <Moon size={20} style={{ color: appearanceSettings.theme === 'dark' ? '#1E7FD8' : '#6B7A90' }} />
+                <span className="font-medium" style={{ color: '#1F2A44' }}>Sombre</span>
               </button>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Couleur principale</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Couleur principale</label>
               <div className="flex items-center gap-3">
                 <input
                   type="color"
                   value={appearanceSettings.primaryColor}
                   onChange={(e) => handleInputChange(appearanceSettings, setAppearanceSettings, 'primaryColor', e.target.value)}
                   className="w-12 h-12 rounded border cursor-pointer"
-                  style={{ borderColor: '#FFD700' }}
+                  style={{ borderColor: '#4DB3E6' }}
                 />
                 <input
                   type="text"
                   value={appearanceSettings.primaryColor}
                   onChange={(e) => handleInputChange(appearanceSettings, setAppearanceSettings, 'primaryColor', e.target.value)}
                   className="flex-1 px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Couleur d'accentuation</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Couleur d'accentuation</label>
               <div className="flex items-center gap-3">
                 <input
                   type="color"
                   value={appearanceSettings.accentColor}
                   onChange={(e) => handleInputChange(appearanceSettings, setAppearanceSettings, 'accentColor', e.target.value)}
                   className="w-12 h-12 rounded border cursor-pointer"
-                  style={{ borderColor: '#FFD700' }}
+                  style={{ borderColor: '#4DB3E6' }}
                 />
                 <input
                   type="text"
                   value={appearanceSettings.accentColor}
                   onChange={(e) => handleInputChange(appearanceSettings, setAppearanceSettings, 'accentColor', e.target.value)}
                   className="flex-1 px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2" style={{ color: '#333333' }}>Taille de police</label>
+            <label className="block text-sm font-medium mb-2" style={{ color: '#1F2A44' }}>Taille de police</label>
             <select
               value={appearanceSettings.fontSize}
               onChange={(e) => handleInputChange(appearanceSettings, setAppearanceSettings, 'fontSize', e.target.value)}
               className="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 transition-all"
-              style={{ borderColor: '#FFD700', color: '#333333' }}
+              style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             >
               <option value="small">Petit</option>
               <option value="medium">Moyen</option>
@@ -756,8 +756,8 @@ export default function SettingsPage() {
             </select>
           </div>
 
-          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#FFFAF0' }}>
-            <span className="text-sm font-medium" style={{ color: '#333333' }}>Afficher les animations</span>
+          <div className="flex items-center justify-between py-2 border-b" style={{ borderColor: '#EAF3FD' }}>
+            <span className="text-sm font-medium" style={{ color: '#1F2A44' }}>Afficher les animations</span>
             <button
               onClick={() => toggleSwitch(appearanceSettings, setAppearanceSettings, 'showAnimations')}
               className={`relative w-11 h-6 rounded-full transition-colors ${appearanceSettings.showAnimations ? 'bg-green-500' : 'bg-gray-300'
@@ -777,9 +777,9 @@ export default function SettingsPage() {
   const renderDataSettings = () => (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4" style={{ color: '#333333' }}>Sauvegarde de la base de données</h3>
-        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#FFD700' }}>
-          <p className="text-sm" style={{ color: '#999999' }}>
+        <h3 className="text-lg font-semibold mb-4" style={{ color: '#1F2A44' }}>Sauvegarde de la base de données</h3>
+        <div className="bg-white rounded-lg border p-6 space-y-4" style={{ borderColor: '#4DB3E6' }}>
+          <p className="text-sm" style={{ color: '#6B7A90' }}>
             Créez une copie de sécurité de toutes les données du restaurant.
             Les 14 sauvegardes les plus récentes sont conservées automatiquement.
           </p>
@@ -799,7 +799,7 @@ export default function SettingsPage() {
             onClick={handleBackup}
             disabled={isBackingUp}
             className="px-6 py-2 rounded-lg font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ backgroundColor: '#FF8C00', color: '#FFFFFF' }}
+            style={{ backgroundColor: '#1E7FD8', color: '#FFFFFF' }}
           >
             <Database size={16} />
             {isBackingUp ? 'Sauvegarde en cours...' : 'Créer une sauvegarde'}
@@ -827,16 +827,16 @@ export default function SettingsPage() {
     <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
       {/* Header */}
       <div className="mb-6 lg:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#FF8C00' }}>
+        <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#1E7FD8' }}>
           ⚙️ Paramètres
         </h1>
-        <p className="text-sm sm:text-base" style={{ color: '#999999' }}>Gérez les paramètres et préférences de votre restaurant</p>
+        <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>Gérez les paramètres et préférences de votre restaurant</p>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-4 sm:gap-6">
         {/* Sidebar Tabs */}
         <div className="lg:w-64 flex-shrink-0">
-          <div className="bg-white rounded-lg border p-2" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border p-2" style={{ borderColor: '#4DB3E6' }}>
             <nav className="space-y-1">
               {tabs.map((tab) => {
                 const Icon = tab.icon;
@@ -848,12 +848,12 @@ export default function SettingsPage() {
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${isActive ? 'font-semibold' : 'font-medium'
                       }`}
                     style={{
-                      backgroundColor: isActive ? '#FFFAF0' : 'transparent',
-                      color: isActive ? '#FF8C00' : '#333333'
+                      backgroundColor: isActive ? '#EAF3FD' : 'transparent',
+                      color: isActive ? '#1E7FD8' : '#1F2A44'
                     }}
                     onMouseEnter={(e) => {
                       if (!isActive) {
-                        e.currentTarget.style.backgroundColor = '#FFFAF0';
+                        e.currentTarget.style.backgroundColor = '#EAF3FD';
                       }
                     }}
                     onMouseLeave={(e) => {
@@ -862,7 +862,7 @@ export default function SettingsPage() {
                       }
                     }}
                   >
-                    <Icon size={18} style={{ color: isActive ? '#FF8C00' : '#999999' }} />
+                    <Icon size={18} style={{ color: isActive ? '#1E7FD8' : '#6B7A90' }} />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -878,20 +878,20 @@ export default function SettingsPage() {
           </div>
 
           {/* Save Button */}
-          <div className="bg-white rounded-lg border p-4 flex justify-end" style={{ borderColor: '#FFD700' }}>
+          <div className="bg-white rounded-lg border p-4 flex justify-end" style={{ borderColor: '#4DB3E6' }}>
             <button
               onClick={handleSave}
               disabled={isSaving}
               className="px-6 py-2 rounded-lg font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ backgroundColor: '#FF8C00', color: '#FFFFFF' }}
+              style={{ backgroundColor: '#1E7FD8', color: '#FFFFFF' }}
               onMouseEnter={(e) => {
                 if (!isSaving) {
-                  e.currentTarget.style.backgroundColor = '#FFD700';
+                  e.currentTarget.style.backgroundColor = '#4DB3E6';
                 }
               }}
               onMouseLeave={(e) => {
                 if (!isSaving) {
-                  e.currentTarget.style.backgroundColor = '#FF8C00';
+                  e.currentTarget.style.backgroundColor = '#1E7FD8';
                 }
               }}
             >

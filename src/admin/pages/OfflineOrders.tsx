@@ -160,7 +160,7 @@ export default function OfflineOrdersManagement() {
                   key={tab}
                   onClick={() => handleTabChange(tab)}
                   className={`px-4 py-2 rounded-lg font-semibold transition-all ${activeTab === tab
-                      ? 'bg-orange-500 text-white shadow-md'
+                      ? 'bg-sky-500 text-white shadow-md'
                       : 'bg-white text-gray-700 hover:bg-gray-50 border-2 border-gray-200'
                     }`}
                 >
@@ -179,7 +179,7 @@ export default function OfflineOrdersManagement() {
                 placeholder="Rechercher par numéro de table ou ID de commande..."
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border-2 border-gray-300 focus:border-orange-500 transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border-2 border-gray-300 focus:border-sky-500 transition-all"
               />
             </div>
             <div className="flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 rounded-lg border border-blue-200 text-sm font-medium h-[46px]">
@@ -203,7 +203,7 @@ export default function OfflineOrdersManagement() {
         {loading ? (
           <div className="flex items-center justify-center py-16">
             <div className="text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-500 mx-auto mb-4"></div>
               <p className="text-gray-600">Chargement des commandes hors ligne...</p>
             </div>
           </div>
@@ -262,7 +262,7 @@ export default function OfflineOrdersManagement() {
                           <Package size={16} />
                           <span>{order.items.length} article(s)</span>
                         </div>
-                        <div className="flex items-center gap-2 text-sm font-bold" style={{ color: '#FF8C00' }}>
+                        <div className="flex items-center gap-2 text-sm font-bold" style={{ color: '#1E7FD8' }}>
                           <DollarSign size={16} />
                           <span>{Number(order.total).toFixed(2)} DA</span>
                         </div>
@@ -297,11 +297,11 @@ export default function OfflineOrdersManagement() {
                                       const extraTotal = Number(extra.price || 0) * (item.quantity || 1);
                                       return (
                                         <div key={eIdx} className="flex justify-between items-center text-xs w-full">
-                                          <span className="text-orange-600 font-medium italic">
+                                          <span className="text-sky-600 font-medium italic">
                                             + {extra.name}
                                           </span>
                                           {extraTotal > 0 && (
-                                            <span className="text-orange-600 font-bold ml-2">
+                                            <span className="text-sky-600 font-bold ml-2">
                                               +{extraTotal.toFixed(2)} DA
                                             </span>
                                           )}
@@ -330,7 +330,7 @@ export default function OfflineOrdersManagement() {
                       <select
                         value={order.status}
                         onChange={(e) => handleStatusUpdate(order.id, e.target.value)}
-                        className="px-3 py-2 rounded-lg border-2 border-gray-300 focus:border-orange-500 focus:ring focus:ring-orange-200 focus:ring-opacity-50 transition-all text-sm font-semibold"
+                        className="px-3 py-2 rounded-lg border-2 border-gray-300 focus:border-sky-500 focus:ring focus:ring-sky-200 focus:ring-opacity-50 transition-all text-sm font-semibold"
                         style={{ color: statusColor.text, background: statusColor.bg }}
                       >
                         <option value="Pending">En attente</option>

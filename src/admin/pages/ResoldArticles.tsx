@@ -161,7 +161,7 @@ export default function ResoldArticlesManagement() {
           <button
             onClick={openNewModal}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90 active:scale-95 shadow-md"
-            style={{ background: 'linear-gradient(135deg, #FF8C00, #FF6B00)' }}
+            style={{ background: 'linear-gradient(135deg, #1E7FD8, #1769B8)' }}
           >
             <Plus size={16} />
             Ajouter un article
@@ -187,7 +187,7 @@ export default function ResoldArticlesManagement() {
         {[
           { label: 'Articles total', value: articles.length, sub: 'références en stock', color: '#3B82F6', bg: '#EFF6FF', icon: '📦' },
           { label: 'Stock total', value: totalStock.toLocaleString(), sub: 'unités disponibles', color: '#10B981', bg: '#ECFDF5', icon: '🗃️' },
-          { label: 'Valeur totale', value: `${totalValue.toLocaleString('fr-DZ')} DA`, sub: 'au prix de vente', color: '#FF8C00', bg: '#FEF3C7', icon: '💰' },
+          { label: 'Valeur totale', value: `${totalValue.toLocaleString('fr-DZ')} DA`, sub: 'au prix de vente', color: '#1E7FD8', bg: '#FEF3C7', icon: '💰' },
         ].map((card, i) => (
           <div key={i} className="rounded-2xl p-4 border shadow-sm" style={{ background: '#FFFFFF', borderColor: '#E5E7EB' }}>
             <div className="flex items-center justify-between mb-2">
@@ -228,7 +228,7 @@ export default function ResoldArticlesManagement() {
       <div className="rounded-2xl border overflow-hidden shadow-sm" style={{ background: '#FFFFFF', borderColor: '#E5E7EB' }}>
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 size={28} className="animate-spin" style={{ color: '#FF8C00' }} />
+            <Loader2 size={28} className="animate-spin" style={{ color: '#1E7FD8' }} />
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20" style={{ color: '#9CA3AF' }}>
@@ -251,7 +251,7 @@ export default function ResoldArticlesManagement() {
               {filtered.map((article, idx) => (
                 <tr
                   key={article.id}
-                  className="transition-colors hover:bg-orange-50/40 group"
+                  className="transition-colors hover:bg-sky-50/40 group"
                   style={{ borderBottom: idx < filtered.length - 1 ? '1px solid #F3F4F6' : 'none' }}
                 >
                   <td className="px-4 py-3">
@@ -271,7 +271,7 @@ export default function ResoldArticlesManagement() {
                   <td className="px-4 py-3 font-medium" style={{ color: '#374151' }}>
                     {Number(article.purchase_price).toLocaleString('fr-DZ')} DA
                   </td>
-                  <td className="px-4 py-3 font-semibold" style={{ color: '#FF8C00' }}>
+                  <td className="px-4 py-3 font-semibold" style={{ color: '#1E7FD8' }}>
                     {Number(article.selling_price).toLocaleString('fr-DZ')} DA
                   </td>
                   <td className="px-4 py-3">
@@ -283,8 +283,8 @@ export default function ResoldArticlesManagement() {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => openEdit(article)}
-                        className="p-1.5 rounded-lg transition-all hover:bg-orange-50 active:scale-95"
-                        style={{ color: '#FF8C00' }}
+                        className="p-1.5 rounded-lg transition-all hover:bg-sky-50 active:scale-95"
+                        style={{ color: '#1E7FD8' }}
                         title="Modifier"
                       >
                         <Edit2 size={15} />
@@ -337,7 +337,7 @@ export default function ResoldArticlesManagement() {
                   required
                   value={formData.name}
                   onChange={e => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-orange-400/30"
+                  className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-sky-400/30"
                   style={{ borderColor: '#E5E7EB', color: '#1F2937' }}
                   placeholder="ex. Coca-Cola 33cl"
                 />
@@ -352,7 +352,7 @@ export default function ResoldArticlesManagement() {
                   <select
                     value={formData.category}
                     onChange={e => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none appearance-none focus:ring-2 focus:ring-orange-400/30"
+                    className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none appearance-none focus:ring-2 focus:ring-sky-400/30"
                     style={{ borderColor: '#E5E7EB', color: '#1F2937' }}
                   >
                     {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -365,7 +365,7 @@ export default function ResoldArticlesManagement() {
                   <select
                     value={formData.unit}
                     onChange={e => setFormData({ ...formData, unit: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none appearance-none focus:ring-2 focus:ring-orange-400/30"
+                    className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none appearance-none focus:ring-2 focus:ring-sky-400/30"
                     style={{ borderColor: '#E5E7EB', color: '#1F2937' }}
                   >
                     {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
@@ -426,7 +426,7 @@ export default function ResoldArticlesManagement() {
                 <button
                   type="submit"
                   className="flex-[2] py-2.5 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all hover:opacity-90 shadow-md"
-                  style={{ background: 'linear-gradient(135deg, #FF8C00, #FF6B00)' }}
+                  style={{ background: 'linear-gradient(135deg, #1E7FD8, #1769B8)' }}
                   disabled={submitting}
                 >
                   {submitting ? (

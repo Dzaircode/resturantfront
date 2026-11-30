@@ -58,7 +58,7 @@ const RestaurantHours: React.FC = () => {
     if (loading) {
         return (
             <div className="flex justify-center items-center min-h-[50vh]">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-500"></div>
             </div>
         );
     }
@@ -66,7 +66,7 @@ const RestaurantHours: React.FC = () => {
     return (
         <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
             <div className="mb-6 lg:mb-8">
-                <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#FF8C00' }}>
+                <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#1E7FD8' }}>
                     <FaClock /> Horaires du Restaurant
                 </h1>
                 <p className="text-gray-500">
@@ -74,7 +74,7 @@ const RestaurantHours: React.FC = () => {
                 </p>
             </div>
 
-            <div className="bg-white rounded-lg border p-8 max-w-2xl shadow-sm" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white rounded-lg border p-8 max-w-2xl shadow-sm" style={{ borderColor: '#4DB3E6' }}>
                 {error && (
                     <div className="mb-6 p-4 bg-red-50 text-red-700 rounded-lg flex items-center gap-2 border border-red-100">
                         <AlertCircle size={20} />
@@ -99,7 +99,7 @@ const RestaurantHours: React.FC = () => {
                                 value={openingTime}
                                 onChange={(e) => setOpeningTime(e.target.value)}
                                 className="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 transition-all bg-gray-50"
-                                style={{ borderColor: '#E5E7EB', outlineColor: '#FF8C00' }}
+                                style={{ borderColor: '#E5E7EB', outlineColor: '#1E7FD8' }}
                             />
                         </div>
                         <p className="mt-1 text-xs text-gray-400">Heure de début de service.</p>
@@ -114,7 +114,7 @@ const RestaurantHours: React.FC = () => {
                                 value={closingTime}
                                 onChange={(e) => setClosingTime(e.target.value)}
                                 className="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 transition-all bg-gray-50"
-                                style={{ borderColor: '#E5E7EB', outlineColor: '#FF8C00' }}
+                                style={{ borderColor: '#E5E7EB', outlineColor: '#1E7FD8' }}
                             />
                         </div>
                         <p className="mt-1 text-xs text-gray-400">Heure de fin de service.</p>
@@ -126,8 +126,8 @@ const RestaurantHours: React.FC = () => {
                         onClick={handleSave}
                         disabled={saving}
                         className={`
-                            px-8 py-3 bg-gradient-to-r from-orange-400 to-orange-600 text-white rounded-lg font-bold
-                            hover:from-orange-500 hover:to-orange-700 transition-all transform hover:scale-105
+                            px-8 py-3 bg-gradient-to-r from-sky-400 to-sky-600 text-white rounded-lg font-bold
+                            hover:from-sky-500 hover:to-sky-700 transition-all transform hover:scale-105
                             flex items-center gap-2 shadow-lg
                             ${saving ? 'opacity-70 cursor-not-allowed transform-none' : ''}
                         `}

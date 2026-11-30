@@ -434,19 +434,19 @@ export default function StaffManagement() {
       <div className="mb-6 lg:mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#FF8C00' }}>
+            <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2" style={{ color: '#1E7FD8' }}>
               <FaUsers /> Gestion du personnel
             </h1>
-            <p className="text-sm sm:text-base" style={{ color: '#999999' }}>Gérez votre équipe et les comptes utilisateurs</p>
+            <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>Gérez votre équipe et les comptes utilisateurs</p>
           </div>
           <div className="flex items-center gap-3 self-start sm:self-auto">
             <button
               onClick={fetchStaff}
               disabled={loading}
               className="px-4 py-2 rounded-lg border font-medium flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+              style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
               onMouseEnter={(e) => {
-                if (!loading) e.currentTarget.style.backgroundColor = '#FFFAF0';
+                if (!loading) e.currentTarget.style.backgroundColor = '#EAF3FD';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = 'transparent';
@@ -458,9 +458,9 @@ export default function StaffManagement() {
             <button
               onClick={() => { resetForm(); setShowAddModal(true); }}
               className="px-4 py-2 rounded-lg font-semibold text-white transition-all flex items-center gap-2"
-              style={{ backgroundColor: '#FF8C00' }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+              style={{ backgroundColor: '#1E7FD8' }}
+              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
             >
               <UserPlus size={18} />
               Ajouter
@@ -487,7 +487,7 @@ export default function StaffManagement() {
       )}
 
       {/* Tabs */}
-      <div className="bg-white rounded-lg border mb-6 p-2" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border mb-6 p-2" style={{ borderColor: '#4DB3E6' }}>
         <div className="flex flex-wrap gap-2">
           {tabs.map((tab) => (
             <button
@@ -495,16 +495,16 @@ export default function StaffManagement() {
               onClick={() => { setActiveTab(tab); setCurrentPage(1); }}
               className="px-4 py-2 rounded-lg font-medium transition-all flex items-center gap-2"
               style={{
-                backgroundColor: activeTab === tab ? '#FF8C00' : 'transparent',
-                color: activeTab === tab ? '#FFFFFF' : '#333333',
+                backgroundColor: activeTab === tab ? '#1E7FD8' : 'transparent',
+                color: activeTab === tab ? '#FFFFFF' : '#1F2A44',
               }}
             >
               {tab}
               <span
                 className="text-xs px-2 py-0.5 rounded-full font-bold"
                 style={{
-                  backgroundColor: activeTab === tab ? 'rgba(255, 255, 255, 0.2)' : '#FFFAF0',
-                  color: activeTab === tab ? '#FFFFFF' : '#FF8C00'
+                  backgroundColor: activeTab === tab ? 'rgba(255, 255, 255, 0.2)' : '#EAF3FD',
+                  color: activeTab === tab ? '#FFFFFF' : '#1E7FD8'
                 }}
               >
                 {getDepartmentCount(tab)}
@@ -515,19 +515,19 @@ export default function StaffManagement() {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#FFD700' }}>
+      <div className="bg-white rounded-lg border p-4 mb-6 flex flex-wrap items-center gap-4" style={{ borderColor: '#4DB3E6' }}>
         {/* Search */}
         <div className="relative flex-1 min-w-[200px]">
           <Search
             size={20}
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
           <input
             type="text"
             placeholder="Rechercher par nom ou poste..."
             className="w-full pl-10 pr-4 py-2 rounded-lg border focus:outline-none transition-all"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
@@ -537,7 +537,7 @@ export default function StaffManagement() {
         <div className="relative">
           <select
             className="pl-4 pr-10 py-2 rounded-lg border focus:outline-none cursor-pointer appearance-none"
-            style={{ borderColor: '#FFD700', color: '#333333' }}
+            style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
@@ -549,7 +549,7 @@ export default function StaffManagement() {
           <ChevronDown
             size={18}
             className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none"
-            style={{ color: '#999999' }}
+            style={{ color: '#6B7A90' }}
           />
         </div>
       </div>
@@ -558,18 +558,18 @@ export default function StaffManagement() {
       {loading && staff.length === 0 ? (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#FF8C00' }} />
-            <p style={{ color: '#999999' }}>Chargement du personnel...</p>
+            <RefreshCw size={32} className="animate-spin mx-auto mb-4" style={{ color: '#1E7FD8' }} />
+            <p style={{ color: '#6B7A90' }}>Chargement du personnel...</p>
           </div>
         </div>
       ) : (
         <>
           {/* Staff Cards */}
           {paginatedStaff.length === 0 && !loading ? (
-            <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#FFD700' }}>
-              <Package size={48} className="mx-auto mb-4" style={{ color: '#999999' }} />
-              <p className="text-lg font-medium mb-2" style={{ color: '#333333' }}>Aucun employé trouvé</p>
-              <p style={{ color: '#999999' }}>
+            <div className="bg-white rounded-lg border p-12 text-center" style={{ borderColor: '#4DB3E6' }}>
+              <Package size={48} className="mx-auto mb-4" style={{ color: '#6B7A90' }} />
+              <p className="text-lg font-medium mb-2" style={{ color: '#1F2A44' }}>Aucun employé trouvé</p>
+              <p style={{ color: '#6B7A90' }}>
                 {searchQuery ? 'Essayez de modifier vos critères de recherche' : 'Aucun employé dans ce département'}
               </p>
             </div>
@@ -581,7 +581,7 @@ export default function StaffManagement() {
                   <div
                     key={member.id}
                     className="bg-white rounded-lg border hover:shadow-lg transition-all"
-                    style={{ borderColor: '#FFD700' }}
+                    style={{ borderColor: '#4DB3E6' }}
                   >
                     <div className="p-4 flex">
                       <div className="mr-4">
@@ -589,7 +589,7 @@ export default function StaffManagement() {
                           src={member.avatar}
                           alt={member.name}
                           className="w-16 h-16 rounded-lg object-cover"
-                          style={{ border: '2px solid #FFFAF0' }}
+                          style={{ border: '2px solid #EAF3FD' }}
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;
                             target.src = 'https://placehold.co/100x100';
@@ -599,8 +599,8 @@ export default function StaffManagement() {
                       <div className="flex-grow">
                         <div className="flex justify-between items-start">
                           <div>
-                            <h3 className="font-bold text-base" style={{ color: '#333333' }}>{member.name}</h3>
-                            <p className="text-sm" style={{ color: '#FF8C00' }}>{member.role}</p>
+                            <h3 className="font-bold text-base" style={{ color: '#1F2A44' }}>{member.name}</h3>
+                            <p className="text-sm" style={{ color: '#1E7FD8' }}>{member.role}</p>
                           </div>
                           <div className="flex flex-col items-end gap-1">
                             <span
@@ -625,31 +625,31 @@ export default function StaffManagement() {
                         </div>
                         <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                           {member.hasAccount && member.username && (
-                            <div className="flex items-center text-xs gap-1" style={{ color: '#999999' }}>
+                            <div className="flex items-center text-xs gap-1" style={{ color: '#6B7A90' }}>
                               <User size={12} />
                               <span className="truncate">@{member.username}</span>
                             </div>
                           )}
-                          <div className="flex items-center text-xs gap-1" style={{ color: '#999999' }}>
+                          <div className="flex items-center text-xs gap-1" style={{ color: '#6B7A90' }}>
                             <Phone size={12} />
                             <span>{member.phone}</span>
                           </div>
-                          <div className="flex items-center text-xs gap-1" style={{ color: '#999999' }}>
+                          <div className="flex items-center text-xs gap-1" style={{ color: '#6B7A90' }}>
                             <Calendar size={12} />
                             <span>Dépt : {member.department}</span>
                           </div>
-                          <div className="flex items-center text-xs gap-1" style={{ color: '#999999' }}>
+                          <div className="flex items-center text-xs gap-1" style={{ color: '#6B7A90' }}>
                             <Clock size={12} />
                             <span>{member.workHours}</span>
                           </div>
                         </div>
                       </div>
                     </div>
-                    <div className="border-t p-3 flex justify-end gap-2" style={{ borderColor: '#FFFAF0', backgroundColor: '#FAFAFA' }}>
+                    <div className="border-t p-3 flex justify-end gap-2" style={{ borderColor: '#EAF3FD', backgroundColor: '#FAFAFA' }}>
                       <button
                         className="flex items-center text-sm px-3 py-1.5 rounded-lg transition-all"
-                        style={{ color: '#FF8C00' }}
-                        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                        style={{ color: '#1E7FD8' }}
+                        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                         onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                         onClick={() => openEditModal(member)}
                       >
@@ -670,8 +670,8 @@ export default function StaffManagement() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="bg-white rounded-lg border p-4 flex items-center justify-between flex-wrap gap-4" style={{ borderColor: '#FFD700' }}>
-              <p className="text-sm" style={{ color: '#999999' }}>
+            <div className="bg-white rounded-lg border p-4 flex items-center justify-between flex-wrap gap-4" style={{ borderColor: '#4DB3E6' }}>
+              <p className="text-sm" style={{ color: '#6B7A90' }}>
                 Affichage de {startIndex + 1} à {Math.min(startIndex + 6, sortedStaff.length)} sur {sortedStaff.length} employés
               </p>
               <div className="flex items-center gap-2">
@@ -679,7 +679,7 @@ export default function StaffManagement() {
                   onClick={() => setCurrentPage(currentPage - 1)}
                   disabled={currentPage === 1}
                   className="p-2 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                  style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                 >
                   <ChevronLeft size={18} />
                 </button>
@@ -690,9 +690,9 @@ export default function StaffManagement() {
                     onClick={() => setCurrentPage(page)}
                     className="w-10 h-10 rounded-lg font-medium transition-all"
                     style={{
-                      backgroundColor: currentPage === page ? '#FF8C00' : 'transparent',
-                      color: currentPage === page ? '#FFFFFF' : '#333333',
-                      border: `1px solid ${currentPage === page ? '#FF8C00' : '#FFD700'}`
+                      backgroundColor: currentPage === page ? '#1E7FD8' : 'transparent',
+                      color: currentPage === page ? '#FFFFFF' : '#1F2A44',
+                      border: `1px solid ${currentPage === page ? '#1E7FD8' : '#4DB3E6'}`
                     }}
                   >
                     {page}
@@ -703,7 +703,7 @@ export default function StaffManagement() {
                   onClick={() => setCurrentPage(currentPage + 1)}
                   disabled={currentPage === totalPages}
                   className="p-2 rounded-lg border transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                  style={{ borderColor: '#FFD700', color: '#FF8C00' }}
+                  style={{ borderColor: '#4DB3E6', color: '#1E7FD8' }}
                 >
                   <ChevronRight size={18} />
                 </button>
@@ -717,15 +717,15 @@ export default function StaffManagement() {
       {showAddModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50" onClick={() => { setShowAddModal(false); resetForm(); }}></div>
-          <div className="relative bg-white rounded-lg border w-full max-w-2xl max-h-[90vh] overflow-y-auto" style={{ borderColor: '#FFD700' }}>
+          <div className="relative bg-white rounded-lg border w-full max-w-2xl max-h-[90vh] overflow-y-auto" style={{ borderColor: '#4DB3E6' }}>
             {/* Modal Header */}
-            <div className="sticky top-0 bg-white p-4 flex items-center justify-between border-b z-10" style={{ borderColor: '#FFFAF0' }}>
-              <h3 className="text-lg font-bold" style={{ color: '#333333' }}>Ajouter un employé</h3>
+            <div className="sticky top-0 bg-white p-4 flex items-center justify-between border-b z-10" style={{ borderColor: '#EAF3FD' }}>
+              <h3 className="text-lg font-bold" style={{ color: '#1F2A44' }}>Ajouter un employé</h3>
               <button
                 onClick={() => { setShowAddModal(false); resetForm(); }}
                 className="p-1.5 rounded-lg transition-colors"
-                style={{ color: '#999999' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                style={{ color: '#6B7A90' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
                 <X size={20} />
@@ -744,13 +744,13 @@ export default function StaffManagement() {
                 {/* Left Column */}
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                       Nom complet <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                      style={{ borderColor: validationErrors.name ? '#EF4444' : '#FFD700', color: '#333333' }}
+                      style={{ borderColor: validationErrors.name ? '#EF4444' : '#4DB3E6', color: '#1F2A44' }}
                       placeholder="Saisir le nom complet"
                       value={formData.name}
                       onChange={(e) => {
@@ -771,23 +771,23 @@ export default function StaffManagement() {
                         checked={formData.has_account}
                         onChange={(e) => setFormData({ ...formData, has_account: e.target.checked, role: 'cashier' })}
                         className="w-4 h-4 rounded"
-                        style={{ accentColor: '#FF8C00' }}
+                        style={{ accentColor: '#1E7FD8' }}
                       />
-                      <span className="text-sm font-medium" style={{ color: '#333333' }}>Créer un compte utilisateur</span>
+                      <span className="text-sm font-medium" style={{ color: '#1F2A44' }}>Créer un compte utilisateur</span>
                     </label>
-                    <p className="text-xs mt-1 ml-6" style={{ color: '#999999' }}>Cochez si l'employé a besoin d'un accès au système</p>
+                    <p className="text-xs mt-1 ml-6" style={{ color: '#6B7A90' }}>Cochez si l'employé a besoin d'un accès au système</p>
                   </div>
 
                   {formData.has_account && (
                     <>
                       <div>
-                        <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                        <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                           Nom d'utilisateur <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
                           className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                          style={{ borderColor: validationErrors.username ? '#EF4444' : '#FFD700', color: '#333333' }}
+                          style={{ borderColor: validationErrors.username ? '#EF4444' : '#4DB3E6', color: '#1F2A44' }}
                           placeholder="Saisir le nom d'utilisateur"
                           value={formData.username}
                           onChange={(e) => {
@@ -802,13 +802,13 @@ export default function StaffManagement() {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                        <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                           Mot de passe <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="password"
                           className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                          style={{ borderColor: validationErrors.password ? '#EF4444' : '#FFD700', color: '#333333' }}
+                          style={{ borderColor: validationErrors.password ? '#EF4444' : '#4DB3E6', color: '#1F2A44' }}
                           placeholder="Saisir le mot de passe"
                           value={formData.password}
                           onChange={(e) => {
@@ -820,7 +820,7 @@ export default function StaffManagement() {
                         {formData.password && (
                           <div className="mt-2">
                             <div className="flex items-center justify-between mb-1">
-                              <span className="text-xs" style={{ color: '#999999' }}>Robustesse :</span>
+                              <span className="text-xs" style={{ color: '#6B7A90' }}>Robustesse :</span>
                               <span className="text-xs font-medium" style={{ color: getPasswordStrengthColor() }}>
                                 {getPasswordStrengthText()}
                               </span>
@@ -842,13 +842,13 @@ export default function StaffManagement() {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                        <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                           Confirmer le mot de passe <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="password"
                           className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                          style={{ borderColor: validationErrors.confirmPassword ? '#EF4444' : '#FFD700', color: '#333333' }}
+                          style={{ borderColor: validationErrors.confirmPassword ? '#EF4444' : '#4DB3E6', color: '#1F2A44' }}
                           placeholder="Confirmer le mot de passe"
                           value={formData.confirmPassword}
                           onChange={(e) => {
@@ -865,33 +865,33 @@ export default function StaffManagement() {
                   )}
 
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                       Rôle <span className="text-red-500">*</span>
                     </label>
                     {formData.has_account ? (
                       <div className="relative">
                         <select
                           className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer"
-                          style={{ borderColor: '#FFD700', color: '#333333' }}
+                          style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                           value={formData.role}
                           onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                         >
                           <option value="cashier">💰 Caissier</option>
                           <option value="admin">👑 Admin</option>
                         </select>
-                        <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                        <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
                       </div>
                     ) : (
                       <input
                         type="text"
                         className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                        style={{ borderColor: '#FFD700', color: '#333333' }}
+                        style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                         placeholder="ex. Serveur, Cuisinier"
                         value={formData.role}
                         onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                       />
                     )}
-                    <p className="text-xs mt-1" style={{ color: '#999999' }}>
+                    <p className="text-xs mt-1" style={{ color: '#6B7A90' }}>
                       {formData.has_account ? 'Admin ou Caissier uniquement' : 'Saisir un rôle personnalisé'}
                     </p>
                   </div>
@@ -900,11 +900,11 @@ export default function StaffManagement() {
                 {/* Right Column */}
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Téléphone</label>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Téléphone</label>
                     <input
                       type="tel"
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                      style={{ borderColor: validationErrors.phone ? '#EF4444' : '#FFD700', color: '#333333' }}
+                      style={{ borderColor: validationErrors.phone ? '#EF4444' : '#4DB3E6', color: '#1F2A44' }}
                       placeholder="+213 6 12 34 56 78"
                       value={formData.phone}
                       onChange={(e) => {
@@ -919,10 +919,10 @@ export default function StaffManagement() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Adresse</label>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Adresse</label>
                     <textarea
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all resize-none h-20"
-                      style={{ borderColor: '#FFD700', color: '#333333' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                       placeholder="Saisir l'adresse"
                       value={formData.address}
                       onChange={(e) => setFormData({ ...formData, address: e.target.value })}
@@ -930,7 +930,7 @@ export default function StaffManagement() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Image de profil</label>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Image de profil</label>
                     <div className="space-y-2">
                       {imagePreview ? (
                         <div className="relative">
@@ -938,7 +938,7 @@ export default function StaffManagement() {
                             src={imagePreview}
                             alt="Preview"
                             className="w-full h-40 object-cover rounded-lg border"
-                            style={{ borderColor: '#FFD700' }}
+                            style={{ borderColor: '#4DB3E6' }}
                           />
                           <button
                             type="button"
@@ -954,15 +954,15 @@ export default function StaffManagement() {
                       ) : (
                         <label
                           className="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed rounded-lg cursor-pointer transition-colors"
-                          style={{ borderColor: '#FFD700', backgroundColor: '#FFFAF0' }}
+                          style={{ borderColor: '#4DB3E6', backgroundColor: '#EAF3FD' }}
                           onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFF5E0'; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                         >
-                          <User size={28} style={{ color: '#999999' }} />
-                          <p className="text-sm mt-1" style={{ color: '#999999' }}>
-                            <span className="font-medium" style={{ color: '#FF8C00' }}>Cliquez pour téléverser</span>
+                          <User size={28} style={{ color: '#6B7A90' }} />
+                          <p className="text-sm mt-1" style={{ color: '#6B7A90' }}>
+                            <span className="font-medium" style={{ color: '#1E7FD8' }}>Cliquez pour téléverser</span>
                           </p>
-                          <p className="text-xs" style={{ color: '#999999' }}>PNG, JPG (MAX. 5 Mo)</p>
+                          <p className="text-xs" style={{ color: '#6B7A90' }}>PNG, JPG (MAX. 5 Mo)</p>
                           <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
                         </label>
                       )}
@@ -972,11 +972,11 @@ export default function StaffManagement() {
               </div>
 
               {/* Modal buttons */}
-              <div className="flex items-center gap-3 pt-4 mt-4 border-t" style={{ borderColor: '#FFFAF0' }}>
+              <div className="flex items-center gap-3 pt-4 mt-4 border-t" style={{ borderColor: '#EAF3FD' }}>
                 <button
                   className="flex-1 py-2 rounded-lg border font-medium transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                   onClick={() => { setShowAddModal(false); resetForm(); }}
                   disabled={loading}
@@ -985,9 +985,9 @@ export default function StaffManagement() {
                 </button>
                 <button
                   className="flex-1 py-2 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                   onClick={handleAddStaff}
                   disabled={loading || Object.keys(validationErrors).length > 0}
                 >
@@ -1007,15 +1007,15 @@ export default function StaffManagement() {
       {showEditModal && editingStaff && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50" onClick={() => { setShowEditModal(false); setEditingStaff(null); resetForm(); setImagePreview(null); }}></div>
-          <div className="relative bg-white rounded-lg border w-full max-w-2xl max-h-[90vh] overflow-y-auto" style={{ borderColor: '#FFD700' }}>
+          <div className="relative bg-white rounded-lg border w-full max-w-2xl max-h-[90vh] overflow-y-auto" style={{ borderColor: '#4DB3E6' }}>
             {/* Modal Header */}
-            <div className="sticky top-0 bg-white p-4 flex items-center justify-between border-b z-10" style={{ borderColor: '#FFFAF0' }}>
-              <h3 className="text-lg font-bold" style={{ color: '#333333' }}>Modifier l'employé</h3>
+            <div className="sticky top-0 bg-white p-4 flex items-center justify-between border-b z-10" style={{ borderColor: '#EAF3FD' }}>
+              <h3 className="text-lg font-bold" style={{ color: '#1F2A44' }}>Modifier l'employé</h3>
               <button
                 onClick={() => { setShowEditModal(false); setEditingStaff(null); resetForm(); setImagePreview(null); }}
                 className="p-1.5 rounded-lg transition-colors"
-                style={{ color: '#999999' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                style={{ color: '#6B7A90' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
                 <X size={20} />
@@ -1031,17 +1031,17 @@ export default function StaffManagement() {
               )}
 
               {/* Staff Info Display */}
-              <div className="mb-4 p-3 rounded-lg border flex items-center gap-3" style={{ borderColor: '#FFD700', backgroundColor: '#FFFAF0' }}>
+              <div className="mb-4 p-3 rounded-lg border flex items-center gap-3" style={{ borderColor: '#4DB3E6', backgroundColor: '#EAF3FD' }}>
                 <img
                   src={editingStaff.avatar}
                   alt={editingStaff.name}
                   className="w-12 h-12 rounded-lg object-cover"
-                  style={{ border: '2px solid #FFD700' }}
+                  style={{ border: '2px solid #4DB3E6' }}
                   onError={(e) => { const target = e.target as HTMLImageElement; target.src = 'https://placehold.co/100x100'; }}
                 />
                 <div>
-                  <h4 className="font-bold text-sm" style={{ color: '#333333' }}>{editingStaff.name}</h4>
-                  <p className="text-xs" style={{ color: '#FF8C00' }}>{editingStaff.role} — {editingStaff.department}</p>
+                  <h4 className="font-bold text-sm" style={{ color: '#1F2A44' }}>{editingStaff.name}</h4>
+                  <p className="text-xs" style={{ color: '#1E7FD8' }}>{editingStaff.role} — {editingStaff.department}</p>
                 </div>
               </div>
 
@@ -1049,41 +1049,41 @@ export default function StaffManagement() {
                 {/* Left Column */}
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Nom d'utilisateur</label>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Nom d'utilisateur</label>
                     <input
                       type="text"
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all cursor-not-allowed"
-                      style={{ borderColor: '#FFD700', color: '#999999', backgroundColor: '#FAFAFA' }}
+                      style={{ borderColor: '#4DB3E6', color: '#6B7A90', backgroundColor: '#FAFAFA' }}
                       value={formData.username}
                       disabled readOnly
                     />
-                    <p className="text-xs mt-1" style={{ color: '#999999' }}>Non modifiable</p>
+                    <p className="text-xs mt-1" style={{ color: '#6B7A90' }}>Non modifiable</p>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>
                       Rôle <span className="text-red-500">*</span>
                     </label>
                     <div className="relative">
                       <select
                         className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all appearance-none cursor-pointer"
-                        style={{ borderColor: '#FFD700', color: '#333333' }}
+                        style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                         value={formData.role}
                         onChange={(e) => setFormData({ ...formData, role: e.target.value as 'admin' | 'cashier' })}
                       >
                         <option value="cashier">💰 Caissier</option>
                         <option value="admin">👑 Admin</option>
                       </select>
-                      <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#999999' }} />
+                      <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#6B7A90' }} />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Nouveau mot de passe</label>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Nouveau mot de passe</label>
                     <input
                       type="password"
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                      style={{ borderColor: validationErrors.password ? '#EF4444' : '#FFD700', color: '#333333' }}
+                      style={{ borderColor: validationErrors.password ? '#EF4444' : '#4DB3E6', color: '#1F2A44' }}
                       placeholder="Laisser vide pour conserver"
                       value={formData.password}
                       onChange={(e) => {
@@ -1096,7 +1096,7 @@ export default function StaffManagement() {
                     {formData.password && (
                       <div className="mt-2">
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs" style={{ color: '#999999' }}>Robustesse :</span>
+                          <span className="text-xs" style={{ color: '#6B7A90' }}>Robustesse :</span>
                           <span className="text-xs font-medium" style={{ color: getPasswordStrengthColor() }}>{getPasswordStrengthText()}</span>
                         </div>
                         <div className="w-full bg-gray-200 rounded-full h-1.5">
@@ -1108,11 +1108,11 @@ export default function StaffManagement() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Confirmer le nouveau mot de passe</label>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Confirmer le nouveau mot de passe</label>
                     <input
                       type="password"
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                      style={{ borderColor: validationErrors.confirmPassword ? '#EF4444' : '#FFD700', color: '#333333' }}
+                      style={{ borderColor: validationErrors.confirmPassword ? '#EF4444' : '#4DB3E6', color: '#1F2A44' }}
                       placeholder="Confirmer le nouveau mot de passe"
                       value={formData.confirmPassword}
                       onChange={(e) => {
@@ -1129,11 +1129,11 @@ export default function StaffManagement() {
                 {/* Right Column */}
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Téléphone</label>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Téléphone</label>
                     <input
                       type="tel"
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all"
-                      style={{ borderColor: validationErrors.phone ? '#EF4444' : '#FFD700', color: '#333333' }}
+                      style={{ borderColor: validationErrors.phone ? '#EF4444' : '#4DB3E6', color: '#1F2A44' }}
                       placeholder="+213 6 12 34 56 78"
                       value={formData.phone}
                       onChange={(e) => { setFormData({ ...formData, phone: e.target.value }); validateField('phone', e.target.value); }}
@@ -1143,10 +1143,10 @@ export default function StaffManagement() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Adresse</label>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Adresse</label>
                     <textarea
                       className="w-full px-4 py-2 rounded-lg border focus:outline-none transition-all resize-none h-20"
-                      style={{ borderColor: '#FFD700', color: '#333333' }}
+                      style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
                       placeholder="Saisir l'adresse"
                       value={formData.address}
                       onChange={(e) => setFormData({ ...formData, address: e.target.value })}
@@ -1154,7 +1154,7 @@ export default function StaffManagement() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-1" style={{ color: '#333333' }}>Image de profil</label>
+                    <label className="block text-sm font-medium mb-1" style={{ color: '#1F2A44' }}>Image de profil</label>
                     <div className="space-y-2">
                       {imagePreview ? (
                         <div className="relative">
@@ -1162,7 +1162,7 @@ export default function StaffManagement() {
                             src={imagePreview}
                             alt="Preview"
                             className="w-full h-40 object-cover rounded-lg border"
-                            style={{ borderColor: '#FFD700' }}
+                            style={{ borderColor: '#4DB3E6' }}
                           />
                           <button
                             type="button"
@@ -1171,22 +1171,22 @@ export default function StaffManagement() {
                           >
                             <X size={14} />
                           </button>
-                          <p className="text-xs text-center mt-1" style={{ color: '#999999' }}>
+                          <p className="text-xs text-center mt-1" style={{ color: '#6B7A90' }}>
                             {formData.image ? 'Nouvelle image' : 'Image actuelle'}
                           </p>
                         </div>
                       ) : (
                         <label
                           className="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed rounded-lg cursor-pointer transition-colors"
-                          style={{ borderColor: '#FFD700', backgroundColor: '#FFFAF0' }}
+                          style={{ borderColor: '#4DB3E6', backgroundColor: '#EAF3FD' }}
                           onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFF5E0'; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                         >
-                          <User size={28} style={{ color: '#999999' }} />
-                          <p className="text-sm mt-1" style={{ color: '#999999' }}>
-                            <span className="font-medium" style={{ color: '#FF8C00' }}>Cliquez pour téléverser</span>
+                          <User size={28} style={{ color: '#6B7A90' }} />
+                          <p className="text-sm mt-1" style={{ color: '#6B7A90' }}>
+                            <span className="font-medium" style={{ color: '#1E7FD8' }}>Cliquez pour téléverser</span>
                           </p>
-                          <p className="text-xs" style={{ color: '#999999' }}>PNG, JPG (MAX. 5 Mo)</p>
+                          <p className="text-xs" style={{ color: '#6B7A90' }}>PNG, JPG (MAX. 5 Mo)</p>
                           <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
                         </label>
                       )}
@@ -1196,11 +1196,11 @@ export default function StaffManagement() {
               </div>
 
               {/* Modal buttons */}
-              <div className="flex items-center gap-3 pt-4 mt-4 border-t" style={{ borderColor: '#FFFAF0' }}>
+              <div className="flex items-center gap-3 pt-4 mt-4 border-t" style={{ borderColor: '#EAF3FD' }}>
                 <button
                   className="flex-1 py-2 rounded-lg border font-medium transition-all"
-                  style={{ borderColor: '#FFD700', color: '#333333' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF0'; }}
+                  style={{ borderColor: '#4DB3E6', color: '#1F2A44' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#EAF3FD'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                   onClick={() => { setShowEditModal(false); setEditingStaff(null); resetForm(); setImagePreview(null); }}
                   disabled={loading}
@@ -1209,9 +1209,9 @@ export default function StaffManagement() {
                 </button>
                 <button
                   className="flex-1 py-2 rounded-lg font-semibold text-white transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-                  style={{ backgroundColor: '#FF8C00' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#E67E00'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FF8C00'; }}
+                  style={{ backgroundColor: '#1E7FD8' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1769B8'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1E7FD8'; }}
                   onClick={handleEditStaff}
                   disabled={loading || (formData.password && Object.keys(validationErrors).length > 0)}
                 >

@@ -3,7 +3,7 @@ import React from 'react';
 const Reviews: React.FC = () => {
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold mb-6" style={{ fontFamily: 'var(--font-title)', color: '#FF8C00' }}>
+      <h1 className="text-3xl font-bold mb-6" style={{ fontFamily: 'var(--font-title)', color: '#1E7FD8' }}>
         Avis des clients
       </h1>
       <div className="bg-white rounded-lg shadow p-6">

@@ -98,8 +98,8 @@ export default function NostalgieDashboard() {
             datasets: [{
               label: 'Ventes',
               data: sales.length > 0 ? sales : [0, 0, 0, 0, 0, 0, 0],
-              borderColor: '#FF8C00',
-              backgroundColor: 'rgba(255, 140, 0, 0.1)',
+              borderColor: '#1E7FD8',
+              backgroundColor: 'rgba(30, 127, 216, 0.1)',
               tension: 0.4,
               fill: true,
             }]
@@ -145,7 +145,7 @@ export default function NostalgieDashboard() {
             labels: labels,
             datasets: [{
               data: data,
-              backgroundColor: ['#FF8C00', '#FFD700', '#FFFAF0', '#999999', '#333333'],
+              backgroundColor: ['#1E7FD8', '#4DB3E6', '#EAF3FD', '#6B7A90', '#1F2A44'],
               borderWidth: 2,
               borderColor: '#FFFFFF'
             }]
@@ -174,7 +174,7 @@ export default function NostalgieDashboard() {
       case 'Ready': return '#10B981';
       case 'Pending': return '#F59E0B';
       case 'Preparing': return '#3B82F6';
-      default: return '#999999';
+      default: return '#6B7A90';
     }
   };
 
@@ -197,10 +197,10 @@ export default function NostalgieDashboard() {
         <div className="mb-6 lg:mb-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#FF8C00' }}>
+              <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#1E7FD8' }}>
                 <FaHome /> Bonjour, {user}
               </h1>
-              <p className="text-sm sm:text-base" style={{ color: '#999999' }}>Voici l'activité de votre restaurant aujourd'hui</p>
+              <p className="text-sm sm:text-base" style={{ color: '#6B7A90' }}>Voici l'activité de votre restaurant aujourd'hui</p>
             </div>
             <button
               onClick={handleRefresh}
@@ -224,53 +224,53 @@ export default function NostalgieDashboard() {
         {/* Loading State */}
         {loading && (
           <div className="flex items-center justify-center py-16">
-            <Loader2 size={32} className="animate-spin" style={{ color: '#FF8C00' }} />
+            <Loader2 size={32} className="animate-spin" style={{ color: '#1E7FD8' }} />
           </div>
         )}
 
         {/* Stats Cards */}
         {dashboardStats && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <div className="bg-white p-6 rounded-lg border" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white p-6 rounded-lg border" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <ShoppingBag size={24} style={{ color: '#FF8C00' }} />
+                <div className="p-3 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <ShoppingBag size={24} style={{ color: '#1E7FD8' }} />
                 </div>
               </div>
-              <h3 className="text-2xl font-bold mb-1" style={{ color: '#333333' }}>{dashboardStats.orders_today}</h3>
-              <p className="text-sm" style={{ color: '#999999' }}>Commandes aujourd'hui</p>
+              <h3 className="text-2xl font-bold mb-1" style={{ color: '#1F2A44' }}>{dashboardStats.orders_today}</h3>
+              <p className="text-sm" style={{ color: '#6B7A90' }}>Commandes aujourd'hui</p>
             </div>
 
-            <div className="bg-white p-6 rounded-lg border" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white p-6 rounded-lg border" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <DollarSign size={24} style={{ color: '#FF8C00' }} />
+                <div className="p-3 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <DollarSign size={24} style={{ color: '#1E7FD8' }} />
                 </div>
               </div>
-              <h3 className="text-2xl font-bold mb-1" style={{ color: '#333333' }}>{dashboardStats.revenue_today.toFixed(2)} DA</h3>
-              <p className="text-sm" style={{ color: '#999999' }}>Revenu aujourd'hui</p>
+              <h3 className="text-2xl font-bold mb-1" style={{ color: '#1F2A44' }}>{dashboardStats.revenue_today.toFixed(2)} DA</h3>
+              <p className="text-sm" style={{ color: '#6B7A90' }}>Revenu aujourd'hui</p>
             </div>
 
-            <div className="bg-white p-6 rounded-lg border" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white p-6 rounded-lg border" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <TrendingUp size={24} style={{ color: '#FF8C00' }} />
+                <div className="p-3 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <TrendingUp size={24} style={{ color: '#1E7FD8' }} />
                 </div>
               </div>
-              <h3 className="text-2xl font-bold mb-1" style={{ color: '#333333' }}>
+              <h3 className="text-2xl font-bold mb-1" style={{ color: '#1F2A44' }}>
                 {dashboardStats.top_items.length > 0 ? dashboardStats.top_items[0].item__name : 'N/D'}
               </h3>
-              <p className="text-sm" style={{ color: '#999999' }}>Meilleure vente</p>
+              <p className="text-sm" style={{ color: '#6B7A90' }}>Meilleure vente</p>
             </div>
 
-            <div className="bg-white p-6 rounded-lg border" style={{ borderColor: '#FFD700' }}>
+            <div className="bg-white p-6 rounded-lg border" style={{ borderColor: '#4DB3E6' }}>
               <div className="flex items-center justify-between mb-4">
-                <div className="p-3 rounded-lg" style={{ backgroundColor: '#FFFAF0' }}>
-                  <Users size={24} style={{ color: '#FF8C00' }} />
+                <div className="p-3 rounded-lg" style={{ backgroundColor: '#EAF3FD' }}>
+                  <Users size={24} style={{ color: '#1E7FD8' }} />
                 </div>
               </div>
-              <h3 className="text-2xl font-bold mb-1" style={{ color: '#333333' }}>{dashboardStats.active_staff}</h3>
-              <p className="text-sm" style={{ color: '#999999' }}>Personnel actif</p>
+              <h3 className="text-2xl font-bold mb-1" style={{ color: '#1F2A44' }}>{dashboardStats.active_staff}</h3>
+              <p className="text-sm" style={{ color: '#6B7A90' }}>Personnel actif</p>
             </div>
           </div>
         )}
@@ -278,23 +278,23 @@ export default function NostalgieDashboard() {
         {/* Recent Orders & Delivery Status */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6 lg:mb-8">
           {/* Recent Orders */}
-          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
-            <h3 className="text-xl font-bold mb-4" style={{ color: '#FF8C00' }}>Commandes récentes</h3>
+          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
+            <h3 className="text-xl font-bold mb-4" style={{ color: '#1E7FD8' }}>Commandes récentes</h3>
             <div className="space-y-4">
               {dashboardStats?.recent_orders && dashboardStats.recent_orders.length > 0 ? (
                 dashboardStats.recent_orders.map((order) => (
                   <div key={order.id} className="flex items-center justify-between p-4 rounded-lg hover:bg-gray-50 transition-colors">
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm" style={{ backgroundColor: '#FF8C00' }}>
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm" style={{ backgroundColor: '#1E7FD8' }}>
                         {order.customer.split(' ').map(n => n[0]).join('').toUpperCase()}
                       </div>
                       <div>
-                        <p className="font-semibold" style={{ color: '#333333' }}>#{order.id} - {order.customer}</p>
-                        <p className="text-sm" style={{ color: '#999999' }}>{timeAgo(order.created_at)}</p>
+                        <p className="font-semibold" style={{ color: '#1F2A44' }}>#{order.id} - {order.customer}</p>
+                        <p className="text-sm" style={{ color: '#6B7A90' }}>{timeAgo(order.created_at)}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold mb-1" style={{ color: '#333333' }}>{Number(order.total).toFixed(2)} DA</p>
+                      <p className="font-semibold mb-1" style={{ color: '#1F2A44' }}>{Number(order.total).toFixed(2)} DA</p>
                       <span className="text-xs px-3 py-1 rounded-full font-medium" style={{ backgroundColor: getStatusColor(order.status) + '20', color: getStatusColor(order.status) }}>
                         {getStatusLabel(order.status)}
                       </span>
@@ -308,8 +308,8 @@ export default function NostalgieDashboard() {
           </div>
 
           {/* Low Stock Alerts */}
-          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
-            <h3 className="text-xl font-bold mb-4" style={{ color: '#FF8C00' }}>Alertes de stock faible</h3>
+          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
+            <h3 className="text-xl font-bold mb-4" style={{ color: '#1E7FD8' }}>Alertes de stock faible</h3>
             <div className="space-y-4">
               {dashboardStats?.low_stock_ingredients && dashboardStats.low_stock_ingredients.length > 0 ? (
                 dashboardStats.low_stock_ingredients.slice(0, 5).map((ingredient) => (
@@ -320,12 +320,12 @@ export default function NostalgieDashboard() {
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center justify-between mb-1">
-                          <p className="font-semibold" style={{ color: '#333333' }}>{ingredient.name}</p>
+                          <p className="font-semibold" style={{ color: '#1F2A44' }}>{ingredient.name}</p>
                           <span className="text-xs px-2 py-1 rounded" style={{ backgroundColor: '#EF4444', color: 'white' }}>
                             Stock faible
                           </span>
                         </div>
-                        <p className="text-sm mb-1" style={{ color: '#999999' }}>
+                        <p className="text-sm mb-1" style={{ color: '#6B7A90' }}>
                           Actuel : {ingredient.stock} {ingredient.unit} | Réapprovisionnement : {ingredient.reorder_level} {ingredient.unit}
                         </p>
                       </div>
@@ -342,16 +342,16 @@ export default function NostalgieDashboard() {
         {/* Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6 lg:mb-8">
           {/* Sales Trends */}
-          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
-            <h3 className="text-xl font-bold mb-4" style={{ color: '#FF8C00' }}>Tendances des ventes</h3>
+          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
+            <h3 className="text-xl font-bold mb-4" style={{ color: '#1E7FD8' }}>Tendances des ventes</h3>
             <div style={{ height: '300px' }}>
               <canvas ref={salesChartRef}></canvas>
             </div>
           </div>
 
           {/* Top Categories */}
-          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
-            <h3 className="text-xl font-bold mb-4" style={{ color: '#FF8C00' }}>Principales catégories</h3>
+          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
+            <h3 className="text-xl font-bold mb-4" style={{ color: '#1E7FD8' }}>Principales catégories</h3>
             <div style={{ height: '300px' }}>
               <canvas ref={categoriesChartRef}></canvas>
             </div>
@@ -361,12 +361,12 @@ export default function NostalgieDashboard() {
         {/* Staff & Reviews Row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Pending Orders */}
-          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
-            <h3 className="text-xl font-bold mb-4" style={{ color: '#FF8C00' }}>Commandes en attente</h3>
+          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
+            <h3 className="text-xl font-bold mb-4" style={{ color: '#1E7FD8' }}>Commandes en attente</h3>
             <div className="space-y-4">
               {dashboardStats && dashboardStats.pending_orders > 0 ? (
                 <div className="text-center py-8">
-                  <div className="text-4xl font-bold mb-2" style={{ color: '#FF8C00' }}>
+                  <div className="text-4xl font-bold mb-2" style={{ color: '#1E7FD8' }}>
                     {dashboardStats.pending_orders}
                   </div>
                   <p className="text-sm text-gray-600">Commandes en attente de traitement</p>
@@ -378,22 +378,22 @@ export default function NostalgieDashboard() {
           </div>
 
           {/* Top Items */}
-          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#FFD700' }}>
-            <h3 className="text-xl font-bold mb-4" style={{ color: '#FF8C00' }}>Articles les plus vendus</h3>
+          <div className="bg-white rounded-lg border p-6" style={{ borderColor: '#4DB3E6' }}>
+            <h3 className="text-xl font-bold mb-4" style={{ color: '#1E7FD8' }}>Articles les plus vendus</h3>
             <div className="space-y-3">
               {dashboardStats?.top_items && dashboardStats.top_items.length > 0 ? (
                 dashboardStats.top_items.map((item, index) => (
                   <div key={index} className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center text-white font-semibold text-xs" style={{ background: 'linear-gradient(135deg, #FF8C00, #FFD700)' }}>
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center text-white font-semibold text-xs" style={{ background: 'linear-gradient(135deg, #1E7FD8, #4DB3E6)' }}>
                         {index + 1}
                       </div>
                       <div>
-                        <p className="font-semibold text-sm" style={{ color: '#333333' }}>{item.item__name}</p>
+                        <p className="font-semibold text-sm" style={{ color: '#1F2A44' }}>{item.item__name}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold text-sm" style={{ color: '#FF8C00' }}>{item.total_quantity} vendus</p>
+                      <p className="font-semibold text-sm" style={{ color: '#1E7FD8' }}>{item.total_quantity} vendus</p>
                     </div>
                   </div>
                 ))
